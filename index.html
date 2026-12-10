@@ -228,7 +228,9 @@ const REC={}; /* e.g. "Utah Jazz":{w:1,l:0,pf:30,pa:22} */
 /* Player stats: add one object per player once games are played. */
 const PLAYERS=[]; /* e.g. {name:"Player",team:"Utah Jazz",gp:1,pts:12,reb:4,ast:3,stl:1,blk:0} */
 if(LIVE&&LIVE.rec)Object.assign(REC,LIVE.rec);if(LIVE&&Array.isArray(LIVE.players))PLAYERS.push(...LIVE.players);
-const GAMES=(LIVE&&Array.isArray(LIVE.games))?LIVE.games:[];
+let GAMES=(LIVE&&Array.isArray(LIVE.games))?LIVE.games:[];
+if(BOT&&BOT.rec){for(const [t,r] of Object.entries(BOT.rec)){const x=REC[t]||(REC[t]={w:0,l:0,pf:0,pa:0});x.w+=r.w;x.l+=r.l;x.pf+=r.pf;x.pa+=r.pa;}}
+if(BOT&&Array.isArray(BOT.games)&&BOT.games.length)GAMES=[...BOT.games,...GAMES].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10);
 if(BOT&&Array.isArray(BOT.players)&&BOT.players.length){PLAYERS.length=0;PLAYERS.push(...BOT.players);}
 const AWARDS=[["MVP","Best player in the league"],["Finals MVP","Best player in the NBA Finals"],["DPOY","Defensive Player of the Year"],["ROTY","Rookie of the Year"],["6MOY","Sixth Man of the Year"],["MIP","Most Improved Player"],["Clutch Player","Most game-winning plays"],["Coach of the Year","Best head coach"],["Owner of the Year","Best team owner"]];
 const RULES=[["League format",["12 teams in 2 conferences of 6","12-week regular season, then play-in, playoffs and NBA Finals"]],
@@ -277,7 +279,7 @@ box.innerHTML=`<div class="card scroll"><table class="stack"><thead><tr><th>#</t
 drawStats("pts");
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of tabs.children)x.setAttribute("aria-pressed",x===b);drawStats(b.dataset.s)});
 
-if(Object.keys(REC).length)document.getElementById("standLede").textContent="Updated automatically from game results posted in #scores. Seeds 1\u20133 make the playoffs, 4\u20135 meet in the play-in, and 6 is out.";
+if(Object.keys(REC).length)document.getElementById("standLede").textContent="Updated automatically from /scores in the Discord. Seeds 1\u20133 make the playoffs, 4\u20135 meet in the play-in, and 6 is out.";
 if(GAMES.length)document.getElementById("recent").innerHTML=`<h3>Recent results</h3><div class="games">${GAMES.map(g=>{const hw=g.hs>g.as;return `<div class="gm"><div class="${hw?"win":""}"><span><span class="sw" style="background:${(T(g.home)||{}).p}"></span>${esc(g.home)}</span><b>${g.hs}</b></div><div class="${hw?"":"win"}"><span><span class="sw" style="background:${(T(g.away)||{}).p}"></span>${esc(g.away)}</span><b>${g.as}</b></div><small>Final \u00b7 ${esc(g.date||"")}</small></div>`}).join("")}</div>`;
 document.getElementById("schedNote").textContent=`Still open: ${open.map(t=>t.n).join(", ")}. The full schedule drops in #schedule once they're filled.`;
 document.getElementById("aw").innerHTML=AWARDS.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
