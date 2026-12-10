@@ -118,11 +118,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .rc ol{margin:0;padding:8px 16px 14px 36px}.rc li{padding:3px 0}
 .rc li.hit{background:#ffe066;color:#111;border-radius:4px;padding-inline:6px;font-weight:700}
 .tag{font-size:12px;font-weight:700;color:var(--red);margin-left:6px}
+.rbx{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
 .rc p{margin:0;padding:14px 16px;color:var(--mute)}
 </style>
 <section class="band" id="rosters"><div class="wrap">
 <h2>Rosters</h2>
-<p class="lede mute">Every player on every team, straight from the team roles in the Discord. Type your name to check you're on a roster.</p>
+<p class="lede mute">Every player on every team, straight from the team roles in the Discord. Type your name (or Roblox name) to check you're on a roster. Link your Roblox with /link in the Discord.</p>
 <div class="find"><input id="find" type="search" placeholder="Search your name" aria-label="Search your name" autocomplete="off"><span id="findMsg" role="status"></span></div>
 <div class="rost" id="rost"></div>
 <p class="mute" style="margin-top:14px;font-size:14px">Rosters as of <span id="rupd"></span>. Not on the right team? Open a ticket in the Discord.</p>
@@ -135,7 +136,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 </style>
 <section class="band alt" id="stats"><div class="wrap">
 <h2>Player stats</h2>
-<p class="lede mute">Per-game averages from every box score posted in #scores. Pick a stat to sort the leaders.</p>
+<p class="lede mute">Per-game averages, entered by staff with /stats in the Discord. Pick a stat to sort the leaders.</p>
 <div class="tabs filt" id="statTabs"></div>
 <div id="statBox"></div>
 </div></section>
@@ -188,6 +189,8 @@ A fan-run Roblox league. Not affiliated with the National Basketball Association
 <script>
 (async()=>{
 let LIVE=null;try{LIVE=await fetch("data.json?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
+let BOT=null;try{BOT=await fetch("https://league-bot.wbryson312.workers.dev/data",{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
+const RBX=(BOT&&BOT.roblox)||{};
 let UPDATED="December 9, 2026";
 const TEAMS=[
 {n:"Denver Nuggets",c:"West",o:"Wtx_A1",p:"#0E2240",a:"#FEC524"},
@@ -226,6 +229,7 @@ const REC={}; /* e.g. "Utah Jazz":{w:1,l:0,pf:30,pa:22} */
 const PLAYERS=[]; /* e.g. {name:"Player",team:"Utah Jazz",gp:1,pts:12,reb:4,ast:3,stl:1,blk:0} */
 if(LIVE&&LIVE.rec)Object.assign(REC,LIVE.rec);if(LIVE&&Array.isArray(LIVE.players))PLAYERS.push(...LIVE.players);
 const GAMES=(LIVE&&Array.isArray(LIVE.games))?LIVE.games:[];
+if(BOT&&Array.isArray(BOT.players)&&BOT.players.length){PLAYERS.length=0;PLAYERS.push(...BOT.players);}
 const AWARDS=[["MVP","Best player in the league"],["Finals MVP","Best player in the NBA Finals"],["DPOY","Defensive Player of the Year"],["ROTY","Rookie of the Year"],["6MOY","Sixth Man of the Year"],["MIP","Most Improved Player"],["Clutch Player","Most game-winning plays"],["Coach of the Year","Best head coach"],["Owner of the Year","Best team owner"]];
 const RULES=[["League format",["12 teams in 2 conferences of 6","12-week regular season, then play-in, playoffs and NBA Finals"]],
 ["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 20 players per roster","Owners sign players with /sign and release with /release"]],
@@ -259,7 +263,7 @@ document.getElementById("rupd").textContent=ROSTER_DATE;
 const rost=document.getElementById("rost"),findMsg=document.getElementById("findMsg");
 const drawRost=q=>{q=q.trim().toLowerCase();let hits=[];
 rost.innerHTML=TEAMS.map(t=>{const ps=ROSTERS[t.n]||[];
-const li=ps.map(p=>{const h=q&&p.toLowerCase().includes(q);if(h)hits.push(p+" ("+t.n+")");return `<li class="${h?"hit":""}">${esc(p)}${p===t.o?'<span class="tag">Owner</span>':""}</li>`}).join("");
+const li=ps.map(p=>{const h=q&&(p.toLowerCase().includes(q)||(RBX[p]||"").toLowerCase().includes(q));if(h)hits.push(p+" ("+t.n+")");return `<li class="${h?"hit":""}">${esc(p)}${p===t.o?'<span class="tag">Owner</span>':""}${RBX[p]?'<span class="rbx">\u{1F3AE} '+esc(RBX[p])+'</span>':""}</li>`}).join("");
 return `<div class="rc"><header style="background:${t.p}"><b>${esc(t.n)}</b><span>${ps.length}/20</span></header>${ps.length?`<ol>${li}</ol>`:`<p>No players yet${t.o?"":" · needs an owner"}</p>`}</div>`}).join("");
 findMsg.textContent=!q?"":hits.length?"Found: "+hits.join(", "):"Not on a roster yet";};
 drawRost("");
