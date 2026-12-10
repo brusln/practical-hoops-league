@@ -77,12 +77,15 @@ nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--red);outline:none}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
 tr.cut td{border-bottom:2px dashed var(--red)}
 .key{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:14px}
+#recent h3{margin:28px 0 12px}.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.gm{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.gm div{display:flex;justify-content:space-between;gap:10px;font-weight:600}.gm div.win{font-weight:800}.gm div b{font-variant-numeric:tabular-nums}.gm small{color:var(--mute)}
 </style>
 <section class="band alt" id="standings"><div class="wrap">
 <h2>Standings</h2>
-<p class="lede mute">No games played yet, so every team is 0-0. Seeds 1–3 make the playoffs, 4–5 meet in the play-in, and 6 is out.</p>
+<p class="lede mute" id="standLede">No games played yet, so every team is 0-0. Seeds 1–3 make the playoffs, 4–5 meet in the play-in, and 6 is out.</p>
 <div class="conf" id="conf"></div>
 <div class="key mute"><span>Tiebreakers: head-to-head, then point differential, then points scored</span></div>
+<div id="recent"></div>
 </div></section>
 
 <style>
@@ -221,6 +224,8 @@ East:["Orlando Magic","Brooklyn Nets","Cleveland Cavaliers","Indiana Pacers","At
 const REC={}; /* e.g. "Utah Jazz":{w:1,l:0,pf:30,pa:22} */
 /* Player stats: add one object per player once games are played. */
 const PLAYERS=[]; /* e.g. {name:"Player",team:"Utah Jazz",gp:1,pts:12,reb:4,ast:3,stl:1,blk:0} */
+if(LIVE&&LIVE.rec)Object.assign(REC,LIVE.rec);if(LIVE&&Array.isArray(LIVE.players))PLAYERS.push(...LIVE.players);
+const GAMES=(LIVE&&Array.isArray(LIVE.games))?LIVE.games:[];
 const AWARDS=[["MVP","Best player in the league"],["Finals MVP","Best player in the NBA Finals"],["DPOY","Defensive Player of the Year"],["ROTY","Rookie of the Year"],["6MOY","Sixth Man of the Year"],["MIP","Most Improved Player"],["Clutch Player","Most game-winning plays"],["Coach of the Year","Best head coach"],["Owner of the Year","Best team owner"]];
 const RULES=[["League format",["12 teams in 2 conferences of 6","12-week regular season, then play-in, playoffs and NBA Finals"]],
 ["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 20 players per roster","Owners sign players with /sign and release with /release"]],
@@ -242,6 +247,7 @@ document.getElementById("dots").innerHTML=["West","East"].map((cf,ci)=>STAND[cf]
 const rec=n=>REC[n]||{w:0,l:0,pf:0,pa:0};
 document.getElementById("conf").innerHTML=["West","East"].map(cf=>{
 const rows=STAND[cf].map(n=>({n,...rec(n)}));
+const pc=r=>r.w+r.l?r.w/(r.w+r.l):0;if(Object.keys(REC).length)rows.sort((a,b)=>pc(b)-pc(a)||(b.pf-b.pa)-(a.pf-a.pa)||b.pf-a.pf);
 return `<div class="card"><h3>${cf==="West"?"Western":"Eastern"} Conference</h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n">PCT</th><th class="n">DIFF</th></tr></thead><tbody>${rows.map((r,i)=>{const g=r.w+r.l,pct=g?(r.w/g).toFixed(3).replace(/^0/,""):".000",d=r.pf-r.pa;return `<tr class="${i===2||i===4?"cut":""}"><td class="n">${i+1}</td><td><span class="sw" style="background:${T(r.n).p}"></span>${esc(r.n)}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${pct}</td><td class="n">${d>0?"+":""}${d}</td></tr>`}).join("")}</tbody></table></div></div>`}).join("");
 
 const grid=document.getElementById("teamGrid");
@@ -267,6 +273,8 @@ box.innerHTML=`<div class="card scroll"><table class="stack"><thead><tr><th>#</t
 drawStats("pts");
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of tabs.children)x.setAttribute("aria-pressed",x===b);drawStats(b.dataset.s)});
 
+if(Object.keys(REC).length)document.getElementById("standLede").textContent="Updated automatically from game results posted in #scores. Seeds 1\u20133 make the playoffs, 4\u20135 meet in the play-in, and 6 is out.";
+if(GAMES.length)document.getElementById("recent").innerHTML=`<h3>Recent results</h3><div class="games">${GAMES.map(g=>{const hw=g.hs>g.as;return `<div class="gm"><div class="${hw?"win":""}"><span><span class="sw" style="background:${(T(g.home)||{}).p}"></span>${esc(g.home)}</span><b>${g.hs}</b></div><div class="${hw?"":"win"}"><span><span class="sw" style="background:${(T(g.away)||{}).p}"></span>${esc(g.away)}</span><b>${g.as}</b></div><small>Final \u00b7 ${esc(g.date||"")}</small></div>`}).join("")}</div>`;
 document.getElementById("schedNote").textContent=`Still open: ${open.map(t=>t.n).join(", ")}. The full schedule drops in #schedule once they're filled.`;
 document.getElementById("aw").innerHTML=AWARDS.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
 document.getElementById("rulesBox").innerHTML=RULES.map(r=>`<div><h3>${r[0]}</h3><ul>${r[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
