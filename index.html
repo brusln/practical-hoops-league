@@ -183,8 +183,9 @@ A fan-run Roblox league. Not affiliated with the National Basketball Association
 </div></footer>
 
 <script>
-{
-const UPDATED="December 9, 2026";
+(async()=>{
+let LIVE=null;try{LIVE=await fetch("data.json?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
+let UPDATED="December 9, 2026";
 const TEAMS=[
 {n:"Denver Nuggets",c:"West",o:"Wtx_A1",p:"#0E2240",a:"#FEC524"},
 {n:"Memphis Grizzlies",c:"West",o:"Manny",p:"#12173F",a:"#5D76A9"},
@@ -199,7 +200,7 @@ const TEAMS=[
 {n:"Cleveland Cavaliers",c:"East",o:"Reaperoo",p:"#860038",a:"#FDBB30"},
 {n:"Atlanta Hawks",c:"East",o:"",p:"#E03A3E",a:"#C1D32F"}];
 /* Rosters: everyone with the team's role in Discord. */
-const ROSTER_DATE="December 9, 2026";
+let ROSTER_DATE="December 9, 2026";
 const ROSTERS={
 "Denver Nuggets":["Wtx_A1"],
 "Memphis Grizzlies":["Manny"],
@@ -213,6 +214,7 @@ const ROSTERS={
 "Brooklyn Nets":["Swift","9cive","Dr Lopez","R2K"],
 "Cleveland Cavaliers":["Reaperoo","chrxme","jamel888","leezy","Lxzz","Vince"],
 "Atlanta Hawks":[]};
+if(LIVE&&LIVE.rosters){for(const t of TEAMS){if(LIVE.rosters[t.n])ROSTERS[t.n]=LIVE.rosters[t.n];if(LIVE.owners&&LIVE.owners[t.n])t.o=LIVE.owners[t.n];}if(LIVE.updated){UPDATED=LIVE.updated;ROSTER_DATE=LIVE.updated}}
 /* Standings: order as posted in #standings. Update w/l/pf/pa after each game night. */
 const STAND={West:["Sacramento Kings","Denver Nuggets","Los Angeles Lakers","Utah Jazz","Oklahoma City Thunder","Memphis Grizzlies"],
 East:["Orlando Magic","Brooklyn Nets","Cleveland Cavaliers","Indiana Pacers","Atlanta Hawks","Boston Celtics"]};
@@ -269,7 +271,7 @@ document.getElementById("schedNote").textContent=`Still open: ${open.map(t=>t.n)
 document.getElementById("aw").innerHTML=AWARDS.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
 document.getElementById("rulesBox").innerHTML=RULES.map(r=>`<div><h3>${r[0]}</h3><ul>${r[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 document.getElementById("jobs").innerHTML=JOBS.map(j=>`<div><b>${j[0]}</b><span>${j[1]}</span></div>`).join("");
-}
+})();
 </script>
 </body>
 </html>
