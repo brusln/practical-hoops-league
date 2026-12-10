@@ -6,6 +6,7 @@ The bot must be in the server and have the "Server Members Intent" turned on.
 """
 import json
 import os
+import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -60,9 +61,28 @@ def all_members(gid):
         after = page[-1]["user"]["id"]
 
 
+TAG = re.compile(r"^\s*[\(\[][^\)\]]*[\)\]]\s*")
+
+
+def clean(name):
+    """Drop tags like (OWNER) or [MOD] at the start and extra spaces."""
+    name = name or ""
+    while TAG.match(name):
+        name = TAG.sub("", name, count=1)
+    return " ".join(name.split())
+
+
+def readable(name):
+    return any(c.isalnum() for c in name)
+
+
 def display_name(m):
     u = m["user"]
-    return m.get("nick") or u.get("global_name") or u["username"]
+    for n in (m.get("nick"), u.get("global_name"), u["username"]):
+        n = clean(n)
+        if n and readable(n):
+            return n
+    return u["username"]
 
 
 def main():
