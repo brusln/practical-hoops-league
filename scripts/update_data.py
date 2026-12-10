@@ -1,5 +1,5 @@
-"""Reads the team roles from the league Discord server and writes data.json
-for the website. Runs on GitHub Actions every 10 minutes.
+"""Reads the team roles and the #scores channel from the league Discord
+server and writes data.json for the website. Runs on GitHub Actions every 10 minutes.
 
 Needs one secret: DISCORD_TOKEN (the league bot's token).
 The bot must be in the server and have the "Server Members Intent" turned on.
@@ -85,6 +85,114 @@ def display_name(m):
     return u["username"]
 
 
+# ---------- Scores and stats from #scores ----------
+SCORES_CHANNEL = os.environ.get("SCORES_CHANNEL", "scores")
+# Only posts from members with a role containing one of these words count.
+STAFF_WORDS = ["stats", "owner", "admin", "mod", "commissioner", "staff", "ref"]
+NICK = {t: [t.lower(), t.split()[-1].lower()] for t in TEAMS}
+NICK["Oklahoma City Thunder"] += ["okc"]
+NICK["Los Angeles Lakers"] += ["la", "lal"]
+NICK["Brooklyn Nets"] += ["bkn"]
+NICK["Cleveland Cavaliers"] += ["cavs"]
+NICK["Memphis Grizzlies"] += ["grizz"]
+NICK["Sacramento Kings"] += ["sac"]
+NICK["Indiana Pacers"] += ["ind"]
+NICK["Orlando Magic"] += ["orl"]
+NICK["Atlanta Hawks"] += ["atl"]
+NICK["Denver Nuggets"] += ["den"]
+NICK["Utah Jazz"] += ["uta"]
+NICK["Boston Celtics"] += ["bos"]
+FINAL = re.compile(r"^\W*final\W*\s*(.+?)\s+(\d+)\s*[-\u2013\u2014:]\s*(\d+)\s+(.+?)\W*$", re.I)
+LINE = re.compile(r"^[\s\-*>\u2022]*(.+?)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*$")
+STATS = ["pts", "reb", "ast", "stl", "blk"]
+
+
+def team_of(text):
+    t = re.sub(r"[^a-z0-9 ]", "", text.lower()).strip()
+    for team, names in NICK.items():
+        if t in names:
+            return team
+    return None
+
+
+def parse_game(content):
+    """Returns a game dict, or None if the post is not in the score format."""
+    lines = [l.strip().strip("*_`") for l in content.splitlines() if l.strip()]
+    if not lines:
+        return None
+    m = FINAL.match(lines[0])
+    if not m:
+        return None
+    home, away = team_of(m.group(1)), team_of(m.group(4))
+    if not home or not away or home == away:
+        return None
+    game = {"home": home, "away": away, "hs": int(m.group(2)),
+            "as": int(m.group(3)), "players": []}
+    current = None
+    for line in lines[1:]:
+        t = team_of(line.rstrip(":"))
+        if t in (home, away):
+            current = t
+            continue
+        pm = LINE.match(line)
+        if pm and current:
+            name = clean(pm.group(1))
+            if name and readable(name):
+                game["players"].append(
+                    {"name": name, "team": current,
+                     **{k: int(pm.group(i + 2)) for i, k in enumerate(STATS)}})
+    return game
+
+
+def all_messages(cid):
+    msgs, before = [], None
+    while True:
+        q = f"/channels/{cid}/messages?limit=100" + (f"&before={before}" if before else "")
+        page = get(q)
+        msgs += page
+        if len(page) < 100:
+            return msgs
+        before = page[-1]["id"]
+
+
+def read_scores(gid, roles, members):
+    staff_roles = {r["id"] for r in roles
+                   if any(w in r["name"].lower() for w in STAFF_WORDS)}
+    staff = {m["user"]["id"] for m in members if staff_roles & set(m.get("roles", []))}
+    chans = [c for c in get(f"/guilds/{gid}/channels")
+             if c.get("type") == 0 and SCORES_CHANNEL in c["name"].lower()]
+    if not chans:
+        print("No scores channel found.")
+        return [], {}, []
+    games = []
+    for m in all_messages(chans[0]["id"]):
+        if m["author"]["id"] not in staff:
+            continue
+        g = parse_game(m.get("content", ""))
+        if g:
+            g["date"] = m["timestamp"][:10]
+            g["id"] = m["id"]
+            games.append(g)
+    games.sort(key=lambda g: int(g["id"]))
+    rec, players = {}, {}
+    for g in games:
+        for team, pf, pa in ((g["home"], g["hs"], g["as"]), (g["away"], g["as"], g["hs"])):
+            r = rec.setdefault(team, {"w": 0, "l": 0, "pf": 0, "pa": 0})
+            r["w" if pf > pa else "l"] += 1
+            r["pf"] += pf
+            r["pa"] += pa
+        for p in g["players"]:
+            key = (p["name"].lower(), p["team"])
+            s = players.setdefault(key, {"name": p["name"], "team": p["team"], "gp": 0,
+                                          **{k: 0 for k in STATS}})
+            s["gp"] += 1
+            for k in STATS:
+                s[k] += p[k]
+    recent = [{k: g[k] for k in ("home", "away", "hs", "as", "date")} for g in games[-10:]][::-1]
+    print(f"Games read: {len(games)}")
+    return recent, rec, sorted(players.values(), key=lambda p: p["name"].lower())
+
+
 def main():
     if not TOKEN:
         sys.exit("DISCORD_TOKEN secret is missing.")
@@ -102,7 +210,8 @@ def main():
 
     rosters = {t: [] for t in TEAMS}
     owners = {}
-    for m in all_members(gid):
+    members = all_members(gid)
+    for m in members:
         if m["user"].get("bot"):
             continue
         mine = set(m.get("roles", []))
@@ -121,19 +230,25 @@ def main():
             names.remove(owners[t])
             names.insert(0, owners[t])
 
-    data = {"rosters": rosters, "owners": owners}
     old = None
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f)
-    if old and {"rosters": old.get("rosters"), "owners": old.get("owners")} == data:
-        print("No roster changes.")
+    try:
+        games, rec, players = read_scores(gid, roles, members)
+    except Exception as e:  # keep rosters updating even if #scores can't be read
+        print("Could not read scores:", e)
+        old = old or {}
+        games, rec, players = old.get("games", []), old.get("rec", {}), old.get("players", [])
+    data = {"rosters": rosters, "owners": owners, "games": games, "rec": rec, "players": players}
+    if old and {k: old.get(k) for k in data} == data:
+        print("No changes.")
         return
     now = datetime.now(ZoneInfo("America/Chicago"))
     data["updated"] = now.strftime("%B %-d, %Y at %-I:%M %p")
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print("data.json updated:", {t: len(n) for t, n in rosters.items()})
+    print("data.json updated:", {t: len(n) for t, n in rosters.items()}, "games:", len(games))
 
 
 if __name__ == "__main__":
