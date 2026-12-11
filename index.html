@@ -38,7 +38,7 @@ nav a{flex:none;color:inherit;text-decoration:none;padding:14px 10px;font-weight
 nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--red);outline:none}
 </style>
 <nav><div class="wrap"><b>NBA<i>.</i></b>
-<a href="#standings">Standings</a><a href="#teams">Teams</a><a href="#rosters">Rosters</a><a href="#stats">Stats</a><a href="#schedule">Schedule</a><a href="#awards">Awards</a><a href="#rules">Rules</a><a href="#join">Join</a></div></nav>
+<a href="#standings">Standings</a><a href="#teams">Teams</a><a href="#rosters">Rosters</a><a href="#moves">Transactions</a><a href="#stats">Stats</a><a href="#schedule">Schedule</a><a href="#awards">Awards</a><a href="#rules">Rules</a><a href="#join">Join</a></div></nav>
 
 <style>
 .hero{background:#14171c;color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
@@ -141,10 +141,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 <div id="statBox"></div>
 </div></section>
 
+<style>
+.tx{display:grid;gap:10px;max-width:780px}
+.txi{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.txi .sw{margin-top:6px;flex:none}.txi b{font-weight:600}.txi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.wkg{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.wkg div{display:flex;align-items:center;gap:8px;font-weight:600;padding:3px 0}.wkg small{color:var(--mute);font-size:13px}
+.wkg.gotw{border:2px solid var(--red)}.wkg.gotw small{color:var(--red);font-weight:700}
+</style>
+<section class="band alt" id="moves"><div class="wrap">
+<h2>Transactions</h2>
+<p class="lede mute">Every signing, release and new owner, straight from the Discord. This updates on its own every few minutes.</p>
+<div class="tx" id="movesBox"><p class="mute">Loading transactions…</p></div>
+</div></section>
+
 <section class="band" id="schedule"><div class="wrap">
 <h2>Schedule</h2>
-<p class="lede mute">12-week regular season, then the play-in, playoffs and the NBA Finals.</p>
-<div class="empty"><b>Coming once every team has an owner</b><span class="mute" id="schedNote"></span></div>
+<p class="lede mute">Week 1 · every game must be played by Saturday, December 12 at 11:59 PM CT in the league gym. Both teams DM the commissioner to set a time.</p>
+<div class="wk" id="week1"></div>
 </div></section>
 
 <style>
@@ -229,6 +244,7 @@ const ROSTERS={
 "San Antonio Spurs":[],
 "Minnesota Timberwolves":[]};
 if(LIVE&&LIVE.rosters){for(const t of TEAMS){if(LIVE.rosters[t.n])ROSTERS[t.n]=LIVE.rosters[t.n];if(LIVE.owners&&LIVE.owners[t.n])t.o=LIVE.owners[t.n];}if(LIVE.updated){UPDATED=LIVE.updated;ROSTER_DATE=LIVE.updated}}
+if(BOT&&BOT.rosters){for(const t of TEAMS){if(BOT.rosters[t.n])ROSTERS[t.n]=BOT.rosters[t.n];t.o=(BOT.owners&&BOT.owners[t.n])||"";}ROSTER_DATE="just now (live from the Discord)";}
 /* Standings: order as posted in #standings. Update w/l/pf/pa after each game night. */
 const STAND={West:["Sacramento Kings","Denver Nuggets","Los Angeles Lakers","Utah Jazz","Oklahoma City Thunder","Memphis Grizzlies","San Antonio Spurs","Minnesota Timberwolves"],
 East:["Orlando Magic","Brooklyn Nets","Cleveland Cavaliers","Indiana Pacers","Atlanta Hawks","Boston Celtics","Miami Heat","Charlotte Hornets"]};
@@ -289,7 +305,17 @@ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 
 if(Object.keys(REC).length)document.getElementById("standLede").textContent="Updated automatically from /scores in the Discord. Seeds 1\u20133 make the playoffs, 4\u20135 meet in the play-in, and 6 is out.";
 if(GAMES.length)document.getElementById("recent").innerHTML=`<h3>Recent results</h3><div class="games">${GAMES.map(g=>{const hw=g.hs>g.as;return `<div class="gm"><div class="${hw?"win":""}"><span><span class="sw" style="background:${(T(g.home)||{}).p}"></span>${esc(g.home)}</span><b>${g.hs}</b></div><div class="${hw?"":"win"}"><span><span class="sw" style="background:${(T(g.away)||{}).p}"></span>${esc(g.away)}</span><b>${g.as}</b></div><small>Final \u00b7 ${esc(g.date||"")}</small></div>`}).join("")}</div>`;
-document.getElementById("schedNote").textContent=`Still open: ${open.map(t=>t.n).join(", ")}. The full schedule drops in #schedule once they're filled.`;
+const WEEK1=[["Indiana Pacers","Cleveland Cavaliers",1],["Los Angeles Lakers","Orlando Magic"],["Boston Celtics","Miami Heat"],["Brooklyn Nets","Charlotte Hornets"],["Denver Nuggets","San Antonio Spurs"],["Memphis Grizzlies","Minnesota Timberwolves"],["Sacramento Kings","Atlanta Hawks"],["Oklahoma City Thunder","Utah Jazz"]];
+document.getElementById("week1").innerHTML=WEEK1.map(([a,b,g])=>`<div class="wkg${g?" gotw":""}"><div><span class="sw" style="background:${(T(a)||{}).p}"></span>${esc(a)}</div><div><span class="sw" style="background:${(T(b)||{}).p}"></span>@ ${esc(b)}</div><small>${g?"🔥 Game of the Week":"Week 1"}</small></div>`).join("");
+(async()=>{const box=document.getElementById("movesBox");let d=null;
+try{d=await fetch("https://league-bot.wbryson312.workers.dev/transactions",{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
+if(!d){box.innerHTML='<p class="mute">Transactions couldn\'t load right now. Try again in a minute.</p>';return}
+const posts=(d.posts||[]).map(p=>{const tm=TEAMS.find(t=>String(p.text).includes(t.n));const lines=String(p.text).replace(/`/g,"").split("\n").map(l=>l.replace(/^>\s?/,"").trim()).filter(l=>l&&!/^:[a-z_]+:/.test(l));
+return {at:p.at,team:tm&&tm.n,text:lines.slice(0,2).join(" ").replace(/^.*? - \s*/,"").replace(/^>\s?/,"").replace(/@player\s*/g,"").replace(/\s+/g," ").trim()}});
+const V={join:"joined the",leave:"left the",owner:"is now the owner of the"};
+const moves=(d.moves||[]).filter(m=>!posts.some(p=>p.team===m.team&&p.text.includes(m.name)&&Math.abs(Date.parse(p.at)-Date.parse(m.at))<1800000)).map(m=>({at:m.at,team:m.team,text:`${m.name} ${V[m.type]||m.type} ${m.team}`}));
+const items=[...moves,...posts].filter(i=>i.text).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,30);
+box.innerHTML=items.length?items.map(i=>{const t=T(i.team);return `<div class="txi"><span class="sw" style="background:${t?t.p:"#888"}"></span><div><b>${esc(i.text)}</b><small>${esc(new Date(i.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</small></div></div>`}).join(""):'<p class="mute">No transactions yet.</p>';})();
 document.getElementById("aw").innerHTML=AWARDS.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
 document.getElementById("rulesBox").innerHTML=RULES.map(r=>`<div><h3>${r[0]}</h3><ul>${r[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 document.getElementById("jobs").innerHTML=JOBS.map(j=>`<div><b>${j[0]}</b><span>${j[1]}</span></div>`).join("");
