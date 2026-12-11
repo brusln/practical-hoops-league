@@ -70,9 +70,12 @@
    "NOTCOACHPRAXIT"
   ],
   "Miami Heat": [],
-  "Charlotte Hornets": [],
+  "Charlotte Hornets": [
+   "marston"
+  ],
   "San Antonio Spurs": [
-   "Mac"
+   "Mac",
+   "Shnaggy"
   ],
   "Minnesota Timberwolves": [
    "Diamond"
@@ -89,6 +92,7 @@
   "Denver Nuggets": "Wtx_A1",
   "Minnesota Timberwolves": "Diamond",
   "Boston Celtics": "max",
+  "Charlotte Hornets": "marston",
   "Brooklyn Nets": "Swift",
   "Memphis Grizzlies": "Manny",
   "Oklahoma City Thunder": "Coach møñęŷ"
@@ -96,5 +100,5 @@
  "games": [],
  "rec": {},
  "players": [],
- "updated": "December 10, 2026 at 10:07 PM"
+ "updated": "December 10, 2026 at 10:12 PM"
 }
