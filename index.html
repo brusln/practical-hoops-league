@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NBA Practical Basketball League</title>
-<meta name="claude:search" content="A league hub website for a fan-run Roblox Practical Basketball league called NBA, Season 1. It shows standings by conference, all 12 teams with owners and colors, every team roster with a name search, player stat leaders, schedule status, awards, the rulebook and open staff jobs. Looks like a sports league site with a hardwood court picture, scoreboard-style headings and team color cards.">
+<meta name="claude:search" content="A league hub website for a fan-run Roblox Practical Basketball league called NBA, Season 1. It shows standings by conference, all 16 teams with owners and colors, every team roster with a name search, player stat leaders, schedule status, awards, the rulebook and open staff jobs. Looks like a sports league site with a hardwood court picture, scoreboard-style headings and team color cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -51,7 +51,7 @@ nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--red);outline:none}
 </style>
 <header class="hero"><div class="wrap">
 <h1>Season 1 <span>tips off</span> soon</h1>
-<p>The home of our Roblox Practical Basketball league: 12 teams, two conferences and a title on the line. Everything from the Discord, in one place.</p>
+<p>The home of our Roblox Practical Basketball league: 16 teams, two conferences and a title on the line. Everything from the Discord, in one place.</p>
 <div class="chips" id="chips"></div>
 <svg class="court" viewBox="0 0 1200 420" role="img" aria-label="Top-down basketball court with Season 1 in the center circle">
 <defs><linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ecc993"/><stop offset="1" stop-color="#d4a462"/></linearGradient>
@@ -65,7 +65,7 @@ nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--red);outline:none}
 <path d="M20 50 H150 A190 190 0 0 1 150 370 H20"/><path d="M1180 50 H1050 A190 190 0 0 0 1050 370 H1180"/></g>
 <circle cx="600" cy="210" r="66" fill="#14171c"/>
 <text x="600" y="203" fill="#fff" font-family="Oswald,sans-serif" font-size="30" font-weight="700" text-anchor="middle">SEASON 1</text>
-<text x="600" y="232" fill="#e7c38a" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle">12 teams</text>
+<text x="600" y="232" fill="#e7c38a" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle">16 teams</text>
 <g id="dots"></g>
 </svg>
 </div></header>
@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 <section class="band" id="teams"><div class="wrap">
 <h2>Teams</h2>
 <p class="lede mute">Each team is run by a Team Owner. Open teams are looking for an owner: apply with a ticket in the Discord.</p>
-<div class="filt" id="filt"><button data-f="all" aria-pressed="true">All 12</button><button data-f="West" aria-pressed="false">West</button><button data-f="East" aria-pressed="false">East</button><button data-f="open" aria-pressed="false">Need an owner</button></div>
+<div class="filt" id="filt"><button data-f="all" aria-pressed="true">All 16</button><button data-f="West" aria-pressed="false">West</button><button data-f="East" aria-pressed="false">East</button><button data-f="open" aria-pressed="false">Need an owner</button></div>
 <div class="teams" id="teamGrid"></div>
 </div></section>
 
@@ -204,7 +204,11 @@ const TEAMS=[
 {n:"Indiana Pacers",c:"East",o:"Batman",p:"#002D62",a:"#FDBB30"},
 {n:"Brooklyn Nets",c:"East",o:"Swift",p:"#1b1b1b",a:"#FFFFFF"},
 {n:"Cleveland Cavaliers",c:"East",o:"Reaperoo",p:"#860038",a:"#FDBB30"},
-{n:"Atlanta Hawks",c:"East",o:"",p:"#E03A3E",a:"#C1D32F"}];
+{n:"Atlanta Hawks",c:"East",o:"",p:"#E03A3E",a:"#C1D32F"},
+{n:"Miami Heat",c:"East",o:"",p:"#98002E",a:"#F9A01B"},
+{n:"Charlotte Hornets",c:"East",o:"",p:"#1D1160",a:"#00788C"},
+{n:"San Antonio Spurs",c:"West",o:"",p:"#1b1b1b",a:"#C4CED4"},
+{n:"Minnesota Timberwolves",c:"West",o:"",p:"#0C2340",a:"#78BE20"}];
 /* Rosters: everyone with the team's role in Discord. */
 let ROSTER_DATE="December 9, 2026";
 const ROSTERS={
@@ -219,11 +223,15 @@ const ROSTERS={
 "Indiana Pacers":["Batman","★Infinity★","Cat","Jonlb8","JRlovesGOD","Kazuo","Kiyuhio","XENITH"],
 "Brooklyn Nets":["Swift","9cive","Dr Lopez","R2K"],
 "Cleveland Cavaliers":["Reaperoo","chrxme","jamel888","leezy","Lxzz","Vince"],
-"Atlanta Hawks":[]};
+"Atlanta Hawks":[],
+"Miami Heat":[],
+"Charlotte Hornets":[],
+"San Antonio Spurs":[],
+"Minnesota Timberwolves":[]};
 if(LIVE&&LIVE.rosters){for(const t of TEAMS){if(LIVE.rosters[t.n])ROSTERS[t.n]=LIVE.rosters[t.n];if(LIVE.owners&&LIVE.owners[t.n])t.o=LIVE.owners[t.n];}if(LIVE.updated){UPDATED=LIVE.updated;ROSTER_DATE=LIVE.updated}}
 /* Standings: order as posted in #standings. Update w/l/pf/pa after each game night. */
-const STAND={West:["Sacramento Kings","Denver Nuggets","Los Angeles Lakers","Utah Jazz","Oklahoma City Thunder","Memphis Grizzlies"],
-East:["Orlando Magic","Brooklyn Nets","Cleveland Cavaliers","Indiana Pacers","Atlanta Hawks","Boston Celtics"]};
+const STAND={West:["Sacramento Kings","Denver Nuggets","Los Angeles Lakers","Utah Jazz","Oklahoma City Thunder","Memphis Grizzlies","San Antonio Spurs","Minnesota Timberwolves"],
+East:["Orlando Magic","Brooklyn Nets","Cleveland Cavaliers","Indiana Pacers","Atlanta Hawks","Boston Celtics","Miami Heat","Charlotte Hornets"]};
 const REC={}; /* e.g. "Utah Jazz":{w:1,l:0,pf:30,pa:22} */
 /* Player stats: add one object per player once games are played. */
 const PLAYERS=[]; /* e.g. {name:"Player",team:"Utah Jazz",gp:1,pts:12,reb:4,ast:3,stl:1,blk:0} */
@@ -233,7 +241,7 @@ if(BOT&&BOT.rec){for(const [t,r] of Object.entries(BOT.rec)){const x=REC[t]||(RE
 if(BOT&&Array.isArray(BOT.games)&&BOT.games.length)GAMES=[...BOT.games,...GAMES].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10);
 if(BOT&&Array.isArray(BOT.players)&&BOT.players.length){PLAYERS.length=0;PLAYERS.push(...BOT.players);}
 const AWARDS=[["MVP","Best player in the league"],["Finals MVP","Best player in the NBA Finals"],["DPOY","Defensive Player of the Year"],["ROTY","Rookie of the Year"],["6MOY","Sixth Man of the Year"],["MIP","Most Improved Player"],["Clutch Player","Most game-winning plays"],["Coach of the Year","Best head coach"],["Owner of the Year","Best team owner"]];
-const RULES=[["League format",["12 teams in 2 conferences of 6","12-week regular season, then play-in, playoffs and NBA Finals"]],
+const RULES=[["League format",["16 teams in 2 conferences of 8","12-week regular season, then play-in, playoffs and NBA Finals"]],
 ["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 20 players per roster","Owners sign players with /sign and release with /release"]],
 ["Player eligibility",["Must be in the Discord and signed up through free agency","One team at a time","Alt accounts are banned"]],
 ["Free agency and trades",["Free agents post in #free-agents","Every move goes in #transactions and is confirmed by staff","Trades need both owners plus staff approval; deadline is end of Week 8"]],
@@ -247,7 +255,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const T=n=>TEAMS.find(t=>t.n===n);
 const open=TEAMS.filter(t=>!t.o);
 document.getElementById("upd").textContent=UPDATED;
-document.getElementById("chips").innerHTML=[`<em>12</em> teams`,`<em>${TEAMS.length-open.length}</em> owners`,`<em>${open.length}</em> teams need an owner`,`Max <em>20</em> per roster`,`<em>12</em>-week season`].map(x=>`<span class="chip">${x}</span>`).join("");
+document.getElementById("chips").innerHTML=[`<em>${TEAMS.length}</em> teams`,`<em>${TEAMS.length-open.length}</em> owners`,`<em>${open.length}</em> teams need an owner`,`Max <em>20</em> per roster`,`<em>12</em>-week season`].map(x=>`<span class="chip">${x}</span>`).join("");
 document.getElementById("dots").innerHTML=["West","East"].map((cf,ci)=>STAND[cf].map((n,i)=>{const t=T(n),x=ci?720+ (i%3)*150:180+(i%3)*150,y=i<3?95:325;return `<circle cx="${x}" cy="${y}" r="20" fill="${t.p}" stroke="${t.a}" stroke-width="5"/>`}).join("")).join("");
 
 const rec=n=>REC[n]||{w:0,l:0,pf:0,pa:0};
