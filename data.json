@@ -7,7 +7,7 @@
    "Manny"
   ],
   "Sacramento Kings": [
-   "الحب والثقة",
+   "就是愛",
    "Moist Xan"
   ],
   "Oklahoma City Thunder": [
@@ -71,15 +71,18 @@
   ],
   "Miami Heat": [],
   "Charlotte Hornets": [],
-  "San Antonio Spurs": [],
+  "San Antonio Spurs": [
+   "Mac"
+  ],
   "Minnesota Timberwolves": [
    "Diamond"
   ]
  },
  "owners": {
   "Indiana Pacers": "Batman",
+  "San Antonio Spurs": "Mac",
   "Orlando Magic": "star 💫",
-  "Sacramento Kings": "الحب والثقة",
+  "Sacramento Kings": "就是愛",
   "Los Angeles Lakers": "BRYSON",
   "Cleveland Cavaliers": "Reaper🇩🇴😪😲",
   "Atlanta Hawks": "NOTCOACHPRAXIT",
@@ -93,5 +96,5 @@
  "games": [],
  "rec": {},
  "players": [],
- "updated": "December 10, 2026 at 9:56 PM"
+ "updated": "December 10, 2026 at 10:07 PM"
 }
