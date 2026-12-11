@@ -23,6 +23,8 @@ TEAMS = [
     "Oklahoma City Thunder", "Utah Jazz", "Los Angeles Lakers",
     "Boston Celtics", "Orlando Magic", "Indiana Pacers",
     "Brooklyn Nets", "Cleveland Cavaliers", "Atlanta Hawks",
+    "Miami Heat", "Charlotte Hornets", "San Antonio Spurs",
+    "Minnesota Timberwolves",
 ]
 # A member of a team who also has a role whose name contains one of these
 # words is shown as that team's owner.
@@ -102,6 +104,10 @@ NICK["Atlanta Hawks"] += ["atl"]
 NICK["Denver Nuggets"] += ["den"]
 NICK["Utah Jazz"] += ["uta"]
 NICK["Boston Celtics"] += ["bos"]
+NICK["Miami Heat"] += ["mia"]
+NICK["Charlotte Hornets"] += ["cha"]
+NICK["San Antonio Spurs"] += ["sas", "sa"]
+NICK["Minnesota Timberwolves"] += ["min", "wolves", "twolves"]
 FINAL = re.compile(r"^\W*final\W*\s*(.+?)\s+(\d+)\s*[-\u2013\u2014:]\s*(\d+)\s+(.+?)\W*$", re.I)
 LINE = re.compile(r"^[\s\-*>\u2022]*(.+?)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*$")
 STATS = ["pts", "reb", "ast", "stl", "blk"]
