@@ -312,6 +312,7 @@ try{d=await fetch("https://league-bot.wbryson312.workers.dev/transactions",{cach
 if(!d){box.innerHTML='<p class="mute">Transactions couldn\'t load right now. Try again in a minute.</p>';return}
 const posts=(d.posts||[]).map(p=>{const tm=TEAMS.find(t=>String(p.text).includes(t.n));const lines=String(p.text).replace(/`/g,"").split("\n").map(l=>l.replace(/^>\s?/,"").trim()).filter(l=>l&&!/^:[a-z_]+:/.test(l));
 return {at:p.at,team:tm&&tm.n,text:lines.slice(0,2).join(" ").replace(/^.*? - \s*/,"").replace(/^>\s?/,"").replace(/@player\s*/g,"").replace(/\s+/g," ").trim()}});
+for(let k=posts.length-1;k>=0;k--){if(/^has /.test(posts[k].text)||/Offered by \.?$/.test(posts[k].text))posts.splice(k,1);}
 const V={join:"joined the",leave:"left the",owner:"is now the owner of the"};
 const moves=(d.moves||[]).filter(m=>!posts.some(p=>p.team===m.team&&p.text.includes(m.name)&&Math.abs(Date.parse(p.at)-Date.parse(m.at))<1800000)).map(m=>({at:m.at,team:m.team,text:`${m.name} ${V[m.type]||m.type} ${m.team}`}));
 const items=[...moves,...posts].filter(i=>i.text).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,30);
