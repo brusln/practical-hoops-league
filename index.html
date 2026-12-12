@@ -206,24 +206,24 @@ A fan-run Roblox league. Not affiliated with the National Basketball Association
 let LIVE=null;try{LIVE=await fetch("data.json?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
 let BOT=null;try{BOT=await fetch("https://league-bot.wbryson312.workers.dev/data",{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
 const RBX=(BOT&&BOT.roblox)||{};
-let UPDATED="December 9, 2026";
+let UPDATED="December 12, 2026";
 const TEAMS=[
 {n:"Denver Nuggets",c:"West",o:"realonesknowit",p:"#0E2240",a:"#FEC524"},
 {n:"Memphis Grizzlies",c:"West",o:"Kdot12",p:"#12173F",a:"#5D76A9"},
-{n:"Sacramento Kings",c:"West",o:"",p:"#5A2D81",a:"#63727A"},
-{n:"Oklahoma City Thunder",c:"West",o:"Manny",p:"#007AC1",a:"#EF3B24"},
+{n:"Sacramento Kings",c:"West",o:"就是愛",p:"#5A2D81",a:"#63727A"},
+{n:"Oklahoma City Thunder",c:"West",o:"",p:"#007AC1",a:"#EF3B24"},
 {n:"Utah Jazz",c:"West",o:"zeze",p:"#002B5C",a:"#F9A01B"},
 {n:"Los Angeles Lakers",c:"West",o:"Bryson",p:"#552583",a:"#FDB927"},
 {n:"Boston Celtics",c:"East",o:"max",p:"#007A33",a:"#BA9653"},
-{n:"Orlando Magic",c:"East",o:"",p:"#0077C0",a:"#C4CED4"},
+{n:"Orlando Magic",c:"East",o:"Patrick_Star",p:"#0077C0",a:"#C4CED4"},
 {n:"Indiana Pacers",c:"East",o:"Batman",p:"#002D62",a:"#FDBB30"},
 {n:"Brooklyn Nets",c:"East",o:"Swift",p:"#1b1b1b",a:"#FFFFFF"},
 {n:"Cleveland Cavaliers",c:"East",o:"Reaperoo",p:"#860038",a:"#FDBB30"},
-{n:"Atlanta Hawks",c:"East",o:"",p:"#E03A3E",a:"#C1D32F"},
-{n:"Miami Heat",c:"East",o:"",p:"#98002E",a:"#F9A01B"},
-{n:"Charlotte Hornets",c:"East",o:"",p:"#1D1160",a:"#00788C"},
-{n:"San Antonio Spurs",c:"West",o:"",p:"#1b1b1b",a:"#C4CED4"},
-{n:"Minnesota Timberwolves",c:"West",o:"",p:"#0C2340",a:"#78BE20"}];
+{n:"Atlanta Hawks",c:"East",o:"NOTCOACHPRAXIT",p:"#E03A3E",a:"#C1D32F"},
+{n:"Miami Heat",c:"East",o:"Flikz",p:"#98002E",a:"#F9A01B"},
+{n:"Charlotte Hornets",c:"East",o:"marston",p:"#1D1160",a:"#00788C"},
+{n:"San Antonio Spurs",c:"West",o:"Mac",p:"#1b1b1b",a:"#C4CED4"},
+{n:"Minnesota Timberwolves",c:"West",o:"Diamond",p:"#0C2340",a:"#78BE20"}];
 /* Rosters: everyone with the team's role in Discord. */
 let ROSTER_DATE="December 9, 2026";
 const ROSTERS={
@@ -305,7 +305,7 @@ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 
 if(Object.keys(REC).length)document.getElementById("standLede").textContent="Updated automatically from /scores in the Discord. Seeds 1\u20133 make the playoffs, 4\u20135 meet in the play-in, and 6 is out.";
 if(GAMES.length)document.getElementById("recent").innerHTML=`<h3>Recent results</h3><div class="games">${GAMES.map(g=>{const hw=g.hs>g.as;return `<div class="gm"><div class="${hw?"win":""}"><span><span class="sw" style="background:${(T(g.home)||{}).p}"></span>${esc(g.home)}</span><b>${g.hs}</b></div><div class="${hw?"":"win"}"><span><span class="sw" style="background:${(T(g.away)||{}).p}"></span>${esc(g.away)}</span><b>${g.as}</b></div><small>Final \u00b7 ${esc(g.date||"")}</small></div>`}).join("")}</div>`;
-const WEEK1=[["Indiana Pacers","Cleveland Cavaliers",1,"Sat 9 PM EST"],["Los Angeles Lakers","Orlando Magic",0,"Sun 3 PM EST"],["Boston Celtics","Miami Heat",0,"Sat 10 PM EST"],["Brooklyn Nets","Charlotte Hornets",0,"Sat 7 PM EST"],["Denver Nuggets","San Antonio Spurs",0,"Sat 8 PM EST"],["Memphis Grizzlies","Minnesota Timberwolves",0,"Sat 5 PM EST"],["Sacramento Kings","Atlanta Hawks",0,"Sat 6 PM EST"],["Oklahoma City Thunder","Utah Jazz"]];
+const WEEK1=[["Indiana Pacers","Cleveland Cavaliers",1,"Sat 9 PM EST"],["Los Angeles Lakers","Utah Jazz",0,"Sat 9 PM EST"],["Boston Celtics","Miami Heat",0,"Sat 10 PM EST"],["Brooklyn Nets","Charlotte Hornets",0,"Sat 7 PM EST"],["Denver Nuggets","San Antonio Spurs",0,"Sat 8 PM EST"],["Memphis Grizzlies","Minnesota Timberwolves",0,"Sat 5 PM EST"],["Sacramento Kings","Atlanta Hawks",0,"Sat 6 PM EST"],["Oklahoma City Thunder","Orlando Magic"]];
 document.getElementById("week1").innerHTML=WEEK1.map(([a,b,g,tm])=>`<div class="wkg${g?" gotw":""}"><div><span class="sw" style="background:${(T(a)||{}).p}"></span>${esc(a)}</div><div><span class="sw" style="background:${(T(b)||{}).p}"></span>@ ${esc(b)}</div><small>${g?"🔥 Game of the Week":"Week 1"}${tm?" · "+tm:" · time TBD"}</small></div>`).join("");
 (async()=>{const box=document.getElementById("movesBox");let d=null;
 try{d=await fetch("https://league-bot.wbryson312.workers.dev/transactions",{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
