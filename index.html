@@ -4,123 +4,236 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NBA Practical Basketball League</title>
-<meta name="claude:search" content="A league hub website for a fan-run Roblox Practical Basketball league called NBA, Season 1. It shows standings by conference, all 14 teams with owners and colors, every team roster with a name search, player stat leaders, schedule status, awards, the rulebook and open staff jobs. Looks like a sports league site with a hardwood court picture, scoreboard-style headings and team color cards.">
+<meta name="claude:search" content="League hub for a fan-run Roblox Practical Basketball league called NBA, Season 1. Live scores ticker, conference standings, schedule and results, league leaders, Week 1 recap and awards, sortable player stats with search and team filter, team stats, team cards with records, rosters, transactions, awards, rulebook and staff jobs. Dark arena look with a hardwood court, scoreboard numbers and team colors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: loud, game-night sports site, but tidy like a box score.
-   IDEA: the arena — a hardwood court and a scoreboard.
-   PICTURE: top-down maple court with the season in the center circle.
-   COLOUR and TYPE: maple + ink + one sharp red; Oswald scoreboard caps-free titles, Inter body.
-   LAYOUT: sticky section nav, full-width bands, tables that stack on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101216);--band:light-dark(#f4f1ea,#171a20);--ink:light-dark(#121418,#eef0f3);--mute:light-dark(#5a5f68,#a3a9b3);--line:light-dark(#e2ddd2,#2a2f38);--red:#e0313b;--maple:#e7c38a;--maple2:#d7a764}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: game-night arena — loud headlines, tidy like a box score.
+   IDEA: scoreboard + hardwood. Dark hero and ticker, light content bands, team colors as accents.
+   TYPE: Oswald for titles and numbers, Inter for body. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1115);--band:light-dark(#f5f3ee,#151820);--card:light-dark(#ffffff,#1a1e27);
+--ink:light-dark(#111318,#eef0f4);--mute:light-dark(#5d626c,#a2a8b3);--line:light-dark(#e4e0d6,#282d38);
+--red:#e0313b;--gold:#f2b632;--maple:#e7c38a;--night:#0d0f14;--night2:#171b24;
+--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);--r:14px}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.alt{background:var(--band)}.mute{color:var(--mute)}.lede{max-width:65ch;margin:8px 0 24px}
-pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
-table{width:100%;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+h1,h2,h3,h4{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}.mute{color:var(--mute)}
+.kick{display:inline-block;font:700 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.lede{max-width:62ch;margin:8px 0 0}
+.sub{font-family:Oswald,sans-serif;font-size:24px;margin:36px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.card>h3{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card>h3 small{font:600 13px Inter,sans-serif;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:light-dark(#faf8f3,#1f2430)}
+tbody tr:last-child td{border-bottom:0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font:700 12px Inter,sans-serif;border-radius:999px;padding:4px 10px;background:var(--band);border:1px solid var(--line);white-space:nowrap}
+.pill.w{background:#16a34a1a;color:#15803d;border-color:#16a34a40}.pill.l{background:#e0313b14;color:var(--red);border-color:#e0313b40}
+.filt{display:flex;gap:8px;flex-wrap:wrap}
+.filt button,.btn{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search],select{font:15px Inter,sans-serif;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center}
+.empty b{display:block;font-family:Oswald,sans-serif;font-size:24px;margin-bottom:6px}
+@media(max-width:640px){table{font-size:13px}th,td{padding:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
-<body>
 
-<style>
-nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
-nav .wrap{display:flex;align-items:center;gap:4px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none}
-nav b{font-family:Oswald,sans-serif;font-size:22px;margin-right:16px;flex:none}nav b i{color:var(--red);font-style:normal}
-nav a{flex:none;color:inherit;text-decoration:none;padding:14px 10px;font-weight:600;font-size:15px;opacity:.8;border-bottom:3px solid transparent}
-nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--red);outline:none}
-</style>
-<nav><div class="wrap"><b>NBA<i>.</i></b>
-<a href="#standings">Standings</a><a href="#recap">Week 1</a><a href="#teams">Teams</a><a href="#rosters">Rosters</a><a href="#moves">Transactions</a><a href="#stats">Stats</a><a href="#schedule">Schedule</a><a href="#awards">Awards</a><a href="#rules">Rules</a><a href="#join">Join</a></div></nav>
+/* NAV + TICKER */
+.top{position:sticky;top:0;z-index:10}
+nav{background:var(--night);color:#fff;border-bottom:1px solid #222733}
+nav .wrap{display:flex;align-items:center;gap:2px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav .logo{font-family:Oswald,sans-serif;font-size:22px;margin-right:14px;flex:none;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav .logo i{color:var(--red);font-style:normal}
+nav .ball{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a4d,#e0631b 60%,#b84a10);box-shadow:inset 0 0 0 1.5px #0004}
+nav a.l{flex:none;color:#c9ced8;text-decoration:none;padding:15px 10px;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
+nav a.l:hover,nav a.l.on{color:#fff;border-color:var(--red)}
+.ticker{background:var(--night2);color:#fff;border-bottom:1px solid #222733;overflow:hidden}
+.ticker .row{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,16px)}
+.tk{flex:none;display:grid;grid-template-columns:auto auto;gap:0 14px;padding:8px 18px;border-right:1px solid #2a2f3b;font-size:13px;font-weight:600;color:#aeb4bf}
+.tk .w{color:#fff;font-weight:800}.tk b{font-variant-numeric:tabular-nums;text-align:right}
+.tk small{grid-column:1/-1;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.tk.lbl{display:flex;align-items:center;font:700 11px Inter,sans-serif;letter-spacing:.14em;color:var(--red);text-transform:uppercase;padding-left:0}
 
-<style>
-.hero{background:#14171c;color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
-.hero h1{font-size:clamp(40px,7vw,76px)}.hero h1 span{color:var(--red)}
-.hero p{color:#c9ced6;max-width:60ch;margin:10px 0 0}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}
-.chip{background:#22262e;border:1px solid #333944;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;white-space:nowrap}
-.chip em{color:var(--maple);font-style:normal}
-.court{display:block;width:100%;max-width:1240px;margin:0 auto;height:auto}
-</style>
-<header class="hero"><div class="wrap">
-<h1>Season 1 is <span>live</span>. Every possession counts.</h1>
-<p>The home of our Roblox Practical Basketball league: 14 teams, two conferences and a title on the line. Everything from the Discord, in one place.</p>
-<div class="chips" id="chips"></div>
-<svg class="court" viewBox="0 0 1200 420" role="img" aria-label="Top-down basketball court with Season 1 in the center circle">
-<defs><linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ecc993"/><stop offset="1" stop-color="#d4a462"/></linearGradient>
-<pattern id="pl" width="60" height="420" patternUnits="userSpaceOnUse"><rect width="60" height="420" fill="url(#wd)"/><rect x="58" width="2" height="420" fill="#c4945a" opacity=".35"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="420" fill="url(#pl)"/>
-<rect x="0" y="0" width="1200" height="420" fill="#fff" opacity=".06"/>
-<g fill="none" stroke="#fff" stroke-width="4">
-<rect x="20" y="20" width="1160" height="380"/><line x1="600" y1="20" x2="600" y2="400"/><circle cx="600" cy="210" r="70"/>
-<rect x="20" y="140" width="190" height="140" fill="#e0313b" fill-opacity=".85"/><rect x="990" y="140" width="190" height="140" fill="#e0313b" fill-opacity=".85"/>
-<circle cx="210" cy="210" r="60"/><circle cx="990" cy="210" r="60"/>
-<path d="M20 50 H150 A190 190 0 0 1 150 370 H20"/><path d="M1180 50 H1050 A190 190 0 0 0 1050 370 H1180"/></g>
-<circle cx="600" cy="210" r="66" fill="#14171c"/>
-<text x="600" y="203" fill="#fff" font-family="Oswald,sans-serif" font-size="30" font-weight="700" text-anchor="middle">SEASON 1</text>
-<text x="600" y="232" fill="#e7c38a" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle">14 teams</text>
-<g id="dots"></g>
-</svg>
-</div></header>
+/* HERO */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#2a1216 0%,transparent 60%),var(--night);color:#fff;padding:clamp(32px,5vw,64px) max(5vw,16px) 0;position:relative}
+.hero h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.01em;max-width:17ch}.hero h1 span{color:var(--red)}
+.hero p{color:#c3c9d3;max-width:58ch;margin:14px 0 0;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:11px 20px;background:var(--red);color:#fff}
+.cta a.g{background:transparent;border:1px solid #3a404d;color:#e6e9ef}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(45%,170px),1fr));gap:12px;margin:30px 0}
+.tile{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:var(--r);padding:16px 18px}
+.tile b{display:block;font-family:Oswald,sans-serif;font-size:36px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9aa1ad;font-weight:700;margin-top:6px}
+.tile em{display:block;font-style:normal;color:var(--maple);font-size:13px;margin-top:4px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.court{display:block;width:100%;max-width:1240px;margin:0 auto;height:auto;border-radius:16px 16px 0 0}
 
-<style>
-.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.card h3{padding:14px 16px;border-bottom:1px solid var(--line)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+/* STANDINGS */
+.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
 tr.cut td{border-bottom:2px dashed var(--red)}
-.key{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:14px}
-#recent h3{margin:28px 0 12px}.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.gm{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.gm div{display:flex;justify-content:space-between;gap:10px;font-weight:600}.gm div.win{font-weight:800}.gm div b{font-variant-numeric:tabular-nums}.gm small{color:var(--mute)}
-</style>
-<section class="band alt" id="standings"><div class="wrap">
-<h2>Standings</h2>
-<p class="lede mute" id="standLede">No games played yet, so every team is 0-0. Seeds 1–3 make the playoffs, 4–5 meet in the play-in, and 6 is out.</p>
-<div class="conf" id="conf"></div>
-<div class="key mute"><span>Tiebreakers: head-to-head, then point differential, then points scored</span></div>
-<div id="recent"></div>
-</div></section>
+.seed{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font:700 12px Inter;background:var(--band)}
+.seed.p{background:#16a34a;color:#fff}.seed.pi{background:var(--gold);color:#111}
+.key{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;align-items:center}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.gm{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;box-shadow:var(--shadow)}
+.gm div{display:flex;justify-content:space-between;gap:10px;font-weight:600;padding:2px 0;color:var(--mute)}
+.gm div.win{color:var(--ink);font-weight:800}.gm div b{font-family:Oswald,sans-serif;font-size:20px;font-variant-numeric:tabular-nums}
+.gm small{display:block;color:var(--mute);font-size:12px;margin-top:4px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 
-<style>
-.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
-.tm{border-radius:12px;padding:18px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.tm::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;border:10px solid var(--a);opacity:.5}
-.tm h3{font-size:24px;position:relative}.tm small{display:block;opacity:.85;font-weight:600;position:relative}
-.own{position:relative;font-weight:600}.open{background:#fff;color:#111;border-radius:999px;padding:3px 10px;font-size:13px;display:inline-block}
-.filt{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.filt button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-</style>
-<section class="band" id="recap"><div class="wrap">
-<h2>Week 1 Recap</h2>
-<p class="lede mute">Awards and stat leaders from the Week 1 box scores. Leaders are single-game highs.</p>
-<style>
+/* SCHEDULE */
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.wkg{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--card);box-shadow:var(--shadow);position:relative}
+.wkg div{display:flex;align-items:center;gap:8px;font-weight:700;padding:3px 0}
+.wkg small{display:block;color:var(--mute);font-size:13px;margin-top:6px;font-weight:600}
+.wkg.gotw{border:2px solid var(--red)}.wkg.gotw::before{content:"🔥 Game of the Week";position:absolute;top:-11px;left:14px;background:var(--red);color:#fff;font:800 11px Inter;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.wkg.fin small{color:#15803d}.wkg.ff small{color:var(--red)}
+
+/* LEADERS */
+.lead{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.ld{padding:16px 18px}
+.ld h4{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-family:Inter,sans-serif;font-weight:800;margin-bottom:12px}
+.ld .top1{display:flex;justify-content:space-between;align-items:end;gap:10px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.ld .top1 b{font-size:18px;display:block}.ld .top1 small{color:var(--mute);font-weight:600;font-size:13px}
+.ld .top1 strong{font-family:Oswald,sans-serif;font-size:42px;line-height:.9;color:var(--red)}
+.ld ol{list-style:none;margin:0;padding:0}.ld li{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.ld li i{font-style:normal;color:var(--mute);font-weight:700;font-size:12px}
+.ld li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld li b{font-variant-numeric:tabular-nums}
+.bar{grid-column:2/-1;height:4px;border-radius:4px;background:var(--band);overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--red))}
+
+/* RECAP (static Week 1 blocks) */
 .w1top{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:28px}
-.w1card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg);border-top:5px solid var(--c,var(--red))}
+.w1card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:var(--card);border-top:5px solid var(--c,var(--red));box-shadow:var(--shadow)}
 .w1card small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .w1card h3{font-size:28px;margin:6px 0 2px}
 .w1card .w1sub{color:var(--mute);font-size:14px}
 .w1card .w1ln{font-family:Oswald,Impact,sans-serif;font-size:20px;margin-top:10px}
 .w1card p{margin:8px 0 0;font-size:14px}
-.w1h{font-family:Oswald,Impact,sans-serif;font-size:22px;margin:8px 0 12px}
+.w1h{font-family:Oswald,Impact,sans-serif;font-size:24px;margin:8px 0 12px}
 .w1team{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.w1team li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:5px solid var(--c)}
+.w1team li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:5px solid var(--c);background:var(--card)}
 .w1team b{display:block}.w1team span{font-size:13px;color:var(--mute)}
 .w1lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.w1lead div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
-.w1lead h4{margin:0 0 8px;font-family:Oswald,Impact,sans-serif;font-size:18px}
+.w1lead>div{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--card)}
+.w1lead h4{margin:0 0 8px;font-size:18px}
 .w1lead ol{margin:0;padding-left:20px}.w1lead li{padding:3px 0;font-size:14px}
 .w1lead li b{float:right;font-variant-numeric:tabular-nums}
 .w1lead li i{font-style:normal;color:var(--mute);font-size:12px}
+
+/* STATS TABLE */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input{width:min(100%,260px)}
+th.sort{cursor:pointer;user-select:none}th.sort:hover{color:var(--ink)}th.sort.on{color:var(--red)}
+th.sort.on::after{content:" ▼"}
+td.hi{font-weight:800;color:var(--red)}
+.rk{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;font:700 12px Inter;background:var(--band)}
+.rk.g1{background:#f2b632;color:#111}.rk.g2{background:#c9ced6;color:#111}.rk.g3{background:#cd8b52;color:#fff}
+.pn{font-weight:700}.pt{color:var(--mute);font-size:13px;display:flex;align-items:center}
+#statCount{font-size:13px}
+
+/* TEAMS */
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.tm{border-radius:var(--r);padding:18px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s}
+.tm:hover{transform:translateY(-3px)}
+.tm::after{content:"";position:absolute;right:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;border:12px solid var(--a);opacity:.28;z-index:0}
+.tm>*{position:relative;z-index:1}
+.tm h3{font-size:25px;position:relative}.tm small{display:block;opacity:.8;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;position:relative}
+.tm .rec{font-family:Oswald,sans-serif;font-size:30px;position:relative;line-height:1;margin-top:6px}
+.tm .own{position:relative;font-weight:600;font-size:14px}.tm .own span{opacity:.85}
+.open{background:#fff;color:#111;border-radius:999px;padding:3px 10px;font-size:12px;display:inline-block;font-weight:700}
+
+/* ROSTERS */
+.rost{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.rc{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.rc header{padding:12px 16px;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rc header b{font-family:Oswald,sans-serif;font-size:20px}.rc header span{font-size:13px;font-weight:700;opacity:.9;white-space:nowrap}
+.rc ol{margin:0;padding:8px 16px 14px 36px}.rc li{padding:3px 0}
+.rc li.hit{background:#ffe066;color:#111;border-radius:4px;padding-inline:6px;font-weight:700}
+.tag{font-size:11px;font-weight:800;color:var(--red);margin-left:6px;text-transform:uppercase;letter-spacing:.06em}
+.rbx{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.rc p{margin:0;padding:14px 16px;color:var(--mute)}
+#findMsg{font-weight:600}
+
+/* MOVES, AWARDS, RULES, JOBS */
+.tx{display:grid;gap:10px}
+.txi{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.txi .sw{margin-top:6px}.txi b{font-weight:600}.txi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start}
+.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.aw div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.aw b{display:block;font-family:Oswald,sans-serif;font-size:21px}.aw span{color:var(--mute);font-size:14px}
+.rules{columns:2 340px;column-gap:40px}
+.rules div{break-inside:avoid;margin-bottom:22px}.rules h3{font-size:20px;margin-bottom:6px}
+.rules ul{margin:0;padding-left:20px}.rules li{margin:3px 0}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.jobs div{border-left:4px solid var(--red);background:var(--card);border-radius:8px;padding:14px 16px}
+.jobs b{display:block;font-size:16px}.jobs span{color:var(--mute);font-size:14px}
+footer{background:var(--night);color:#a9afba;font-size:14px}footer b{color:#fff}footer a{color:#fff}
 </style>
+</head>
+<body>
+
+<div class="top">
+<nav><div class="wrap"><a class="logo" href="#"><span class="ball"></span>NBA<i>.</i></a>
+<a class="l" href="#standings">Standings</a><a class="l" href="#schedule">Schedule</a><a class="l" href="#leaders">Leaders</a><a class="l" href="#recap">Week 1 Recap</a><a class="l" href="#stats">Player Stats</a><a class="l" href="#teamstats">Team Stats</a><a class="l" href="#teams">Teams</a><a class="l" href="#rosters">Rosters</a><a class="l" href="#moves">Transactions</a><a class="l" href="#more">Awards &amp; Rules</a></div></nav>
+<div class="ticker"><div class="row" id="ticker"><span class="tk lbl">Scores</span></div></div>
+</div>
+
+<header class="hero"><div class="wrap">
+<span class="kick">Season 1 · Week 2</span>
+<h1>Season 1 is <span>live</span>. Every possession counts.</h1>
+<p>The home of our Roblox Practical Basketball league: 14 teams, two conferences and a title on the line. Live standings, stats and rosters straight from the Discord.</p>
+<div class="cta"><a href="https://discord.gg/nbaleauge">Join the Discord</a><a class="g" href="#standings">Standings</a><a class="g" href="#stats">Player stats</a></div>
+<div class="tiles" id="tiles"></div>
+<svg class="court" viewBox="0 0 1200 380" role="img" aria-label="Top-down basketball court with every team's colors">
+<defs><linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ecc993"/><stop offset="1" stop-color="#d4a462"/></linearGradient>
+<pattern id="pl" width="60" height="380" patternUnits="userSpaceOnUse"><rect width="60" height="380" fill="url(#wd)"/><rect x="58" width="2" height="380" fill="#c4945a" opacity=".35"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="380" fill="url(#pl)"/>
+<g fill="none" stroke="#fff" stroke-width="4">
+<rect x="20" y="20" width="1160" height="360"/><line x1="600" y1="20" x2="600" y2="380"/><circle cx="600" cy="200" r="70"/>
+<rect x="20" y="130" width="190" height="140" fill="#e0313b" fill-opacity=".85"/><rect x="990" y="130" width="190" height="140" fill="#e0313b" fill-opacity=".85"/>
+<circle cx="210" cy="200" r="60"/><circle cx="990" cy="200" r="60"/>
+<path d="M20 40 H150 A190 190 0 0 1 150 360 H20"/><path d="M1180 40 H1050 A190 190 0 0 0 1050 360 H1180"/></g>
+<circle cx="600" cy="200" r="66" fill="#0d0f14"/>
+<text x="600" y="193" fill="#fff" font-family="Oswald,sans-serif" font-size="30" font-weight="700" text-anchor="middle">SEASON 1</text>
+<text x="600" y="222" fill="#e7c38a" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle">14 teams</text>
+<g id="dots"></g>
+</svg>
+</div></header>
+
+<section class="band alt" id="standings"><div class="wrap">
+<div class="head"><div><span class="kick">The race</span><h2>Standings</h2><p class="lede mute" id="standLede">Updated automatically from /scores in the Discord.</p></div></div>
+<div class="conf" id="conf"></div>
+<div class="key mute"><span><span class="seed p">1</span> Playoffs (seeds 1–3)</span><span><span class="seed pi">4</span> Play-in (seeds 4–5)</span><span>Tiebreakers: head-to-head, point differential, points scored</span></div>
+<div id="recent"></div>
+</div></section>
+
+<section class="band" id="schedule"><div class="wrap">
+<div class="head"><div><span class="kick">Game nights</span><h2>Schedule</h2><p class="lede mute">Owners DM the commissioner to set a game time. All games are played in the commissioner's or co-owner's gym. Games not played by the deadline are forfeits.</p></div>
+<div class="filt" id="wkTabs"><button data-w="2" aria-pressed="true">Week 2</button><button data-w="1" aria-pressed="false">Week 1</button></div></div>
+<p class="mute" id="wkNote" style="margin:-8px 0 16px;font-weight:600"></p>
+<div class="wk" id="week1"></div>
+</div></section>
+
+<section class="band alt" id="leaders"><div class="wrap">
+<div class="head"><div><span class="kick">Who's hot</span><h2>League leaders</h2><p class="lede mute">Per-game averages from the official box scores. Updates whenever new stats are added.</p></div></div>
+<div class="lead" id="leadGrid"></div>
+</div></section>
+
+<section class="band" id="recap"><div class="wrap">
+<div class="head"><div><span class="kick">Week 1</span><h2>Week 1 Recap</h2><p class="lede mute">Awards and highlights from Week 1. Leaders here are single-game highs.</p></div></div>
 <div class="w1top">
 <div class="w1card" style="--c:#FDBB30"><small>🏆 Player of the Week</small><h3>ZpecTJossue</h3><div class="w1sub">Indiana Pacers</div><div class="w1ln">45 PTS · 6 AST · 16/20 FG · 13/15 3PT</div><p>Dropped 45 to win the Game of the Week on the road in Cleveland, and hit 13 threes.</p></div>
 <div class="w1card" style="--c:#5A2D81"><small>👑 Team of the Week</small><h3>Sacramento Kings</h3><div class="w1sub">1-0 · +53 point differential</div><div class="w1ln">Kings 111, Thunder 58</div><p>The biggest win of the week. Five Kings scored, led by painreeks (30) and XanderRambles2 (27).</p></div>
@@ -152,108 +265,50 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 <div><h4>🧤 Steals</h4><ol><li>Eduarlyn678 <i>CLE</i><b>4</b></li><li>Nonqut <i>LAL</i><b>2</b></li><li>Jet_516 <i>SAC</i><b>1</b></li><li>ayden0807b <i>IND</i><b>1</b></li><li>Stevenmoney19 <i>SAC</i><b>1</b></li></ol></div>
 <div><h4>🚫 Blocks</h4><ol><li>painreeks <i>SAC</i><b>3</b></li><li>Xxim_betterkeedxX <i>IND</i><b>3</b></li><li>iDgoat102 <i>BKN</i><b>1</b></li><li>Stevenmoney19 <i>SAC</i><b>1</b></li><li>GetDRAXKED <i>SAC</i><b>1</b></li></ol></div>
 </div>
+
 </div></section>
 
-<section class="band" id="teams"><div class="wrap">
-<h2>Teams</h2>
-<p class="lede mute">Each team is run by a Team Owner. Open teams are looking for an owner: apply with a ticket in the Discord.</p>
-<div class="filt" id="filt"><button data-f="all" aria-pressed="true">All 14</button><button data-f="West" aria-pressed="false">West</button><button data-f="East" aria-pressed="false">East</button><button data-f="open" aria-pressed="false">Need an owner</button></div>
+<section class="band alt" id="stats"><div class="wrap">
+<div class="head"><div><span class="kick">Box score data</span><h2>Player stats</h2><p class="lede mute">Every player's per-game numbers. Click a column to sort, search a name, or filter by team.</p></div></div>
+<div class="tools"><input id="pSearch" type="search" placeholder="Search a player" aria-label="Search a player"><select id="pTeam" aria-label="Filter by team"></select><div class="filt" id="pMode"><button data-m="avg" aria-pressed="true">Per game</button><button data-m="tot" aria-pressed="false">Totals</button></div><span class="mute" id="statCount"></span></div>
+<div id="statBox"></div>
+</div></section>
+
+<section class="band" id="teamstats"><div class="wrap">
+<div class="head"><div><span class="kick">By the numbers</span><h2>Team stats</h2><p class="lede mute">Records and scoring for every team. Points come from /scores, so forfeits count as 20–0.</p></div></div>
+<div class="card scroll"><table id="tsTable"></table></div>
+</div></section>
+
+<section class="band alt" id="teams"><div class="wrap">
+<div class="head"><div><span class="kick">The franchises</span><h2>Teams</h2><p class="lede mute">Each team is run by a Team Owner. Open teams are looking for an owner: apply with a ticket in the Discord.</p></div>
+<div class="filt" id="filt"><button data-f="all" aria-pressed="true">All 14</button><button data-f="West" aria-pressed="false">West</button><button data-f="East" aria-pressed="false">East</button><button data-f="open" aria-pressed="false">Need an owner</button></div></div>
 <div class="teams" id="teamGrid"></div>
 </div></section>
 
-<style>
-.find{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.find input{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,340px)}
-.find input:focus-visible{outline:3px solid var(--red);outline-offset:1px}
-#findMsg{font-weight:600}
-.rost{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
-.rc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
-.rc header{padding:12px 16px;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.rc header b{font-family:Oswald,sans-serif;font-size:20px}.rc header span{font-size:13px;font-weight:600;opacity:.9;white-space:nowrap}
-.rc ol{margin:0;padding:8px 16px 14px 36px}.rc li{padding:3px 0}
-.rc li.hit{background:#ffe066;color:#111;border-radius:4px;padding-inline:6px;font-weight:700}
-.tag{font-size:12px;font-weight:700;color:var(--red);margin-left:6px}
-.rbx{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
-.rc p{margin:0;padding:14px 16px;color:var(--mute)}
-</style>
 <section class="band" id="rosters"><div class="wrap">
-<h2>Rosters</h2>
-<p class="lede mute">Every player on every team, straight from the team roles in the Discord. Type your name (or Roblox name) to check you're on a roster. Link your Roblox with /link in the Discord.</p>
-<div class="find"><input id="find" type="search" placeholder="Search your name" aria-label="Search your name" autocomplete="off"><span id="findMsg" role="status"></span></div>
+<div class="head"><div><span class="kick">Live from Discord</span><h2>Rosters</h2><p class="lede mute">Every player on every team, straight from the team roles. Search your name or Roblox name to check you're on a roster. Link your Roblox with /link in the Discord.</p></div>
+<div class="tools" style="margin:0"><input id="find" type="search" placeholder="Search your name" aria-label="Search your name" autocomplete="off"></div></div>
+<p id="findMsg" role="status" style="margin:-8px 0 14px"></p>
 <div class="rost" id="rost"></div>
 <p class="mute" style="margin-top:14px;font-size:14px">Rosters as of <span id="rupd"></span>. Not on the right team? Open a ticket in the Discord.</p>
 </div></section>
 
-<style>
-.empty{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center}
-.empty b{display:block;font-family:Oswald,sans-serif;font-size:26px;margin-bottom:6px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-</style>
-<section class="band alt" id="stats"><div class="wrap">
-<h2>Player stats</h2>
-<p class="lede mute">Per-game averages from the official box scores. Pick a stat to sort the leaders. Updated through Week 1.</p>
-<div class="tabs filt" id="statTabs"></div>
-<div id="statBox"></div>
-</div></section>
-
-<style>
-.tx{display:grid;gap:10px;max-width:780px}
-.txi{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.txi .sw{margin-top:6px;flex:none}.txi b{font-weight:600}.txi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.wkg{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.wkg div{display:flex;align-items:center;gap:8px;font-weight:600;padding:3px 0}.wkg small{color:var(--mute);font-size:13px}
-.wkg.gotw{border:2px solid var(--red)}.wkg.gotw small{color:var(--red);font-weight:700}
-</style>
 <section class="band alt" id="moves"><div class="wrap">
-<h2>Transactions</h2>
-<p class="lede mute">Every signing, release and new owner, straight from the Discord. This updates on its own every few minutes.</p>
+<div class="head"><div><span class="kick">Signings and moves</span><h2>Transactions</h2><p class="lede mute">Every signing, release and new owner, straight from the Discord. Updates on its own every few minutes.</p></div></div>
 <div class="tx" id="movesBox"><p class="mute">Loading transactions…</p></div>
 </div></section>
 
-<section class="band" id="schedule"><div class="wrap">
-<h2>Schedule</h2>
-<p class="lede mute">Week 1 · every game must be played by Saturday, December 12 at 11:59 PM CT in the league gym. Both teams DM the commissioner to set a time.</p>
-<div class="wk" id="week1"></div>
-</div></section>
-
-<style>
-.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
-.aw div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
-.aw b{display:block;font-family:Oswald,sans-serif;font-size:22px}.aw span{color:var(--mute);font-size:15px}
-</style>
-<section class="band alt" id="awards"><div class="wrap">
-<h2>Awards</h2>
-<p class="lede mute">Handed out on Awards Night at the end of the season. Winners will be listed here.</p>
-<div class="aw" id="aw"></div>
-</div></section>
-
-<style>
-.rules{columns:2 340px;column-gap:40px}
-.rules div{break-inside:avoid;margin-bottom:22px}.rules h3{font-size:20px;margin-bottom:6px}
-.rules ul{margin:0;padding-left:20px}.rules li{margin:3px 0}
-</style>
-<section class="band" id="rules"><div class="wrap">
-<h2>Rulebook</h2>
-<p class="lede mute">The short version of the official rulebook in #rules. Not knowing the rules is not an excuse.</p>
-<div class="rules" id="rulesBox"></div>
-</div></section>
-
-<style>
-.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
-.jobs div{border-left:4px solid var(--red);background:var(--bg);border-radius:8px;padding:14px 16px}
-.jobs b{display:block;font-size:17px}.jobs span{color:var(--mute);font-size:15px}
-footer{background:#14171c;color:#c9ced6;font-size:14px}footer b{color:#fff}
-</style>
-<section class="band alt" id="join"><div class="wrap">
-<h2>Join the staff</h2>
-<p class="lede mute">The league is growing. Open a ticket in the Discord to apply for any of these.</p>
-<div class="jobs" id="jobs"></div>
+<section class="band" id="more"><div class="wrap">
+<div class="two">
+<div><span class="kick">End of season</span><h2>Awards</h2><p class="lede mute" style="margin-bottom:18px">Handed out on Awards Night at the end of the season.</p><div class="aw" id="aw"></div></div>
+<div><span class="kick">Get involved</span><h2>Join the staff</h2><p class="lede mute" style="margin-bottom:18px">Open a ticket in the Discord to apply for any of these.</p><div class="jobs" id="jobs"></div></div>
+</div>
+<div style="margin-top:48px"><span class="kick">Know the rules</span><h2 id="rules">Rulebook</h2><p class="lede mute" style="margin-bottom:20px">The short version of the official rulebook in #rules. Not knowing the rules is not an excuse.</p><div class="rules" id="rulesBox"></div></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
 <b>NBA Practical Basketball League · Season 1</b><br>
-A fan-run Roblox league. Not affiliated with the National Basketball Association. Last updated <span id="upd"></span>.
+A fan-run Roblox league. Not affiliated with the National Basketball Association. <a href="https://discord.gg/nbaleauge">discord.gg/nbaleauge</a> · Last updated <span id="upd"></span>.
 </div></footer>
 
 <script>
@@ -261,104 +316,144 @@ A fan-run Roblox league. Not affiliated with the National Basketball Association
 let LIVE=null;try{LIVE=await fetch("data.json?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
 let BOT=null;try{BOT=await fetch("https://league-bot.wbryson312.workers.dev/data",{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
 const RBX=(BOT&&BOT.roblox)||{};
-let UPDATED="December 12, 2026";
+let UPDATED="December 13, 2026";
 const TEAMS=[
-{n:"Denver Nuggets",c:"West",o:"realonesknowit",p:"#0E2240",a:"#FEC524"},
-{n:"Memphis Grizzlies",c:"West",o:"Kdot12",p:"#12173F",a:"#5D76A9"},
-{n:"Sacramento Kings",c:"West",o:"就是愛",p:"#5A2D81",a:"#63727A"},
-{n:"Oklahoma City Thunder",c:"West",o:"moon 🌙",p:"#007AC1",a:"#EF3B24"},
-{n:"Utah Jazz",c:"West",o:"zeze",p:"#002B5C",a:"#F9A01B"},
-{n:"Los Angeles Lakers",c:"West",o:"Bryson",p:"#552583",a:"#FDB927"},
-{n:"Boston Celtics",c:"East",o:"max",p:"#007A33",a:"#BA9653"},
-{n:"Indiana Pacers",c:"East",o:"Batman",p:"#002D62",a:"#FDBB30"},
-{n:"Brooklyn Nets",c:"East",o:"Swift",p:"#1b1b1b",a:"#FFFFFF"},
-{n:"Cleveland Cavaliers",c:"East",o:"Reaperoo",p:"#860038",a:"#FDBB30"},
-{n:"Miami Heat",c:"East",o:"Flikz",p:"#98002E",a:"#F9A01B"},
-{n:"Charlotte Hornets",c:"East",o:"marston",p:"#1D1160",a:"#00788C"},
-{n:"San Antonio Spurs",c:"West",o:"Mac",p:"#1b1b1b",a:"#C4CED4"},
-{n:"Minnesota Timberwolves",c:"West",o:"Diamond",p:"#0C2340",a:"#78BE20"}];
-/* Rosters: everyone with the team's role in Discord. */
-let ROSTER_DATE="December 9, 2026";
-const ROSTERS={
-"Denver Nuggets":["realonesknowit"],
-"Memphis Grizzlies":["Kdot12"],
-"Sacramento Kings":[],
-"Oklahoma City Thunder":["Manny"],
-"Utah Jazz":["zeze"],
-"Los Angeles Lakers":["Bryson","Vex Duke","JUSTEAMGC","KnoxTh@Goa1","jay","Shnaggy","2KJ","Exo"],
-"Boston Celtics":["max","BroncosAre#1"],
-"Indiana Pacers":["Batman","★Infinity★","Cat","Jonlb8","JRlovesGOD","Kazuo","Kiyuhio","XENITH"],
-"Brooklyn Nets":["Swift","9cive","Dr Lopez","R2K"],
-"Cleveland Cavaliers":["Reaperoo","chrxme","jamel888","leezy","Lxzz","Vince"],
-"Miami Heat":[],
-"Charlotte Hornets":[],
-"San Antonio Spurs":[],
-"Minnesota Timberwolves":[]};
+{n:"Denver Nuggets",s:"DEN",c:"West",o:"realonesknowit",p:"#0E2240",a:"#FEC524"},
+{n:"Memphis Grizzlies",s:"MEM",c:"West",o:"Kdot12",p:"#12173F",a:"#5D76A9"},
+{n:"Sacramento Kings",s:"SAC",c:"West",o:"就是愛",p:"#5A2D81",a:"#63727A"},
+{n:"Oklahoma City Thunder",s:"OKC",c:"West",o:"moon 🌙",p:"#007AC1",a:"#EF3B24"},
+{n:"Utah Jazz",s:"UTA",c:"West",o:"zeze",p:"#002B5C",a:"#F9A01B"},
+{n:"Los Angeles Lakers",s:"LAL",c:"West",o:"Bryson",p:"#552583",a:"#FDB927"},
+{n:"Boston Celtics",s:"BOS",c:"East",o:"max",p:"#007A33",a:"#BA9653"},
+{n:"Indiana Pacers",s:"IND",c:"East",o:"Batman",p:"#002D62",a:"#FDBB30"},
+{n:"Brooklyn Nets",s:"BKN",c:"East",o:"Swift",p:"#1b1b1b",a:"#FFFFFF"},
+{n:"Cleveland Cavaliers",s:"CLE",c:"East",o:"Reaperoo",p:"#860038",a:"#FDBB30"},
+{n:"Miami Heat",s:"MIA",c:"East",o:"Flikz",p:"#98002E",a:"#F9A01B"},
+{n:"Charlotte Hornets",s:"CHA",c:"East",o:"marston",p:"#1D1160",a:"#00788C"},
+{n:"San Antonio Spurs",s:"SAS",c:"West",o:"Mac",p:"#1b1b1b",a:"#C4CED4"},
+{n:"Minnesota Timberwolves",s:"MIN",c:"West",o:"Diamond",p:"#0C2340",a:"#78BE20"}];
+let ROSTER_DATE="December 12, 2026";
+const ROSTERS={};for(const t of TEAMS)ROSTERS[t.n]=[];
 if(LIVE&&LIVE.rosters){for(const t of TEAMS){if(LIVE.rosters[t.n])ROSTERS[t.n]=LIVE.rosters[t.n];if(LIVE.owners&&LIVE.owners[t.n])t.o=LIVE.owners[t.n];}if(LIVE.updated){UPDATED=LIVE.updated;ROSTER_DATE=LIVE.updated}}
 if(BOT&&BOT.rosters){for(const t of TEAMS){if(BOT.rosters[t.n])ROSTERS[t.n]=BOT.rosters[t.n];t.o=(BOT.owners&&BOT.owners[t.n])||"";}ROSTER_DATE="just now (live from the Discord)";}
-/* Standings: order as posted in #standings. Update w/l/pf/pa after each game night. */
-const STAND={West:["Sacramento Kings","Denver Nuggets","Los Angeles Lakers","Utah Jazz","Oklahoma City Thunder","Memphis Grizzlies","San Antonio Spurs","Minnesota Timberwolves"],
-East:["Brooklyn Nets","Cleveland Cavaliers","Indiana Pacers","Boston Celtics","Miami Heat","Charlotte Hornets"]};
-const REC={}; /* e.g. "Utah Jazz":{w:1,l:0,pf:30,pa:22} */
-/* Player stats: add one object per player once games are played. */
+const STAND={West:["Sacramento Kings","Memphis Grizzlies","San Antonio Spurs","Los Angeles Lakers","Utah Jazz","Denver Nuggets","Minnesota Timberwolves","Oklahoma City Thunder"],
+East:["Brooklyn Nets","Charlotte Hornets","Indiana Pacers","Cleveland Cavaliers","Miami Heat","Boston Celtics"]};
+const REC={};
 const PLAYERS=[{"name":"Jet_516","team":"Sacramento Kings","gp":1,"pts":26,"reb":3,"ast":16,"stl":1,"blk":0,"tpm":8},{"name":"XanderRambles2","team":"Sacramento Kings","gp":1,"pts":27,"reb":0,"ast":0,"stl":0,"blk":0,"tpm":9},{"name":"painreeks","team":"Sacramento Kings","gp":1,"pts":30,"reb":5,"ast":5,"stl":0,"blk":3,"tpm":5},{"name":"Stevenmoney19","team":"Sacramento Kings","gp":1,"pts":23,"reb":3,"ast":4,"stl":1,"blk":1,"tpm":6},{"name":"GetDRAXKED","team":"Sacramento Kings","gp":1,"pts":5,"reb":9,"ast":6,"stl":1,"blk":1,"tpm":1},{"name":"Mir2213194","team":"Free agent (ex-Hawks)","gp":1,"pts":0,"reb":0,"ast":1,"stl":0,"blk":0,"tpm":0},{"name":"XG_BACO","team":"Free agent (ex-Hawks)","gp":1,"pts":0,"reb":0,"ast":0,"stl":0,"blk":0,"tpm":0},{"name":"Jaymoney201446","team":"Free agent (ex-Hawks)","gp":1,"pts":2,"reb":0,"ast":2,"stl":0,"blk":0,"tpm":0},{"name":"50k_jvibezz","team":"Free agent (ex-Hawks)","gp":1,"pts":7,"reb":2,"ast":1,"stl":0,"blk":0,"tpm":1},{"name":"Eduarlyn678","team":"Cleveland Cavaliers","gp":1,"pts":21,"reb":4,"ast":11,"stl":4,"blk":0,"tpm":5},{"name":"richrage0","team":"Cleveland Cavaliers","gp":1,"pts":24,"reb":1,"ast":3,"stl":0,"blk":0,"tpm":8},{"name":"Hhjhmhllkl","team":"Cleveland Cavaliers","gp":1,"pts":31,"reb":0,"ast":12,"stl":0,"blk":0,"tpm":7},{"name":"asafsfsc","team":"Cleveland Cavaliers","gp":1,"pts":33,"reb":5,"ast":4,"stl":0,"blk":0,"tpm":4},{"name":"Leonardvasq","team":"Cleveland Cavaliers","gp":1,"pts":2,"reb":6,"ast":4,"stl":0,"blk":1,"tpm":0},{"name":"ayden0807b","team":"Indiana Pacers","gp":1,"pts":27,"reb":2,"ast":14,"stl":1,"blk":0,"tpm":8},{"name":"ZpecTJossue","team":"Indiana Pacers","gp":1,"pts":45,"reb":2,"ast":6,"stl":0,"blk":0,"tpm":13},{"name":"Jonlb8","team":"Indiana Pacers","gp":1,"pts":21,"reb":2,"ast":8,"stl":0,"blk":0,"tpm":7},{"name":"reemid_reee","team":"Indiana Pacers","gp":1,"pts":15,"reb":1,"ast":2,"stl":0,"blk":0,"tpm":2},{"name":"Xxim_betterkeedxX","team":"Indiana Pacers","gp":1,"pts":8,"reb":5,"ast":2,"stl":0,"blk":3,"tpm":1},{"name":"Zenzuu96","team":"Boston Celtics","gp":1,"pts":9,"reb":0,"ast":13,"stl":0,"blk":0,"tpm":3},{"name":"7343Y7","team":"Boston Celtics","gp":1,"pts":47,"reb":0,"ast":2,"stl":0,"blk":0,"tpm":13},{"name":"Bobbysmurt5","team":"Boston Celtics","gp":1,"pts":0,"reb":0,"ast":0,"stl":0,"blk":0,"tpm":0},{"name":"kingofdogs53421","team":"Boston Celtics","gp":1,"pts":6,"reb":4,"ast":2,"stl":0,"blk":1,"tpm":2},{"name":"Yuta3518","team":"Boston Celtics","gp":1,"pts":6,"reb":1,"ast":0,"stl":0,"blk":0,"tpm":0},{"name":"bedwarsdoodooproguys","team":"Brooklyn Nets","gp":1,"pts":21,"reb":4,"ast":11,"stl":0,"blk":0,"tpm":7},{"name":"JusB1002","team":"Brooklyn Nets","gp":1,"pts":23,"reb":2,"ast":7,"stl":0,"blk":0,"tpm":7},{"name":"robloxboy02749","team":"Brooklyn Nets","gp":1,"pts":27,"reb":2,"ast":3,"stl":0,"blk":0,"tpm":7},{"name":"iDgoat102","team":"Brooklyn Nets","gp":1,"pts":23,"reb":8,"ast":4,"stl":0,"blk":1,"tpm":7},{"name":"kboy6614","team":"Brooklyn Nets / Utah Jazz","gp":2,"pts":18,"reb":14,"ast":11,"stl":1,"blk":0,"tpm":0},{"name":"weeriyy","team":"Los Angeles Lakers","gp":1,"pts":13,"reb":0,"ast":1,"stl":0,"blk":0,"tpm":3},{"name":"Nonqut","team":"Los Angeles Lakers","gp":1,"pts":32,"reb":0,"ast":10,"stl":2,"blk":0,"tpm":5},{"name":"qaurac","team":"Los Angeles Lakers","gp":1,"pts":25,"reb":0,"ast":3,"stl":0,"blk":0,"tpm":7},{"name":"Jayden_11654","team":"Los Angeles Lakers","gp":1,"pts":4,"reb":1,"ast":5,"stl":0,"blk":0,"tpm":0},{"name":"munchafv","team":"Los Angeles Lakers","gp":1,"pts":15,"reb":3,"ast":0,"stl":0,"blk":0,"tpm":2},{"name":"ISTHA_JJ","team":"Utah Jazz","gp":1,"pts":27,"reb":1,"ast":9,"stl":0,"blk":0,"tpm":9},{"name":"Demigodjuju007","team":"Utah Jazz","gp":1,"pts":30,"reb":2,"ast":8,"stl":0,"blk":0,"tpm":10},{"name":"Agdeestroying","team":"Utah Jazz","gp":1,"pts":0,"reb":2,"ast":3,"stl":0,"blk":0,"tpm":0}]; /* Week 1 box scores. Staff /stats entries are added on top. */
 if(LIVE&&LIVE.rec)Object.assign(REC,LIVE.rec);if(LIVE&&Array.isArray(LIVE.players))PLAYERS.push(...LIVE.players);
 let GAMES=(LIVE&&Array.isArray(LIVE.games))?LIVE.games:[];
 if(BOT&&BOT.rec){for(const [t,r] of Object.entries(BOT.rec)){const x=REC[t]||(REC[t]={w:0,l:0,pf:0,pa:0});x.w+=r.w;x.l+=r.l;x.pf+=r.pf;x.pa+=r.pa;}}
-if(BOT&&Array.isArray(BOT.games)&&BOT.games.length)GAMES=[...BOT.games,...GAMES].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10);
+if(BOT&&Array.isArray(BOT.games)&&BOT.games.length)GAMES=[...BOT.games,...GAMES];
 if(BOT&&Array.isArray(BOT.players)&&BOT.players.length){PLAYERS.length=0;PLAYERS.push(...BOT.players);}
+const WEEKS={
+1:{note:"Week 1 is complete. Every game has a result.",games:[["Indiana Pacers","Cleveland Cavaliers",1,"Final: Pacers 116, Cavaliers 111"],["Utah Jazz","Los Angeles Lakers",0,"Final: Lakers 91, Jazz 80"],["Brooklyn Nets","Boston Celtics",0,"Final: Nets 106, Celtics 71"],["Charlotte Hornets","Minnesota Timberwolves",0,"Final: Hornets win by forfeit"],["Memphis Grizzlies","Miami Heat",0,"Final: Grizzlies win by forfeit"],["Denver Nuggets","San Antonio Spurs",0,"Final: Spurs win by forfeit"],["Sacramento Kings","Oklahoma City Thunder",0,"Final: Kings 111, Thunder 58"]]},
+2:{note:"⏰ Deadline: Sunday, December 13 at 12:00 PM CT (1 PM EST)",games:[["Los Angeles Lakers","Brooklyn Nets",1,""],["Indiana Pacers","Charlotte Hornets",0,""],["Sacramento Kings","Cleveland Cavaliers",0,""],["Utah Jazz","San Antonio Spurs",0,""],["Boston Celtics","Minnesota Timberwolves",0,""],["Miami Heat","Denver Nuggets",0,""],["Memphis Grizzlies","Oklahoma City Thunder",0,""]]}};
 const AWARDS=[["MVP","Best player in the league"],["Finals MVP","Best player in the NBA Finals"],["DPOY","Defensive Player of the Year"],["ROTY","Rookie of the Year"],["6MOY","Sixth Man of the Year"],["MIP","Most Improved Player"],["Clutch Player","Most game-winning plays"],["Coach of the Year","Best head coach"],["Owner of the Year","Best team owner"]];
 const RULES=[["League format",["14 teams in 2 conferences (8 West, 6 East)","12-week regular season, then play-in, playoffs and NBA Finals"]],
-["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 20 players per roster","Owners sign players with /sign and release with /release"]],
+["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 20 players per roster","Owners sign free agents with /offer"]],
+["Roster lock",["Rosters are locked: players can't switch teams","/demand is disabled","You can only leave a team if your team releases you","Owners can still sign free agents and make trades"]],
 ["Player eligibility",["Must be in the Discord and signed up through free agency","One team at a time","Alt accounts are banned"]],
-["Free agency and trades",["Free agents post in #free-agents","Every move goes in #transactions and is confirmed by staff","Trades need both owners plus staff approval; deadline is end of Week 8"]],
-["Game day",["Private lobbies, home team hosts","Ready within 10 minutes or it's a forfeit","Overtime: first team to score wins","Final score goes in #scores with a screenshot"]],
+["Game day",["Games are played in the commissioner's or co-owner's gym","Ready within 10 minutes or it's a forfeit","Overtime: first team to score wins","Send the box score after every game"]],
 ["Fair play",["No exploits, glitches, cheats or macros","No harassment or insults","Respect refs and staff"]],
 ["Playoffs",["Seeds 1–3 in each conference go straight in","Seeds 4 and 5 play one play-in game; 6 is out","Rounds best-of-3, NBA Finals best-of-5"]],
 ["Appeals",["Report problems through a ticket","Staff review evidence before any punishment","One appeal per punishment, reviewed by a different staff member"]]];
-const JOBS=[["Team Owners","Run one of the open franchises"],["Head Coaches","Help owners with lineups and practice"],["Referees","Join lobbies, watch games, report rule breaks"],["Streamers","Stream league games live"],["Commentators","Call the action on streamed games"],["Film Crew","Record games for proof and highlights"],["Stats Team","Log box scores and update standings"],["Media Team","Graphics, highlights and Top 10 plays"],["Moderators","Keep chat safe and handle reports"]];
+const JOBS=[["Team Owners","Run an open franchise"],["Head Coaches","Help owners with lineups"],["Referees","Watch games and report rule breaks"],["Streamers","Stream league games live"],["Commentators","Call the action on streams"],["Film Crew","Record games for highlights"],["Stats Team","Log box scores and standings"],["Media Team","Graphics and Top 10 plays"],["Moderators","Keep chat safe"]];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const T=n=>TEAMS.find(t=>t.n===n);
-const open=TEAMS.filter(t=>!t.o);
-document.getElementById("upd").textContent=UPDATED;
-document.getElementById("chips").innerHTML=[`<em>${TEAMS.length}</em> teams`,`<em>${TEAMS.length-open.length}</em> owners`,`<em>${open.length}</em> teams need an owner`,`Max <em>20</em> per roster`,`<em>12</em>-week season`].map(x=>`<span class="chip">${x}</span>`).join("");
-document.getElementById("dots").innerHTML=["West","East"].map((cf,ci)=>STAND[cf].map((n,i)=>{const t=T(n),x=ci?720+ (i%3)*150:180+(i%3)*150,y=i<3?95:325;return `<circle cx="${x}" cy="${y}" r="20" fill="${t.p}" stroke="${t.a}" stroke-width="5"/>`}).join("")).join("");
-
+const $=id=>document.getElementById(id);
+const T=n=>TEAMS.find(t=>t.n===n)||{};
+const nick=n=>String(n).split(" ").slice(-1)[0];
 const rec=n=>REC[n]||{w:0,l:0,pf:0,pa:0};
-document.getElementById("conf").innerHTML=["West","East"].map(cf=>{
-const rows=STAND[cf].map(n=>({n,...rec(n)}));
-const pc=r=>r.w+r.l?r.w/(r.w+r.l):0;if(Object.keys(REC).length)rows.sort((a,b)=>pc(b)-pc(a)||(b.pf-b.pa)-(a.pf-a.pa)||b.pf-a.pf);
-return `<div class="card"><h3>${cf==="West"?"Western":"Eastern"} Conference</h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n">PCT</th><th class="n">DIFF</th></tr></thead><tbody>${rows.map((r,i)=>{const g=r.w+r.l,pct=g?(r.w/g).toFixed(3).replace(/^0/,""):".000",d=r.pf-r.pa;return `<tr class="${i===2||i===4?"cut":""}"><td class="n">${i+1}</td><td><span class="sw" style="background:${T(r.n).p}"></span>${esc(r.n)}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${pct}</td><td class="n">${d>0?"+":""}${d}</td></tr>`}).join("")}</tbody></table></div></div>`}).join("");
+const pct=r=>r.w+r.l?r.w/(r.w+r.l):0;
+const fmtPct=r=>r.w+r.l?(r.w/(r.w+r.l)).toFixed(3).replace(/^0/,""):".000";
+const sortRows=rows=>rows.sort((a,b)=>pct(b)-pct(a)||(b.pf-b.pa)-(a.pf-a.pa)||b.pf-a.pf);
+const open=TEAMS.filter(t=>!t.o);
+GAMES=GAMES.filter((g,i,a)=>a.findIndex(x=>x.home===g.home&&x.away===g.away&&x.hs===g.hs&&x.as===g.as)===i);
+$("upd").textContent=UPDATED;
 
-const grid=document.getElementById("teamGrid");
-const drawTeams=f=>{grid.innerHTML=TEAMS.filter(t=>f==="all"||(f==="open"?!t.o:t.c===f)).map(t=>`<div class="tm" style="background:${t.p};--a:${t.a}"><div><small>${t.c==="West"?"Western":"Eastern"} Conference</small><h3>${esc(t.n)}</h3></div><div class="own">${t.o?"Owner: "+esc(t.o):'<span class="open">Needs an owner</span>'} · ${(ROSTERS[t.n]||[]).length}/20 players</div></div>`).join("")};
+/* players: team lookup by name for teams that changed (e.g. kboy6614) */
+const teamOf=p=>{if(T(p.team).n)return p.team;const s=String(p.team);let best=null,bi=1e9;for(const t of TEAMS){const i=s.indexOf(t.n);if(i>=0&&i<bi){bi=i;best=t.n}}return best||p.team};
+const avg=(p,k)=>p.gp?p[k]/p.gp:0;
+
+/* TICKER */
+$("ticker").innerHTML+=GAMES.map(g=>{const hw=g.hs>g.as;return `<div class="tk"><small>Final</small><span class="${hw?"":"w"}">${esc(T(g.away).s||g.away)}</span><b class="${hw?"":"w"}">${g.as}</b><span class="${hw?"w":""}">${esc(T(g.home).s||g.home)}</span><b class="${hw?"w":""}">${g.hs}</b></div>`}).join("")+WEEKS[2].games.map(([a,b])=>`<div class="tk"><small>Week 2</small><span>${esc(T(a).s)}</span><b>–</b><span>${esc(T(b).s)}</span><b>–</b></div>`).join("");
+
+/* HERO TILES */
+const played=GAMES.length, pts=GAMES.reduce((s,g)=>s+g.hs+g.as,0);
+const realGames=GAMES.filter(g=>!(Math.min(g.hs,g.as)===0&&Math.max(g.hs,g.as)===20));
+const topP=[...PLAYERS].sort((a,b)=>avg(b,"pts")-avg(a,"pts"))[0];
+const best=sortRows(TEAMS.map(t=>({n:t.n,...rec(t.n)})))[0];
+const big=[...realGames].sort((a,b)=>Math.abs(b.hs-b.as)-Math.abs(a.hs-a.as))[0];
+$("tiles").innerHTML=[
+[TEAMS.length,"Teams",`${TEAMS.length-open.length} with owners`],
+[played,"Games played",`${realGames.length} played, ${played-realGames.length} forfeits`],
+[PLAYERS.length,"Players with stats","from the box scores"],
+[topP?avg(topP,"pts").toFixed(0):"–","Top scorer PPG",topP?topP.name:""],
+[best&&best.w?best.w+"-"+best.l:"–","Best record",best&&best.w?best.n:""],
+[big?"+"+Math.abs(big.hs-big.as):"–","Biggest win",big?(big.hs>big.as?big.home:big.away):""]
+].map(([b,s,e])=>`<div class="tile"><b>${esc(b)}</b><span>${s}</span><em>${esc(e)}</em></div>`).join("");
+$("dots").innerHTML=["West","East"].map((cf,ci)=>STAND[cf].map((n,i)=>{const t=T(n),x=ci?720+(i%3)*150:180+(i%3)*150,y=[85,315,200][Math.floor(i/3)]||200;return `<circle cx="${x}" cy="${y}" r="20" fill="${t.p}" stroke="${t.a}" stroke-width="5"/>`}).join("")).join("");
+
+/* STANDINGS */
+$("conf").innerHTML=["West","East"].map(cf=>{
+const rows=sortRows(STAND[cf].map(n=>({n,...rec(n)})));
+return `<div class="card"><h3>${cf==="West"?"Western":"Eastern"} Conference<small>${rows.length} teams</small></h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n">PCT</th><th class="n">PF</th><th class="n">PA</th><th class="n">DIFF</th></tr></thead><tbody>${rows.map((r,i)=>{const d=r.pf-r.pa;return `<tr class="${i===2||i===4?"cut":""}"><td class="n"><span class="seed ${i<3?"p":i<5?"pi":""}">${i+1}</span></td><td><span class="sw" style="background:${T(r.n).p}"></span><b>${esc(r.n)}</b></td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmtPct(r)}</td><td class="n">${r.pf}</td><td class="n">${r.pa}</td><td class="n" style="color:${d>0?"#15803d":d<0?"var(--red)":"inherit"};font-weight:700">${d>0?"+":""}${d}</td></tr>`}).join("")}</tbody></table></div></div>`}).join("");
+if(GAMES.length)$("recent").innerHTML=`<h3 class="sub">Recent results</h3><div class="games">${GAMES.map(g=>{const hw=g.hs>g.as,ff=Math.min(g.hs,g.as)===0&&Math.max(g.hs,g.as)===20;return `<div class="gm"><div class="${hw?"":"win"}"><span><span class="sw" style="background:${T(g.away).p}"></span>${esc(g.away)}</span><b>${g.as}</b></div><div class="${hw?"win":""}"><span><span class="sw" style="background:${T(g.home).p}"></span>${esc(g.home)}</span><b>${g.hs}</b></div><small>${ff?"Final · Forfeit":"Final"}${g.date?" · "+esc(g.date):""}</small></div>`}).join("")}</div>`;
+
+/* SCHEDULE */
+const drawWeek=w=>{const W=WEEKS[w];$("wkNote").textContent=W.note;
+$("week1").innerHTML=W.games.map(([a,b,g,tm])=>{const cls=(g?" gotw":"")+(/forfeit/i.test(tm)&&!/Final: \w+ \d/.test(tm)?" ff":tm?" fin":"");return `<div class="wkg${cls}"><div><span class="sw" style="background:${T(a).p}"></span>${esc(a)}</div><div><span class="sw" style="background:${T(b).p}"></span>@ ${esc(b)}</div><small>${tm?esc(tm):"Game time: TBD · owners, DM your time"}</small></div>`}).join("")};
+drawWeek(2);
+$("wkTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawWeek(b.dataset.w)});
+
+/* LEADERS */
+const LCATS=[["pts","Points per game","🏀"],["ast","Assists per game","🎯"],["reb","Rebounds per game","💪"],["tpm","3-pointers per game","🔥"],["stl","Steals per game","🧤"],["blk","Blocks per game","🚫"]];
+$("leadGrid").innerHTML=PLAYERS.length?LCATS.map(([k,label,ic])=>{const r=[...PLAYERS].filter(p=>p.gp).sort((a,b)=>avg(b,k)-avg(a,k)).slice(0,5);const mx=avg(r[0],k)||1,t1=T(teamOf(r[0]));
+return `<div class="card ld"><h4>${ic} ${label}</h4><div class="top1"><div><b>${esc(r[0].name)}</b><small>${esc(teamOf(r[0]))}</small></div><strong>${avg(r[0],k).toFixed(1)}</strong></div><ol>${r.slice(1).map((p,i)=>`<li><i>${i+2}</i><span>${esc(p.name)} <small class="mute">${esc(T(teamOf(p)).s||"")}</small></span><b>${avg(p,k).toFixed(1)}</b><div class="bar" style="--c:${T(teamOf(p)).p||"var(--red)"}"><i style="width:${Math.max(4,avg(p,k)/mx*100)}%"></i></div></li>`).join("")}</ol></div>`}).join(""):`<div class="empty"><b>No stats yet</b><span class="mute">Leaders show up after the first box scores are entered.</span></div>`;
+
+/* PLAYER STATS TABLE */
+const COLS=[["gp","GP"],["pts","PTS"],["reb","REB"],["ast","AST"],["stl","STL"],["blk","BLK"],["tpm","3PM"]];
+let sKey="pts",sMode="avg";
+const pTeam=$("pTeam");pTeam.innerHTML=`<option value="">All teams</option>`+TEAMS.map(t=>`<option>${esc(t.n)}</option>`).join("")+`<option value="__fa">Free agents</option>`;
+const val=(p,k)=>k==="gp"?p.gp:sMode==="avg"?avg(p,k):p[k];
+const drawStats=()=>{if(!PLAYERS.length){$("statBox").innerHTML=`<div class="empty"><b>No stats yet</b></div>`;return}
+const q=$("pSearch").value.trim().toLowerCase(),tf=pTeam.value;
+const all=[...PLAYERS].sort((a,b)=>val(b,sKey)-val(a,sKey));
+const rank=new Map(all.map((p,i)=>[p,i+1]));
+const rows=all.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!tf||(tf==="__fa"?/free agent/i.test(p.team):teamOf(p)===tf||String(p.team).includes(tf))));
+const top=Object.fromEntries(COLS.map(([k])=>[k,Math.max(...PLAYERS.map(p=>val(p,k)))]));
+$("statCount").textContent=`${rows.length} of ${PLAYERS.length} players`;
+$("statBox").innerHTML=`<div class="card scroll"><table><thead><tr><th class="n">#</th><th>Player</th>${COLS.map(([k,l])=>`<th class="n sort${k===sKey?" on":""}" data-k="${k}">${l}</th>`).join("")}</tr></thead><tbody>${rows.map(p=>{const r=rank.get(p),t=T(teamOf(p));return `<tr><td class="n"><span class="rk ${r<4?"g"+r:""}">${r}</span></td><td><div class="pn">${esc(p.name)}</div><div class="pt"><span class="sw" style="background:${t.p||"#888"};width:9px;height:9px"></span>${esc(p.team)}</div></td>${COLS.map(([k])=>{const v=val(p,k);return `<td class="n${k!=="gp"&&v===top[k]&&v>0?" hi":""}">${k==="gp"||sMode==="tot"?v:v.toFixed(1)}</td>`}).join("")}</tr>`}).join("")||`<tr><td colspan="9" class="mute" style="text-align:center;padding:24px">No players match.</td></tr>`}</tbody></table></div>`};
+drawStats();
+$("statBox").addEventListener("click",e=>{const th=e.target.closest("th.sort");if(!th)return;sKey=th.dataset.k;drawStats()});
+$("pSearch").addEventListener("input",drawStats);pTeam.addEventListener("change",drawStats);
+$("pMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);sMode=b.dataset.m;drawStats()});
+
+/* TEAM STATS */
+const tRows=sortRows(TEAMS.map(t=>{const r=rec(t.n),g=r.w+r.l,ps=PLAYERS.filter(p=>teamOf(p)===t.n),lead=[...ps].sort((a,b)=>avg(b,"pts")-avg(a,"pts"))[0];
+const last=GAMES.find(x=>x.home===t.n||x.away===t.n);const won=last&&((last.home===t.n)===(last.hs>last.as));
+return {n:t.n,...r,g,ppg:g?r.pf/g:0,opp:g?r.pa/g:0,lead,last,won,tpm:ps.reduce((s,p)=>s+p.tpm,0)}}));
+$("tsTable").innerHTML=`<thead><tr><th class="n">#</th><th>Team</th><th class="n">W-L</th><th class="n">PPG</th><th class="n">OPP PPG</th><th class="n">DIFF</th><th class="n">3PM</th><th>Leading scorer</th><th>Last game</th></tr></thead><tbody>${tRows.map((r,i)=>{const d=r.pf-r.pa;return `<tr><td class="n">${i+1}</td><td><span class="sw" style="background:${T(r.n).p}"></span><b>${esc(r.n)}</b></td><td class="n">${r.w}-${r.l}</td><td class="n">${r.ppg.toFixed(1)}</td><td class="n">${r.opp.toFixed(1)}</td><td class="n" style="color:${d>0?"#15803d":d<0?"var(--red)":"inherit"};font-weight:700">${d>0?"+":""}${d}</td><td class="n">${r.tpm||"–"}</td><td>${r.lead?esc(r.lead.name)+` <span class="mute">${avg(r.lead,"pts").toFixed(1)} PPG</span>`:'<span class="mute">–</span>'}</td><td>${r.last?`<span class="pill ${r.won?"w":"l"}">${r.won?"W":"L"} ${r.last.home===r.n?r.last.hs+"-"+r.last.as:r.last.as+"-"+r.last.hs} vs ${esc(T(r.last.home===r.n?r.last.away:r.last.home).s||"")}</span>`:'<span class="mute">–</span>'}</td></tr>`}).join("")}</tbody>`;
+
+/* TEAMS */
+const grid=$("teamGrid");
+const drawTeams=f=>{grid.innerHTML=TEAMS.filter(t=>f==="all"||(f==="open"?!t.o:t.c===f)).map(t=>{const r=rec(t.n),tr=tRows.find(x=>x.n===t.n);return `<div class="tm" style="background:linear-gradient(135deg,${t.p},${t.p}dd);--a:${t.a}"><div><small>${t.c==="West"?"Western":"Eastern"} Conference</small><h3>${esc(t.n)}</h3><div class="rec">${r.w}-${r.l}</div></div><div class="own">${t.o?"<span>Owner:</span> "+esc(t.o):'<span class="open">Needs an owner</span>'}<br><span>${(ROSTERS[t.n]||[]).length}/20 players${tr&&tr.lead?" · Top scorer: "+esc(tr.lead.name):""}</span></div></div>`}).join("")};
 drawTeams("all");
-document.getElementById("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawTeams(b.dataset.f)});
+$("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawTeams(b.dataset.f)});
 
-document.getElementById("rupd").textContent=ROSTER_DATE;
-const rost=document.getElementById("rost"),findMsg=document.getElementById("findMsg");
+/* ROSTERS */
+$("rupd").textContent=ROSTER_DATE;
+const rost=$("rost"),findMsg=$("findMsg");
 const drawRost=q=>{q=q.trim().toLowerCase();let hits=[];
 rost.innerHTML=TEAMS.map(t=>{const ps=ROSTERS[t.n]||[];
 const li=ps.map(p=>{const h=q&&(p.toLowerCase().includes(q)||(RBX[p]||"").toLowerCase().includes(q));if(h)hits.push(p+" ("+t.n+")");return `<li class="${h?"hit":""}">${esc(p)}${p===t.o?'<span class="tag">Owner</span>':""}${RBX[p]?'<span class="rbx">\u{1F3AE} '+esc(RBX[p])+'</span>':""}</li>`}).join("");
 return `<div class="rc"><header style="background:${t.p}"><b>${esc(t.n)}</b><span>${ps.length}/20</span></header>${ps.length?`<ol>${li}</ol>`:`<p>No players yet${t.o?"":" · needs an owner"}</p>`}</div>`}).join("");
 findMsg.textContent=!q?"":hits.length?"Found: "+hits.join(", "):"Not on a roster yet";};
 drawRost("");
-document.getElementById("find").addEventListener("input",e=>drawRost(e.target.value));
-const STATS=[["pts","PPG"],["reb","RPG"],["ast","APG"],["stl","SPG"],["blk","BPG"],["tpm","3PM"]];
-const tabs=document.getElementById("statTabs"),box=document.getElementById("statBox");
-tabs.innerHTML=STATS.map((s,i)=>`<button data-s="${s[0]}" aria-pressed="${i===0}">${s[1]}</button>`).join("");
-const drawStats=k=>{if(!PLAYERS.length){box.innerHTML=`<div class="empty"><b>Stats start on Week 1 game night</b><span class="mute">League leaders in points, rebounds, assists, steals and blocks will show up here after the first games are played.</span></div>`;return}
-const avg=(p,s)=>p.gp?p[s]/p.gp:0;const rows=[...PLAYERS].sort((a,b)=>avg(b,k)-avg(a,k));
-box.innerHTML=`<div class="card scroll"><table class="stack"><thead><tr><th>#</th><th>Player</th><th>Team</th><th class="n">GP</th>${STATS.map(s=>`<th class="n">${s[1]}</th>`).join("")}</tr></thead><tbody>${rows.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td class="n">${p.gp}</td>${STATS.map(s=>`<td class="n">${avg(p,s[0]).toFixed(1)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
-drawStats("pts");
-tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of tabs.children)x.setAttribute("aria-pressed",x===b);drawStats(b.dataset.s)});
+$("find").addEventListener("input",e=>drawRost(e.target.value));
 
-if(Object.keys(REC).length)document.getElementById("standLede").textContent="Updated automatically from /scores in the Discord. Seeds 1\u20133 make the playoffs, 4\u20135 meet in the play-in, and 6 is out.";
-if(GAMES.length)document.getElementById("recent").innerHTML=`<h3>Recent results</h3><div class="games">${GAMES.map(g=>{const hw=g.hs>g.as;return `<div class="gm"><div class="${hw?"win":""}"><span><span class="sw" style="background:${(T(g.home)||{}).p}"></span>${esc(g.home)}</span><b>${g.hs}</b></div><div class="${hw?"":"win"}"><span><span class="sw" style="background:${(T(g.away)||{}).p}"></span>${esc(g.away)}</span><b>${g.as}</b></div><small>Final \u00b7 ${esc(g.date||"")}</small></div>`}).join("")}</div>`;
-const WEEK1=[["Indiana Pacers","Cleveland Cavaliers",1,"FINAL: Pacers 116, Cavaliers 111"],["Utah Jazz","Los Angeles Lakers",0,"FINAL: Lakers 91, Jazz 80"],["Brooklyn Nets","Boston Celtics",0,"FINAL: Nets 106, Celtics 71"],["Charlotte Hornets","Minnesota Timberwolves",0,"FINAL: Hornets win by forfeit"],["Denver Nuggets","San Antonio Spurs",0,"FINAL: Spurs win by forfeit"],["Memphis Grizzlies","Miami Heat",0,"DOUBLE FORFEIT: both teams lose"],["Sacramento Kings","Oklahoma City Thunder",0,"FINAL: Kings 111, Thunder 58"]];
-document.getElementById("week1").innerHTML=WEEK1.map(([a,b,g,tm])=>`<div class="wkg${g?" gotw":""}"><div><span class="sw" style="background:${(T(a)||{}).p}"></span>${esc(a)}</div><div><span class="sw" style="background:${(T(b)||{}).p}"></span>@ ${esc(b)}</div><small>${g?"🔥 Game of the Week":"Week 1"}${tm?" · "+tm:" · time TBD"}</small></div>`).join("");
-(async()=>{const box=document.getElementById("movesBox");let d=null;
+/* TRANSACTIONS */
+(async()=>{const box=$("movesBox");let d=null;
 try{d=await fetch("https://league-bot.wbryson312.workers.dev/transactions",{cache:"no-store"}).then(r=>r.ok?r.json():null)}catch(e){}
 if(!d){box.innerHTML='<p class="mute">Transactions couldn\'t load right now. Try again in a minute.</p>';return}
 const posts=(d.posts||[]).map(p=>{const tm=TEAMS.find(t=>String(p.text).includes(t.n));const lines=String(p.text).replace(/`/g,"").split("\n").map(l=>l.replace(/^>\s?/,"").trim()).filter(l=>l&&!/^:[a-z_]+:/.test(l));
@@ -367,10 +462,15 @@ for(let k=posts.length-1;k>=0;k--){if(/^has /.test(posts[k].text)||/Offered by \
 const V={join:"joined the",leave:"left the",owner:"is now the owner of the"};
 const moves=(d.moves||[]).filter(m=>!posts.some(p=>p.team===m.team&&p.text.includes(m.name)&&Math.abs(Date.parse(p.at)-Date.parse(m.at))<1800000)).map(m=>({at:m.at,team:m.team,text:`${m.name} ${V[m.type]||m.type} ${m.team}`}));
 const items=[...moves,...posts].filter(i=>i.text).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,30);
-box.innerHTML=items.length?items.map(i=>{const t=T(i.team);return `<div class="txi"><span class="sw" style="background:${t?t.p:"#888"}"></span><div><b>${esc(i.text)}</b><small>${esc(new Date(i.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</small></div></div>`}).join(""):'<p class="mute">No transactions yet.</p>';})();
-document.getElementById("aw").innerHTML=AWARDS.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
-document.getElementById("rulesBox").innerHTML=RULES.map(r=>`<div><h3>${r[0]}</h3><ul>${r[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
-document.getElementById("jobs").innerHTML=JOBS.map(j=>`<div><b>${j[0]}</b><span>${j[1]}</span></div>`).join("");
+box.innerHTML=items.length?items.map(i=>{const t=T(i.team);return `<div class="txi"><span class="sw" style="background:${t.p||"#888"}"></span><div><b>${esc(i.text)}</b><small>${esc(new Date(i.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</small></div></div>`}).join(""):'<p class="mute">No transactions yet.</p>';})();
+
+$("aw").innerHTML=AWARDS.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
+$("rulesBox").innerHTML=RULES.map(r=>`<div><h3>${r[0]}</h3><ul>${r[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("jobs").innerHTML=JOBS.map(j=>`<div><b>${j[0]}</b><span>${j[1]}</span></div>`).join("");
+
+/* nav highlight */
+const links=[...document.querySelectorAll("nav a.l")];const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}},{rootMargin:"-40% 0px -55% 0px"});
+for(const a of links){const s=document.querySelector(a.getAttribute("href"));if(s)io.observe(s)}
 })();
 </script>
 </body>
