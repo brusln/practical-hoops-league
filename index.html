@@ -457,7 +457,7 @@ const WEEKS={
 2:{note:"⏰ Deadline: Sunday, December 13 at 12:00 PM CT (1 PM EST)",games:[["Los Angeles Lakers","Brooklyn Nets",1,""],["Indiana Pacers","Charlotte Hornets",0,""],["Sacramento Kings","Cleveland Cavaliers",0,""],["Utah Jazz","San Antonio Spurs",0,""],["Boston Celtics","Minnesota Timberwolves",0,""],["Miami Heat","Oklahoma City Thunder",0,""],["Memphis Grizzlies","Denver Nuggets",0,""]]}};
 const AWARDS=[["MVP","Best player in the league"],["Finals MVP","Best player in the NBA Finals"],["DPOY","Defensive Player of the Year"],["ROTY","Rookie of the Year"],["6MOY","Sixth Man of the Year"],["MIP","Most Improved Player"],["Clutch Player","Most game-winning plays"],["Coach of the Year","Best head coach"],["Owner of the Year","Best team owner"]];
 const RULES=[["League format",["14 teams in 2 conferences (8 West, 6 East)","12-week regular season, then play-in, playoffs and NBA Finals"]],
-["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 20 players per roster","Owners sign free agents with /offer","Owners must be active, sign players and play their games, or the team is disbanded"]],
+["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 15 players per roster","Owners sign free agents with /offer","Owners must be active, sign players and play their games, or the team is disbanded"]],
 ["Roster lock",["Rosters are locked: players can't switch teams","/demand is disabled","You can only leave a team if your team releases you","Owners can still sign free agents and make trades"]],
 ["Player eligibility",["Must be in the Discord and signed up through free agency","One team at a time","Alt accounts are banned"]],
 ["Game day",["Games are played in the commissioner's or co-owner's gym","Ready within 10 minutes or it's a forfeit","Overtime: first team to score wins","Send the box score after every game"]],
@@ -566,7 +566,7 @@ $("tsTable").innerHTML=`<thead><tr><th class="n">#</th><th>Team</th><th class="n
 
 /* TEAMS */
 const grid=$("teamGrid");
-const drawTeams=f=>{grid.innerHTML=TEAMS.filter(t=>f==="all"||(f==="open"?!t.o:t.c===f)).map(t=>{const r=rec(t.n),tr=tRows.find(x=>x.n===t.n),n=(ROSTERS[t.n]||[]).length;return `<div class="tm" style="--p:${t.p};--a:${t.a}" data-s="${esc(t.s)}"><div class="th"><div><small>${t.c==="West"?"Western":"Eastern"} Conference</small><h3>${esc(t.n)}</h3></div><div class="rec">${r.w}-${r.l}<span>Record</span></div></div><div class="own">${t.o?"<span>Owner:</span> <b>"+esc(t.o)+"</b>":'<span class="open">Needs an owner</span>'}<br><span>${n}/20 players${tr&&tr.lead?" · Top scorer: "+esc(tr.lead.name):""}</span><div class="bar2"><i style="width:${n/20*100}%"></i></div></div></div>`}).join("")};
+const drawTeams=f=>{grid.innerHTML=TEAMS.filter(t=>f==="all"||(f==="open"?!t.o:t.c===f)).map(t=>{const r=rec(t.n),tr=tRows.find(x=>x.n===t.n),n=(ROSTERS[t.n]||[]).length;return `<div class="tm" style="--p:${t.p};--a:${t.a}" data-s="${esc(t.s)}"><div class="th"><div><small>${t.c==="West"?"Western":"Eastern"} Conference</small><h3>${esc(t.n)}</h3></div><div class="rec">${r.w}-${r.l}<span>Record</span></div></div><div class="own">${t.o?"<span>Owner:</span> <b>"+esc(t.o)+"</b>":'<span class="open">Needs an owner</span>'}<br><span>${n}/15 players${tr&&tr.lead?" · Top scorer: "+esc(tr.lead.name):""}</span><div class="bar2"><i style="width:${n/15*100}%"></i></div></div></div>`}).join("")};
 drawTeams("all");
 $("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawTeams(b.dataset.f)});
 
@@ -576,7 +576,7 @@ const rost=$("rost"),findMsg=$("findMsg");
 const drawRost=q=>{q=q.trim().toLowerCase();let hits=[];
 rost.innerHTML=TEAMS.map(t=>{const ps=ROSTERS[t.n]||[];
 const li=ps.map(p=>{const h=q&&(p.toLowerCase().includes(q)||(RBX[p]||"").toLowerCase().includes(q));if(h)hits.push(p+" ("+t.n+")");return `<li class="${h?"hit":""}">${esc(p)}${p===t.o?'<span class="tag">Owner</span>':""}${RBX[p]?'<span class="rbx">\u{1F3AE} '+esc(RBX[p])+'</span>':""}</li>`}).join("");
-return `<div class="rc" style="--p:${t.p}"><header><span>${mono(t.n)}<b>${esc(t.n)}</b></span><span class="cnt">${ps.length}/20</span></header>${ps.length?`<ol>${li}</ol>`:`<p>No players yet${t.o?"":" · needs an owner"}</p>`}</div>`}).join("");
+return `<div class="rc" style="--p:${t.p}"><header><span>${mono(t.n)}<b>${esc(t.n)}</b></span><span class="cnt">${ps.length}/15</span></header>${ps.length?`<ol>${li}</ol>`:`<p>No players yet${t.o?"":" · needs an owner"}</p>`}</div>`}).join("");
 findMsg.textContent=!q?"":hits.length?"Found: "+hits.join(", "):"Not on a roster yet";};
 drawRost("");
 $("find").addEventListener("input",e=>drawRost(e.target.value));
