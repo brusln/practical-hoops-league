@@ -4,236 +4,333 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NBA Practical Basketball League</title>
-<meta name="claude:search" content="League hub for a fan-run Roblox Practical Basketball league called NBA, Season 1. Live scores ticker, conference standings, schedule and results, league leaders, Week 1 recap and awards, sortable player stats with search and team filter, team stats, team cards with records, rosters, transactions, awards, rulebook and staff jobs. Dark arena look with a hardwood court, scoreboard numbers and team colors.">
+<meta name="claude:search" content="League hub for a fan-run Roblox Practical Basketball league called NBA, Season 1. Broadcast-style dark arena design: live deadline countdown, Game of the Week spotlight, auto-scrolling scores ticker, power rankings, conference standings, versus-style schedule, league leaders, Week 1 recap and awards, sortable player stats, team stats, team cards, rosters, transactions, awards, rulebook and staff jobs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: game-night arena — loud headlines, tidy like a box score.
-   IDEA: scoreboard + hardwood. Dark hero and ticker, light content bands, team colors as accents.
-   TYPE: Oswald for titles and numbers, Inter for body. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1115);--band:light-dark(#f5f3ee,#151820);--card:light-dark(#ffffff,#1a1e27);
---ink:light-dark(#111318,#eef0f4);--mute:light-dark(#5d626c,#a2a8b3);--line:light-dark(#e4e0d6,#282d38);
---red:#e0313b;--gold:#f2b632;--maple:#e7c38a;--night:#0d0f14;--night2:#171b24;
---shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);--r:14px}
+/* VOICE: prime-time broadcast. Loud, glowing, but tidy as a box score.
+   IDEA: arena at night: spotlights, scoreboard numerals, team colors as light.
+   TYPE: Anton for giant display, Oswald for titles/numbers, Inter for body. */
+:root{color-scheme:dark;
+--bg:#07080c;--bg2:#0c0e14;--card:#12151d;--card2:#181c26;--ink:#f3f5f9;--mute:#8d94a3;--line:#ffffff14;--line2:#ffffff22;
+--red:#ff3b47;--red2:#c1121f;--gold:#ffc23d;--green:#2ee59d;--blue:#4cc9f0;
+--r:18px;--glow:0 0 0 1px #ffffff10,0 20px 50px -20px #000c}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:110px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(900px 600px at 10% 0%,#ff3b4712,transparent 60%),radial-gradient(900px 700px at 100% 30%,#4cc9f00d,transparent 60%),radial-gradient(800px 600px at 40% 100%,#ffc23d0a,transparent 60%)}
+h1,h2,h3,h4{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:clamp(40px,6vw,76px);letter-spacing:.01em;text-transform:uppercase}
+h3{font-size:22px}
 a{color:inherit}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.alt{background:var(--band)}.mute{color:var(--mute)}
-.kick{display:inline-block;font:700 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
-.lede{max-width:62ch;margin:8px 0 0}
-.sub{font-family:Oswald,sans-serif;font-size:24px;margin:36px 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-.card>h3{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.card>h3 small{font:600 13px Inter,sans-serif;color:var(--mute)}
+::selection{background:var(--red);color:#fff}
+.band{padding:clamp(56px,7vw,110px) max(5vw,16px);position:relative}
+.wrap{max-width:1280px;margin:0 auto}
+.mute{color:var(--mute)}
+.kick{display:inline-flex;align-items:center;gap:10px;font:800 12px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.kick::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 28px;margin-bottom:32px}
+.lede{max-width:60ch;margin:12px 0 0;color:var(--mute)}
+.sub{font-family:Oswald,sans-serif;font-size:26px;margin:48px 0 16px;text-transform:uppercase;letter-spacing:.02em}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--glow);overflow:hidden}
+.card>h3{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.02em}
+.card>h3 small{font:700 12px Inter,sans-serif;color:var(--mute);letter-spacing:.1em}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;white-space:nowrap}
+table{width:100%;border-collapse:collapse}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:800;white-space:nowrap;background:#ffffff05}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tbody tr:hover{background:light-dark(#faf8f3,#1f2430)}
+tbody tr{transition:background .15s}tbody tr:hover{background:#ffffff08}
 tbody tr:last-child td{border-bottom:0}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;flex:none}
-.pill{display:inline-flex;align-items:center;gap:6px;font:700 12px Inter,sans-serif;border-radius:999px;padding:4px 10px;background:var(--band);border:1px solid var(--line);white-space:nowrap}
-.pill.w{background:#16a34a1a;color:#15803d;border-color:#16a34a40}.pill.l{background:#e0313b14;color:var(--red);border-color:#e0313b40}
-.filt{display:flex;gap:8px;flex-wrap:wrap}
-.filt button,.btn{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-input[type=search],select{font:15px Inter,sans-serif;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.empty{border:2px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center}
+.mono{--p:#333;--a:#fff;display:inline-grid;place-items:center;flex:none;width:var(--sz,34px);height:var(--sz,34px);border-radius:50%;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--p) 70%,#fff 30%),var(--p) 65%);color:#fff;font:400 calc(var(--sz,34px)*.34)/1 Anton,Oswald,sans-serif;letter-spacing:.02em;box-shadow:inset 0 0 0 calc(var(--sz,34px)*.07) var(--a),0 4px 14px -4px var(--p);text-shadow:0 1px 2px #0008}
+.tn{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;font:800 11px Inter,sans-serif;letter-spacing:.06em;border-radius:999px;padding:5px 10px;background:#ffffff0a;border:1px solid var(--line2);white-space:nowrap}
+.pill.w{background:#2ee59d14;color:var(--green);border-color:#2ee59d40}.pill.l{background:#ff3b4714;color:var(--red);border-color:#ff3b4740}
+.filt{display:flex;gap:6px;flex-wrap:wrap;background:#ffffff08;border:1px solid var(--line);padding:5px;border-radius:999px}
+.filt button{font:700 13px Inter,sans-serif;min-height:38px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--mute);cursor:pointer;transition:all .15s}
+.filt button:hover{color:var(--ink)}
+.filt button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 6px 20px -6px var(--red)}
+input[type=search],select{font:15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+input[type=search]::placeholder{color:#6b7280}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.empty{border:2px dashed var(--line2);border-radius:var(--r);padding:28px;text-align:center}
 .empty b{display:block;font-family:Oswald,sans-serif;font-size:24px;margin-bottom:6px}
-@media(max-width:640px){table{font-size:13px}th,td{padding:8px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:640px){table{font-size:13px}th,td{padding:9px 8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 
 /* NAV + TICKER */
-.top{position:sticky;top:0;z-index:10}
-nav{background:var(--night);color:#fff;border-bottom:1px solid #222733}
-nav .wrap{display:flex;align-items:center;gap:2px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none}
-nav .logo{font-family:Oswald,sans-serif;font-size:22px;margin-right:14px;flex:none;text-decoration:none;display:flex;align-items:center;gap:8px}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+nav{background:#07080ccc;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:2px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none;max-width:none}
+nav .logo{font-family:Anton,sans-serif;font-size:24px;letter-spacing:.04em;margin-right:18px;flex:none;text-decoration:none;display:flex;align-items:center;gap:10px}
 nav .logo i{color:var(--red);font-style:normal}
-nav .ball{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a4d,#e0631b 60%,#b84a10);box-shadow:inset 0 0 0 1.5px #0004}
-nav a.l{flex:none;color:#c9ced8;text-decoration:none;padding:15px 10px;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
+.ball{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb067,#f2661c 55%,#a8420c);position:relative;box-shadow:0 0 18px #f2661c88;animation:spin 6s linear infinite}
+.ball::before,.ball::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #3a1a0599}
+.ball::before{clip-path:inset(0 48% 0 48%)}.ball::after{clip-path:inset(48% 0 48% 0)}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav a.l{flex:none;color:#a9b0bd;text-decoration:none;padding:17px 11px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;border-bottom:3px solid transparent;transition:color .15s}
 nav a.l:hover,nav a.l.on{color:#fff;border-color:var(--red)}
-.ticker{background:var(--night2);color:#fff;border-bottom:1px solid #222733;overflow:hidden}
-.ticker .row{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,16px)}
-.tk{flex:none;display:grid;grid-template-columns:auto auto;gap:0 14px;padding:8px 18px;border-right:1px solid #2a2f3b;font-size:13px;font-weight:600;color:#aeb4bf}
-.tk .w{color:#fff;font-weight:800}.tk b{font-variant-numeric:tabular-nums;text-align:right}
-.tk small{grid-column:1/-1;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800}
-.tk.lbl{display:flex;align-items:center;font:700 11px Inter,sans-serif;letter-spacing:.14em;color:var(--red);text-transform:uppercase;padding-left:0}
+nav .join{margin-left:auto;flex:none;text-decoration:none;font:800 12px Inter;letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;padding:9px 14px;border-radius:999px;box-shadow:0 0 20px -4px var(--red)}
+.ticker{background:#0b0d13e6;border-bottom:1px solid var(--line);overflow:hidden;display:flex}
+.ticker .lbl{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px 0 max(5vw,16px);font:900 11px Inter;letter-spacing:.2em;color:#fff;background:linear-gradient(90deg,var(--red2),var(--red));text-transform:uppercase;position:relative;z-index:2;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-right:26px}
+.ticker .lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.ticker .vp{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.ticker .row{display:flex;width:max-content;animation:marq 60s linear infinite}
+.ticker:hover .row{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.tk{flex:none;display:grid;grid-template-columns:auto auto auto;align-items:center;gap:1px 10px;padding:8px 22px;border-right:1px solid var(--line);font-size:13px;font-weight:700;color:#8d94a3}
+.tk .w{color:#fff}.tk b{font:600 16px Oswald;font-variant-numeric:tabular-nums;text-align:right}
+.tk .mono{--sz:18px}
+.tk small{grid-column:1/-1;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:900}
 
 /* HERO */
-.hero{background:radial-gradient(1200px 500px at 80% -10%,#2a1216 0%,transparent 60%),var(--night);color:#fff;padding:clamp(32px,5vw,64px) max(5vw,16px) 0;position:relative}
-.hero h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.01em;max-width:17ch}.hero h1 span{color:var(--red)}
-.hero p{color:#c3c9d3;max-width:58ch;margin:14px 0 0;font-size:17px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.cta a{text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:11px 20px;background:var(--red);color:#fff}
-.cta a.g{background:transparent;border:1px solid #3a404d;color:#e6e9ef}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(45%,170px),1fr));gap:12px;margin:30px 0}
-.tile{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:var(--r);padding:16px 18px}
-.tile b{display:block;font-family:Oswald,sans-serif;font-size:36px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.tile span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9aa1ad;font-weight:700;margin-top:6px}
-.tile em{display:block;font-style:normal;color:var(--maple);font-size:13px;margin-top:4px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.court{display:block;width:100%;max-width:1240px;margin:0 auto;height:auto;border-radius:16px 16px 0 0}
+.hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(40px,6vw,80px);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:140%;z-index:-2;background:conic-gradient(from 200deg at 15% -10%,transparent 0deg,#ff3b4733 12deg,transparent 26deg),conic-gradient(from 150deg at 85% -10%,transparent 0deg,#4cc9f026 12deg,transparent 26deg);animation:beams 9s ease-in-out infinite alternate}
+@keyframes beams{to{transform:translateX(3%) rotate(2deg)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%)}
+.hgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+@media(max-width:940px){.hgrid{grid-template-columns:1fr}}
+.live{display:inline-flex;align-items:center;gap:10px;font:800 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:#ffffff0d;border:1px solid var(--line2);padding:8px 14px;border-radius:999px;margin-bottom:20px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #ff3b4700}100%{box-shadow:0 0 0 0 #ff3b4700}}
+.hero h1{font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:clamp(56px,9.5vw,132px);line-height:.9;letter-spacing:.005em;text-transform:uppercase}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--red),#ff8a3d 50%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px #ff3b4755)}
+.hero h1 em{font-style:normal;display:block;-webkit-text-stroke:2px #ffffffcc;color:transparent}
+.hero p.big{color:#b8bfcc;max-width:52ch;margin:22px 0 0;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cta a{text-decoration:none;font-weight:800;font-size:15px;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,var(--red),#ff6b3d);color:#fff;box-shadow:0 10px 30px -10px var(--red);transition:transform .15s}
+.cta a:hover{transform:translateY(-2px)}
+.cta a.g{background:#ffffff0a;border:1px solid var(--line2);box-shadow:none;color:#e6e9ef}
+/* countdown */
+.cd{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap;align-items:stretch}
+.cd .u{background:linear-gradient(180deg,#1a1e29,#0f1219);border:1px solid var(--line2);border-radius:14px;padding:10px 14px 8px;min-width:78px;text-align:center;position:relative;overflow:hidden}
+.cd .u::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0008}
+.cd .u b{display:block;font:400 40px/1 Anton,sans-serif;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 18px #ff3b4766}
+.cd .u span{font:800 10px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.cd .t{display:flex;flex-direction:column;justify-content:center;padding-left:6px}
+.cd .t b{font:700 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cd .t span{font-size:14px;color:var(--mute)}
+/* GOTW spotlight */
+.gotw{position:relative;border-radius:26px;padding:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--pa) 55%,#000) 0%,#0d1017 48%,#0d1017 52%,color-mix(in srgb,var(--ph) 55%,#000) 100%);border:1px solid var(--line2);box-shadow:0 40px 90px -30px #000,0 0 0 1px #ffffff0d inset;overflow:hidden}
+.gotw::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,var(--aa),transparent 40%,transparent 60%,var(--ah));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8}
+.gotw .gtag{display:flex;justify-content:space-between;align-items:center;gap:8px;font:900 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.gotw .gtag span:last-child{color:#fff;background:#ffffff14;border-radius:999px;padding:5px 10px;letter-spacing:.1em}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+.vs .side .mono{--sz:clamp(72px,9vw,104px);margin-bottom:12px}
+.vs .side b{display:block;font:700 clamp(18px,2vw,24px)/1.05 Oswald;text-transform:uppercase}
+.vs .side small{display:block;color:#c3c9d3;font-weight:700;font-size:13px;margin-top:4px}
+.vs .side em{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-top:2px}
+.vs .x{font:400 44px/1 Anton;color:#ffffff30;letter-spacing:.02em}
+.gotw .foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.gotw .foot div{background:#00000040;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.gotw .foot div b{display:block;font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:clamp(40px,5vw,64px)}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:linear-gradient(180deg,#ffffff0b,#ffffff04);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--red),var(--gold))}
+.tile b{display:block;font:400 40px/1 Anton,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:800;margin-top:8px}
+.tile em{display:block;font-style:normal;color:var(--gold);font-size:13px;margin-top:3px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* POWER RANKINGS */
+.pr{display:grid;gap:10px}
+.pri{display:grid;grid-template-columns:64px auto 1fr auto;align-items:center;gap:16px;padding:14px 20px 14px 0;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--p) 30%,transparent),var(--card) 45%);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.pri:hover{transform:translateX(4px);border-color:var(--line2)}
+.pri .rk{font:400 44px/1 Anton;text-align:center;color:#ffffff40}
+.pri:nth-child(1) .rk{color:var(--gold);text-shadow:0 0 20px #ffc23d66}.pri:nth-child(2) .rk{color:#d6dbe3}.pri:nth-child(3) .rk{color:#e09a5f}
+.pri .mono{--sz:46px}
+.pri h4{font:700 20px Oswald;text-transform:uppercase}
+.pri p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.pri .sc{text-align:right}.pri .sc b{display:block;font:400 28px/1 Anton;font-variant-numeric:tabular-nums}.pri .sc span{font:800 10px Inter;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.pri::after{content:attr(data-s);position:absolute;right:120px;top:50%;transform:translateY(-50%);font:400 90px/1 Anton;color:#ffffff05;pointer-events:none}
+@media(max-width:640px){.pri{grid-template-columns:44px auto 1fr;padding-right:14px}.pri .sc{display:none}.pri .rk{font-size:30px}.pri .mono{--sz:38px}.pri::after{display:none}}
 
 /* STANDINGS */
-.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
-tr.cut td{border-bottom:2px dashed var(--red)}
-.seed{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font:700 12px Inter;background:var(--band)}
-.seed.p{background:#16a34a;color:#fff}.seed.pi{background:var(--gold);color:#111}
-.key{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;align-items:center}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
-.gm{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;box-shadow:var(--shadow)}
-.gm div{display:flex;justify-content:space-between;gap:10px;font-weight:600;padding:2px 0;color:var(--mute)}
-.gm div.win{color:var(--ink);font-weight:800}.gm div b{font-family:Oswald,sans-serif;font-size:20px;font-variant-numeric:tabular-nums}
-.gm small{display:block;color:var(--mute);font-size:12px;margin-top:4px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px}
+.conf .card>h3{background:linear-gradient(90deg,var(--cc),transparent 70%)}
+tr.cut td{border-bottom:2px dashed #ff3b4766}
+.seed{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font:800 12px Inter;background:#ffffff0d;color:var(--mute)}
+.seed.p{background:var(--green);color:#04130c}.seed.pi{background:var(--gold);color:#111}
+.key{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:13px;align-items:center}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.gm{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden}
+.gm::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--wc,#fff)}
+.gm div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;padding:4px 0;color:var(--mute)}
+.gm div>span{display:flex;align-items:center;gap:10px}.gm .mono{--sz:28px}
+.gm div.win{color:var(--ink);font-weight:800}.gm div b{font:400 26px Anton;font-variant-numeric:tabular-nums}
+.gm div.win b{color:#fff}
+.gm small{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin-top:6px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.gm small .ff{color:var(--red)}
 
 /* SCHEDULE */
-.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.wkg{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--card);box-shadow:var(--shadow);position:relative}
-.wkg div{display:flex;align-items:center;gap:8px;font-weight:700;padding:3px 0}
-.wkg small{display:block;color:var(--mute);font-size:13px;margin-top:6px;font-weight:600}
-.wkg.gotw{border:2px solid var(--red)}.wkg.gotw::before{content:"🔥 Game of the Week";position:absolute;top:-11px;left:14px;background:var(--red);color:#fff;font:800 11px Inter;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
-.wkg.fin small{color:#15803d}.wkg.ff small{color:var(--red)}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.wkg{border:1px solid var(--line);border-radius:20px;padding:20px;background:linear-gradient(110deg,color-mix(in srgb,var(--pa) 35%,var(--card)) 0%,var(--card) 42%,var(--card) 58%,color-mix(in srgb,var(--ph) 35%,var(--card)) 100%);position:relative;overflow:hidden;transition:transform .2s}
+.wkg:hover{transform:translateY(-3px)}
+.wkg .vs .side .mono{--sz:56px;margin-bottom:8px}.wkg .vs .side b{font-size:16px}.wkg .vs .x{font-size:26px}
+.wkg .meta{display:flex;justify-content:center;margin-top:14px}
+.wkg .meta span{font:700 12px Inter;letter-spacing:.06em;color:#c3c9d3;background:#00000040;border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-align:center}
+.wkg.fin .meta span{color:var(--green);border-color:#2ee59d40}.wkg.ff .meta span{color:var(--red);border-color:#ff3b4740}
+.wkg.gotw2{border:1.5px solid var(--gold);box-shadow:0 0 40px -12px #ffc23d88}
+.wkg.gotw2::before{content:"★ Game of the Week";position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;font:900 10px Inter;letter-spacing:.16em;text-transform:uppercase;padding:4px 12px;border-radius:0 0 10px 10px}
+.wkg .lose{opacity:.45}
+.note{display:inline-flex;align-items:center;gap:10px;font-weight:700;background:#ffc23d14;border:1px solid #ffc23d40;color:var(--gold);padding:10px 16px;border-radius:12px;margin:-10px 0 22px}
 
 /* LEADERS */
-.lead{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.ld{padding:16px 18px}
-.ld h4{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-family:Inter,sans-serif;font-weight:800;margin-bottom:12px}
-.ld .top1{display:flex;justify-content:space-between;align-items:end;gap:10px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}
-.ld .top1 b{font-size:18px;display:block}.ld .top1 small{color:var(--mute);font-weight:600;font-size:13px}
-.ld .top1 strong{font-family:Oswald,sans-serif;font-size:42px;line-height:.9;color:var(--red)}
-.ld ol{list-style:none;margin:0;padding:0}.ld li{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:5px 0;font-size:14px}
-.ld li i{font-style:normal;color:var(--mute);font-weight:700;font-size:12px}
-.ld li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ld li b{font-variant-numeric:tabular-nums}
-.bar{grid-column:2/-1;height:4px;border-radius:4px;background:var(--band);overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--red))}
+.lead{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.ld{padding:0}
+.ld .hd{padding:20px 20px 18px;position:relative;background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--p) 80%,transparent),transparent 70%);border-bottom:1px solid var(--line);overflow:hidden}
+.ld h4{font:900 11px Inter;letter-spacing:.18em;text-transform:uppercase;color:#d5dae3;margin-bottom:16px}
+.ld .top1{display:flex;justify-content:space-between;align-items:end;gap:10px}
+.ld .top1 b{font:700 22px Oswald;display:block;text-transform:uppercase}.ld .top1 small{color:#c3c9d3;font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;margin-top:4px}
+.ld .top1 .mono{--sz:20px}
+.ld .top1 strong{font:400 64px/.85 Anton;color:#fff;text-shadow:0 0 30px var(--p)}
+.ld ol{list-style:none;margin:0;padding:12px 20px 18px}.ld li{display:grid;grid-template-columns:18px 1fr auto;gap:4px 10px;align-items:center;padding:6px 0;font-size:14px}
+.ld li i{font-style:normal;color:var(--mute);font-weight:800;font-size:12px}
+.ld li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ld li b{font:600 16px Oswald;font-variant-numeric:tabular-nums}
+.bar{grid-column:2/-1;height:4px;border-radius:4px;background:#ffffff0d;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c,var(--red)),color-mix(in srgb,var(--c,var(--red)) 50%,#fff));border-radius:4px;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.in .bar i{transform:scaleX(1)}
 
 /* RECAP (static Week 1 blocks) */
-.w1top{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:28px}
-.w1card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:var(--card);border-top:5px solid var(--c,var(--red));box-shadow:var(--shadow)}
-.w1card small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
-.w1card h3{font-size:28px;margin:6px 0 2px}
-.w1card .w1sub{color:var(--mute);font-size:14px}
-.w1card .w1ln{font-family:Oswald,Impact,sans-serif;font-size:20px;margin-top:10px}
-.w1card p{margin:8px 0 0;font-size:14px}
-.w1h{font-family:Oswald,Impact,sans-serif;font-size:24px;margin:8px 0 12px}
-.w1team{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.w1team li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:5px solid var(--c);background:var(--card)}
-.w1team b{display:block}.w1team span{font-size:13px;color:var(--mute)}
-.w1lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.w1lead>div{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--card)}
-.w1lead h4{margin:0 0 8px;font-size:18px}
-.w1lead ol{margin:0;padding-left:20px}.w1lead li{padding:3px 0;font-size:14px}
-.w1lead li b{float:right;font-variant-numeric:tabular-nums}
+.w1top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-bottom:40px}
+.w1card{border:1px solid var(--line);border-radius:20px;padding:24px;background:radial-gradient(circle at 0% 0%,color-mix(in srgb,var(--c,var(--red)) 35%,transparent),transparent 60%),var(--card);position:relative;overflow:hidden}
+.w1card::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;border:16px solid var(--c);opacity:.12}
+.w1card small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:900}
+.w1card h3{font:400 clamp(28px,3vw,38px)/1 Anton;text-transform:uppercase;margin:10px 0 4px}
+.w1card .w1sub{color:var(--mute);font-size:14px;font-weight:600}
+.w1card .w1ln{font:600 19px Oswald;margin-top:12px;color:#fff}
+.w1card p{margin:10px 0 0;font-size:14px;color:#b8bfcc}
+.w1h{font:400 30px Anton;text-transform:uppercase;margin:8px 0 14px}
+.w1team{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.w1team li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,var(--card)),var(--card));position:relative}
+.w1team b{display:block;font:700 18px Oswald}.w1team span{font-size:13px;color:#b8bfcc}
+.w1lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.w1lead>div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}
+.w1lead h4{margin:0 0 10px;font:700 17px Oswald;text-transform:uppercase;letter-spacing:.02em}
+.w1lead ol{margin:0;padding-left:20px}.w1lead li{padding:4px 0;font-size:14px}.w1lead li::marker{color:var(--mute);font-weight:700}
+.w1lead li b{float:right;font:600 15px Oswald;font-variant-numeric:tabular-nums}
 .w1lead li i{font-style:normal;color:var(--mute);font-size:12px}
 
 /* STATS TABLE */
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.tools input{width:min(100%,260px)}
-th.sort{cursor:pointer;user-select:none}th.sort:hover{color:var(--ink)}th.sort.on{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tools input{width:min(100%,280px)}
+th.sort{cursor:pointer;user-select:none;transition:color .15s}th.sort:hover{color:var(--ink)}th.sort.on{color:var(--red)}
 th.sort.on::after{content:" ▼"}
-td.hi{font-weight:800;color:var(--red)}
-.rk{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;font:700 12px Inter;background:var(--band)}
-.rk.g1{background:#f2b632;color:#111}.rk.g2{background:#c9ced6;color:#111}.rk.g3{background:#cd8b52;color:#fff}
-.pn{font-weight:700}.pt{color:var(--mute);font-size:13px;display:flex;align-items:center}
+td.hi{font-weight:900;color:var(--gold)}
+.rk2{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;font:800 12px Inter;background:#ffffff0d}
+.rk2.g1{background:var(--gold);color:#111}.rk2.g2{background:#d6dbe3;color:#111}.rk2.g3{background:#e09a5f;color:#111}
+.pn{font-weight:800}.pt{color:var(--mute);font-size:12px;display:flex;align-items:center;gap:6px}.pt .mono{--sz:16px}
 #statCount{font-size:13px}
+.stbl td{font-variant-numeric:tabular-nums}
 
 /* TEAMS */
-.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
-.tm{border-radius:var(--r);padding:18px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s}
-.tm:hover{transform:translateY(-3px)}
-.tm::after{content:"";position:absolute;right:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;border:12px solid var(--a);opacity:.28;z-index:0}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.tm{border-radius:22px;padding:22px;color:#fff;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,var(--p) 85%,#fff 8%),color-mix(in srgb,var(--p) 70%,#000));border:1px solid #ffffff1a;box-shadow:0 20px 40px -24px var(--p);transition:transform .25s,box-shadow .25s}
+.tm:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 60px -20px var(--p)}
+.tm::before{content:attr(data-s);position:absolute;right:-8px;bottom:-26px;font:400 130px/1 Anton;color:var(--a);opacity:.16;letter-spacing:-.02em}
+.tm::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff07 0 2px,transparent 2px 14px);pointer-events:none}
 .tm>*{position:relative;z-index:1}
-.tm h3{font-size:25px;position:relative}.tm small{display:block;opacity:.8;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;position:relative}
-.tm .rec{font-family:Oswald,sans-serif;font-size:30px;position:relative;line-height:1;margin-top:6px}
-.tm .own{position:relative;font-weight:600;font-size:14px}.tm .own span{opacity:.85}
-.open{background:#fff;color:#111;border-radius:999px;padding:3px 10px;font-size:12px;display:inline-block;font-weight:700}
+.tm .th{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.tm h3{font:400 27px/1.02 Anton;text-transform:uppercase;margin-top:6px}
+.tm small{display:block;opacity:.8;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.tm .rec{white-space:nowrap;flex:none;font:400 40px/1 Anton;text-align:right;text-shadow:0 2px 10px #0006}
+.tm .rec span{display:block;font:800 10px Inter;letter-spacing:.14em;opacity:.75}
+.tm .own{font-weight:600;font-size:14px;line-height:1.5}.tm .own span{opacity:.8}
+.tm .bar2{height:5px;border-radius:5px;background:#00000040;margin-top:8px;overflow:hidden}.tm .bar2 i{display:block;height:100%;background:var(--a)}
+.open{background:#fff;color:#111;border-radius:999px;padding:4px 10px;font-size:11px;display:inline-block;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
 
 /* ROSTERS */
-.rost{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
-.rc{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
-.rc header{padding:12px 16px;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.rc header b{font-family:Oswald,sans-serif;font-size:20px}.rc header span{font-size:13px;font-weight:700;opacity:.9;white-space:nowrap}
-.rc ol{margin:0;padding:8px 16px 14px 36px}.rc li{padding:3px 0}
-.rc li.hit{background:#ffe066;color:#111;border-radius:4px;padding-inline:6px;font-weight:700}
-.tag{font-size:11px;font-weight:800;color:var(--red);margin-left:6px;text-transform:uppercase;letter-spacing:.06em}
+.rost{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.rc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.rc header{padding:14px 16px;color:#fff;display:flex;justify-content:space-between;gap:10px;align-items:center;background:linear-gradient(90deg,var(--p),color-mix(in srgb,var(--p) 40%,var(--card)))}
+.rc header>span:first-child{display:flex;align-items:center;gap:10px}
+.rc header .mono{--sz:30px}
+.rc header b{font:700 18px Oswald;text-transform:uppercase}.rc header .cnt{font-size:12px;font-weight:900;background:#00000040;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.rc ol{margin:0;padding:10px 16px 16px 38px}.rc li{padding:4px 0;font-size:14px}.rc li::marker{color:var(--mute)}
+.rc li.hit{background:var(--gold);color:#111;border-radius:6px;padding-inline:6px;font-weight:800}
+.tag{font-size:10px;font-weight:900;color:#111;background:var(--gold);margin-left:8px;text-transform:uppercase;letter-spacing:.08em;padding:2px 6px;border-radius:4px}
 .rbx{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
-.rc p{margin:0;padding:14px 16px;color:var(--mute)}
-#findMsg{font-weight:600}
+.rc p{margin:0;padding:16px;color:var(--mute)}
+#findMsg{font-weight:700;color:var(--gold)}
 
 /* MOVES, AWARDS, RULES, JOBS */
-.tx{display:grid;gap:10px}
-.txi{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.txi .sw{margin-top:6px}.txi b{font-weight:600}.txi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start}
-.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
-.aw div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
-.aw b{display:block;font-family:Oswald,sans-serif;font-size:21px}.aw span{color:var(--mute);font-size:14px}
-.rules{columns:2 340px;column-gap:40px}
-.rules div{break-inside:avoid;margin-bottom:22px}.rules h3{font-size:20px;margin-bottom:6px}
-.rules ul{margin:0;padding-left:20px}.rules li{margin:3px 0}
-.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.jobs div{border-left:4px solid var(--red);background:var(--card);border-radius:8px;padding:14px 16px}
-.jobs b{display:block;font-size:16px}.jobs span{color:var(--mute);font-size:14px}
-footer{background:var(--night);color:#a9afba;font-size:14px}footer b{color:#fff}footer a{color:#fff}
+.tx{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.txi{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;position:relative;overflow:hidden}
+.txi::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--p,#888)}
+.txi .mono{--sz:34px}.txi b{font-weight:600;font-size:14px}.txi small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px;align-items:start}
+.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.aw div{border:1px solid #ffc23d33;border-radius:16px;padding:16px;background:radial-gradient(circle at 100% 0%,#ffc23d1f,transparent 60%),var(--card)}
+.aw b{display:block;font:400 22px Anton;text-transform:uppercase;color:var(--gold)}.aw b::before{content:"🏆 "}.aw span{color:var(--mute);font-size:13px}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}.rules h3{font-size:19px;margin-bottom:8px;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.rules h3 i{font:400 15px Anton;font-style:normal;color:var(--red)}
+.rules ul{margin:0;padding-left:18px}.rules li{margin:4px 0;font-size:14px;color:#c3c9d3}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.jobs div{border:1px solid var(--line);border-left:3px solid var(--red);background:var(--card);border-radius:12px;padding:14px 16px}
+.jobs b{display:block;font-size:15px}.jobs span{color:var(--mute);font-size:13px}
+/* CTA band + footer */
+.join{text-align:center;padding:clamp(64px,8vw,120px) max(5vw,16px);background:radial-gradient(ellipse at 50% 100%,#ff3b4733,transparent 60%),linear-gradient(180deg,transparent,#0c0e14);border-top:1px solid var(--line);overflow:hidden;position:relative}
+.join h2{font-size:clamp(48px,8vw,110px)}.join h2 span{color:var(--red)}
+.join p{color:var(--mute);margin:14px auto 28px;max-width:50ch}
+.join .cta{justify-content:center}
+footer{background:#050609;color:#8d94a3;font-size:14px;border-top:1px solid var(--line)}footer b{color:#fff}footer a{color:#fff}
+.totop{position:fixed;right:18px;bottom:18px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:#12151dee;color:#fff;font:800 18px Inter;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 30px -10px #000}
+.totop.on{opacity:1;pointer-events:auto}.totop:hover{transform:translateY(-3px)}
 </style>
 </head>
 <body>
 
 <div class="top">
 <nav><div class="wrap"><a class="logo" href="#"><span class="ball"></span>NBA<i>.</i></a>
-<a class="l" href="#standings">Standings</a><a class="l" href="#schedule">Schedule</a><a class="l" href="#leaders">Leaders</a><a class="l" href="#recap">Week 1 Recap</a><a class="l" href="#stats">Player Stats</a><a class="l" href="#teamstats">Team Stats</a><a class="l" href="#teams">Teams</a><a class="l" href="#rosters">Rosters</a><a class="l" href="#moves">Transactions</a><a class="l" href="#more">Awards &amp; Rules</a></div></nav>
-<div class="ticker"><div class="row" id="ticker"><span class="tk lbl">Scores</span></div></div>
+<a class="l" href="#power">Power</a><a class="l" href="#standings">Standings</a><a class="l" href="#schedule">Schedule</a><a class="l" href="#leaders">Leaders</a><a class="l" href="#recap">Recap</a><a class="l" href="#stats">Stats</a><a class="l" href="#teamstats">Team Stats</a><a class="l" href="#teams">Teams</a><a class="l" href="#rosters">Rosters</a><a class="l" href="#moves">Moves</a><a class="l" href="#more">Rules</a><a class="join" href="https://discord.gg/nbaleauge">Join</a></div></nav>
+<div class="ticker"><span class="lbl">Live</span><div class="vp"><div class="row" id="ticker"></div></div></div>
 </div>
 
 <header class="hero"><div class="wrap">
-<span class="kick">Season 1 · Week 2</span>
-<h1>Season 1 is <span>live</span>. Every possession counts.</h1>
-<p>The home of our Roblox Practical Basketball league: 14 teams, two conferences and a title on the line. Live standings, stats and rosters straight from the Discord.</p>
-<div class="cta"><a href="https://discord.gg/nbaleauge">Join the Discord</a><a class="g" href="#standings">Standings</a><a class="g" href="#stats">Player stats</a></div>
+<div class="hgrid">
+<div>
+<span class="live"><i></i>Season 1 · Week 2 is on</span>
+<h1>Every <span>possession</span><em>counts.</em></h1>
+<p class="big">The home of our Roblox Practical Basketball league. 14 teams, two conferences and one title. Standings, stats and rosters update live from the Discord.</p>
+<div class="cd" id="cd"></div>
+<div class="cta"><a href="https://discord.gg/nbaleauge">Join the Discord</a><a class="g" href="#power">Power rankings</a><a class="g" href="#stats">Player stats</a></div>
+</div>
+<div class="gotw rv" id="spot"></div>
+</div>
 <div class="tiles" id="tiles"></div>
-<svg class="court" viewBox="0 0 1200 380" role="img" aria-label="Top-down basketball court with every team's colors">
-<defs><linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ecc993"/><stop offset="1" stop-color="#d4a462"/></linearGradient>
-<pattern id="pl" width="60" height="380" patternUnits="userSpaceOnUse"><rect width="60" height="380" fill="url(#wd)"/><rect x="58" width="2" height="380" fill="#c4945a" opacity=".35"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="380" fill="url(#pl)"/>
-<g fill="none" stroke="#fff" stroke-width="4">
-<rect x="20" y="20" width="1160" height="360"/><line x1="600" y1="20" x2="600" y2="380"/><circle cx="600" cy="200" r="70"/>
-<rect x="20" y="130" width="190" height="140" fill="#e0313b" fill-opacity=".85"/><rect x="990" y="130" width="190" height="140" fill="#e0313b" fill-opacity=".85"/>
-<circle cx="210" cy="200" r="60"/><circle cx="990" cy="200" r="60"/>
-<path d="M20 40 H150 A190 190 0 0 1 150 360 H20"/><path d="M1180 40 H1050 A190 190 0 0 0 1050 360 H1180"/></g>
-<circle cx="600" cy="200" r="66" fill="#0d0f14"/>
-<text x="600" y="193" fill="#fff" font-family="Oswald,sans-serif" font-size="30" font-weight="700" text-anchor="middle">SEASON 1</text>
-<text x="600" y="222" fill="#e7c38a" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle">14 teams</text>
-<g id="dots"></g>
-</svg>
 </div></header>
 
-<section class="band alt" id="standings"><div class="wrap">
-<div class="head"><div><span class="kick">The race</span><h2>Standings</h2><p class="lede mute" id="standLede">Updated automatically from /scores in the Discord.</p></div></div>
-<div class="conf" id="conf"></div>
+<section class="band" id="power"><div class="wrap">
+<div class="head rv"><div><span class="kick">The pecking order</span><h2>Power rankings</h2><p class="lede">Ranked by record first, then point differential and points scored. Updates automatically after every /scores.</p></div></div>
+<div class="pr" id="prList"></div>
+</div></section>
+
+<section class="band" id="standings"><div class="wrap">
+<div class="head rv"><div><span class="kick">The race</span><h2>Standings</h2><p class="lede" id="standLede">Updated automatically from /scores in the Discord.</p></div></div>
+<div class="conf rv" id="conf"></div>
 <div class="key mute"><span><span class="seed p">1</span> Playoffs (seeds 1–3)</span><span><span class="seed pi">4</span> Play-in (seeds 4–5)</span><span>Tiebreakers: head-to-head, point differential, points scored</span></div>
 <div id="recent"></div>
 </div></section>
 
 <section class="band" id="schedule"><div class="wrap">
-<div class="head"><div><span class="kick">Game nights</span><h2>Schedule</h2><p class="lede mute">Owners DM the commissioner to set a game time. All games are played in the commissioner's or co-owner's gym. Games not played by the deadline are forfeits.</p></div>
+<div class="head rv"><div><span class="kick">Game nights</span><h2>Schedule</h2><p class="lede">Owners DM the commissioner to set a game time. All games are played in the commissioner's or co-owner's gym. Games not played by the deadline are forfeits.</p></div>
 <div class="filt" id="wkTabs"><button data-w="2" aria-pressed="true">Week 2</button><button data-w="1" aria-pressed="false">Week 1</button></div></div>
-<p class="mute" id="wkNote" style="margin:-8px 0 16px;font-weight:600"></p>
+<div class="note" id="wkNote"></div>
 <div class="wk" id="week1"></div>
 </div></section>
 
-<section class="band alt" id="leaders"><div class="wrap">
-<div class="head"><div><span class="kick">Who's hot</span><h2>League leaders</h2><p class="lede mute">Per-game averages from the official box scores. Updates whenever new stats are added.</p></div></div>
+<section class="band" id="leaders"><div class="wrap">
+<div class="head rv"><div><span class="kick">Who's hot</span><h2>League leaders</h2><p class="lede">Per-game averages from the official box scores. Updates whenever new stats are added.</p></div></div>
 <div class="lead" id="leadGrid"></div>
 </div></section>
 
 <section class="band" id="recap"><div class="wrap">
-<div class="head"><div><span class="kick">Week 1</span><h2>Week 1 Recap</h2><p class="lede mute">Awards and highlights from Week 1. Leaders here are single-game highs.</p></div></div>
+<div class="head rv"><div><span class="kick">Week 1</span><h2>Week 1 recap</h2><p class="lede">Awards and highlights from Week 1. Leaders here are single-game highs.</p></div></div>
+<div class="rv">
 <div class="w1top">
 <div class="w1card" style="--c:#FDBB30"><small>🏆 Player of the Week</small><h3>ZpecTJossue</h3><div class="w1sub">Indiana Pacers</div><div class="w1ln">45 PTS · 6 AST · 16/20 FG · 13/15 3PT</div><p>Dropped 45 to win the Game of the Week on the road in Cleveland, and hit 13 threes.</p></div>
 <div class="w1card" style="--c:#5A2D81"><small>👑 Team of the Week</small><h3>Sacramento Kings</h3><div class="w1sub">1-0 · +53 point differential</div><div class="w1ln">Kings 111, Thunder 58</div><p>The biggest win of the week. Five Kings scored, led by painreeks (30) and XanderRambles2 (27).</p></div>
@@ -266,50 +363,59 @@ footer{background:var(--night);color:#a9afba;font-size:14px}footer b{color:#fff}
 <div><h4>🚫 Blocks</h4><ol><li>painreeks <i>SAC</i><b>3</b></li><li>Xxim_betterkeedxX <i>IND</i><b>3</b></li><li>iDgoat102 <i>BKN</i><b>1</b></li><li>Stevenmoney19 <i>SAC</i><b>1</b></li><li>GetDRAXKED <i>SAC</i><b>1</b></li></ol></div>
 </div>
 
+</div>
 </div></section>
 
-<section class="band alt" id="stats"><div class="wrap">
-<div class="head"><div><span class="kick">Box score data</span><h2>Player stats</h2><p class="lede mute">Every player's per-game numbers. Click a column to sort, search a name, or filter by team.</p></div></div>
+<section class="band" id="stats"><div class="wrap">
+<div class="head rv"><div><span class="kick">Box score data</span><h2>Player stats</h2><p class="lede">Every player's numbers. Click a column to sort, search a name, or filter by team.</p></div></div>
 <div class="tools"><input id="pSearch" type="search" placeholder="Search a player" aria-label="Search a player"><select id="pTeam" aria-label="Filter by team"></select><div class="filt" id="pMode"><button data-m="avg" aria-pressed="true">Per game</button><button data-m="tot" aria-pressed="false">Totals</button></div><span class="mute" id="statCount"></span></div>
 <div id="statBox"></div>
 </div></section>
 
 <section class="band" id="teamstats"><div class="wrap">
-<div class="head"><div><span class="kick">By the numbers</span><h2>Team stats</h2><p class="lede mute">Records and scoring for every team. Points come from /scores, so forfeits count as 20–0.</p></div></div>
-<div class="card scroll"><table id="tsTable"></table></div>
+<div class="head rv"><div><span class="kick">By the numbers</span><h2>Team stats</h2><p class="lede">Records and scoring for every team. Points come from /scores, so forfeits count as 20–0.</p></div></div>
+<div class="card scroll rv"><table id="tsTable"></table></div>
 </div></section>
 
-<section class="band alt" id="teams"><div class="wrap">
-<div class="head"><div><span class="kick">The franchises</span><h2>Teams</h2><p class="lede mute">Each team is run by a Team Owner. Open teams are looking for an owner: apply with a ticket in the Discord.</p></div>
+<section class="band" id="teams"><div class="wrap">
+<div class="head rv"><div><span class="kick">The franchises</span><h2>Teams</h2><p class="lede">Each team is run by a Team Owner. Open teams are looking for an owner: apply with a ticket in the Discord.</p></div>
 <div class="filt" id="filt"><button data-f="all" aria-pressed="true">All 14</button><button data-f="West" aria-pressed="false">West</button><button data-f="East" aria-pressed="false">East</button><button data-f="open" aria-pressed="false">Need an owner</button></div></div>
 <div class="teams" id="teamGrid"></div>
 </div></section>
 
 <section class="band" id="rosters"><div class="wrap">
-<div class="head"><div><span class="kick">Live from Discord</span><h2>Rosters</h2><p class="lede mute">Every player on every team, straight from the team roles. Search your name or Roblox name to check you're on a roster. Link your Roblox with /link in the Discord.</p></div>
+<div class="head rv"><div><span class="kick">Live from Discord</span><h2>Rosters</h2><p class="lede">Every player on every team, straight from the team roles. Search your name or Roblox name to check you're on a roster. Link your Roblox with /link in the Discord.</p></div>
 <div class="tools" style="margin:0"><input id="find" type="search" placeholder="Search your name" aria-label="Search your name" autocomplete="off"></div></div>
 <p id="findMsg" role="status" style="margin:-8px 0 14px"></p>
 <div class="rost" id="rost"></div>
-<p class="mute" style="margin-top:14px;font-size:14px">Rosters as of <span id="rupd"></span>. Not on the right team? Open a ticket in the Discord.</p>
+<p class="mute" style="margin-top:16px;font-size:14px">Rosters as of <span id="rupd"></span>. Not on the right team? Open a ticket in the Discord.</p>
 </div></section>
 
-<section class="band alt" id="moves"><div class="wrap">
-<div class="head"><div><span class="kick">Signings and moves</span><h2>Transactions</h2><p class="lede mute">Every signing, release and new owner, straight from the Discord. Updates on its own every few minutes.</p></div></div>
+<section class="band" id="moves"><div class="wrap">
+<div class="head rv"><div><span class="kick">Signings and moves</span><h2>Transactions</h2><p class="lede">Every signing, release and new owner, straight from the Discord. Updates on its own every few minutes.</p></div></div>
 <div class="tx" id="movesBox"><p class="mute">Loading transactions…</p></div>
 </div></section>
 
 <section class="band" id="more"><div class="wrap">
 <div class="two">
-<div><span class="kick">End of season</span><h2>Awards</h2><p class="lede mute" style="margin-bottom:18px">Handed out on Awards Night at the end of the season.</p><div class="aw" id="aw"></div></div>
-<div><span class="kick">Get involved</span><h2>Join the staff</h2><p class="lede mute" style="margin-bottom:18px">Open a ticket in the Discord to apply for any of these.</p><div class="jobs" id="jobs"></div></div>
+<div class="rv"><span class="kick">End of season</span><h2>Awards</h2><p class="lede" style="margin-bottom:22px">Handed out on Awards Night at the end of the season.</p><div class="aw" id="aw"></div></div>
+<div class="rv"><span class="kick">Get involved</span><h2>Join the staff</h2><p class="lede" style="margin-bottom:22px">Open a ticket in the Discord to apply for any of these.</p><div class="jobs" id="jobs"></div></div>
 </div>
-<div style="margin-top:48px"><span class="kick">Know the rules</span><h2 id="rules">Rulebook</h2><p class="lede mute" style="margin-bottom:20px">The short version of the official rulebook in #rules. Not knowing the rules is not an excuse.</p><div class="rules" id="rulesBox"></div></div>
+<div style="margin-top:72px" class="rv"><span class="kick">Know the rules</span><h2 id="rules">Rulebook</h2><p class="lede" style="margin-bottom:24px">The short version of the official rulebook in #rules. Not knowing the rules is not an excuse.</p><div class="rules" id="rulesBox"></div></div>
 </div></section>
 
-<footer class="band"><div class="wrap">
+<section class="join"><div class="wrap rv">
+<span class="kick">Your shot</span>
+<h2>Get on the <span>court.</span></h2>
+<p>Sign up for free agency, grab an open franchise, or join the staff. It all starts in the Discord.</p>
+<div class="cta"><a href="https://discord.gg/nbaleauge">Join discord.gg/nbaleauge</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:32px"><div class="wrap">
 <b>NBA Practical Basketball League · Season 1</b><br>
 A fan-run Roblox league. Not affiliated with the National Basketball Association. <a href="https://discord.gg/nbaleauge">discord.gg/nbaleauge</a> · Last updated <span id="upd"></span>.
 </div></footer>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
 
 <script>
 (async()=>{
@@ -326,13 +432,13 @@ const TEAMS=[
 {n:"Los Angeles Lakers",s:"LAL",c:"West",o:"Bryson",p:"#552583",a:"#FDB927"},
 {n:"Boston Celtics",s:"BOS",c:"East",o:"max",p:"#007A33",a:"#BA9653"},
 {n:"Indiana Pacers",s:"IND",c:"East",o:"Batman",p:"#002D62",a:"#FDBB30"},
-{n:"Brooklyn Nets",s:"BKN",c:"East",o:"Swift",p:"#1b1b1b",a:"#FFFFFF"},
+{n:"Brooklyn Nets",s:"BKN",c:"East",o:"Swift",p:"#2a2a2a",a:"#FFFFFF"},
 {n:"Cleveland Cavaliers",s:"CLE",c:"East",o:"Reaperoo",p:"#860038",a:"#FDBB30"},
 {n:"Miami Heat",s:"MIA",c:"East",o:"Flikz",p:"#98002E",a:"#F9A01B"},
 {n:"Charlotte Hornets",s:"CHA",c:"East",o:"marston",p:"#1D1160",a:"#00788C"},
-{n:"San Antonio Spurs",s:"SAS",c:"West",o:"Mac",p:"#1b1b1b",a:"#C4CED4"},
+{n:"San Antonio Spurs",s:"SAS",c:"West",o:"Mac",p:"#2a2a2a",a:"#C4CED4"},
 {n:"Minnesota Timberwolves",s:"MIN",c:"West",o:"Diamond",p:"#0C2340",a:"#78BE20"}];
-let ROSTER_DATE="December 12, 2026";
+let ROSTER_DATE="December 13, 2026";
 const ROSTERS={};for(const t of TEAMS)ROSTERS[t.n]=[];
 if(LIVE&&LIVE.rosters){for(const t of TEAMS){if(LIVE.rosters[t.n])ROSTERS[t.n]=LIVE.rosters[t.n];if(LIVE.owners&&LIVE.owners[t.n])t.o=LIVE.owners[t.n];}if(LIVE.updated){UPDATED=LIVE.updated;ROSTER_DATE=LIVE.updated}}
 if(BOT&&BOT.rosters){for(const t of TEAMS){if(BOT.rosters[t.n])ROSTERS[t.n]=BOT.rosters[t.n];t.o=(BOT.owners&&BOT.owners[t.n])||"";}ROSTER_DATE="just now (live from the Discord)";}
@@ -345,12 +451,13 @@ let GAMES=(LIVE&&Array.isArray(LIVE.games))?LIVE.games:[];
 if(BOT&&BOT.rec){for(const [t,r] of Object.entries(BOT.rec)){const x=REC[t]||(REC[t]={w:0,l:0,pf:0,pa:0});x.w+=r.w;x.l+=r.l;x.pf+=r.pf;x.pa+=r.pa;}}
 if(BOT&&Array.isArray(BOT.games)&&BOT.games.length)GAMES=[...BOT.games,...GAMES];
 if(BOT&&Array.isArray(BOT.players)&&BOT.players.length){PLAYERS.length=0;PLAYERS.push(...BOT.players);}
+const DEADLINE=new Date("2026-12-13T12:00:00-06:00");
 const WEEKS={
-1:{note:"Week 1 is complete. Every game has a result.",games:[["Indiana Pacers","Cleveland Cavaliers",1,"Final: Pacers 116, Cavaliers 111"],["Utah Jazz","Los Angeles Lakers",0,"Final: Lakers 91, Jazz 80"],["Brooklyn Nets","Boston Celtics",0,"Final: Nets 106, Celtics 71"],["Charlotte Hornets","Minnesota Timberwolves",0,"Final: Hornets win by forfeit"],["Memphis Grizzlies","Miami Heat",0,"Final: Grizzlies win by forfeit"],["Denver Nuggets","San Antonio Spurs",0,"Final: Spurs win by forfeit"],["Sacramento Kings","Oklahoma City Thunder",0,"Final: Kings 111, Thunder 58"]]},
+1:{note:"✅ Week 1 is complete. Every game has a result.",games:[["Indiana Pacers","Cleveland Cavaliers",1,"Final: Pacers 116, Cavaliers 111"],["Utah Jazz","Los Angeles Lakers",0,"Final: Lakers 91, Jazz 80"],["Brooklyn Nets","Boston Celtics",0,"Final: Nets 106, Celtics 71"],["Charlotte Hornets","Minnesota Timberwolves",0,"Final: Hornets win by forfeit"],["Memphis Grizzlies","Miami Heat",0,"Final: Grizzlies win by forfeit"],["Denver Nuggets","San Antonio Spurs",0,"Final: Spurs win by forfeit"],["Sacramento Kings","Oklahoma City Thunder",0,"Final: Kings 111, Thunder 58"]]},
 2:{note:"⏰ Deadline: Sunday, December 13 at 12:00 PM CT (1 PM EST)",games:[["Los Angeles Lakers","Brooklyn Nets",1,""],["Indiana Pacers","Charlotte Hornets",0,""],["Sacramento Kings","Cleveland Cavaliers",0,""],["Utah Jazz","San Antonio Spurs",0,""],["Boston Celtics","Minnesota Timberwolves",0,""],["Miami Heat","Denver Nuggets",0,""],["Memphis Grizzlies","Oklahoma City Thunder",0,""]]}};
 const AWARDS=[["MVP","Best player in the league"],["Finals MVP","Best player in the NBA Finals"],["DPOY","Defensive Player of the Year"],["ROTY","Rookie of the Year"],["6MOY","Sixth Man of the Year"],["MIP","Most Improved Player"],["Clutch Player","Most game-winning plays"],["Coach of the Year","Best head coach"],["Owner of the Year","Best team owner"]];
 const RULES=[["League format",["14 teams in 2 conferences (8 West, 6 East)","12-week regular season, then play-in, playoffs and NBA Finals"]],
-["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 20 players per roster","Owners sign free agents with /offer"]],
+["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 20 players per roster","Owners sign free agents with /offer","Owners must be active, sign players and play their games, or the team is disbanded"]],
 ["Roster lock",["Rosters are locked: players can't switch teams","/demand is disabled","You can only leave a team if your team releases you","Owners can still sign free agents and make trades"]],
 ["Player eligibility",["Must be in the Discord and signed up through free agency","One team at a time","Alt accounts are banned"]],
 ["Game day",["Games are played in the commissioner's or co-owner's gym","Ready within 10 minutes or it's a forfeit","Overtime: first team to score wins","Send the box score after every game"]],
@@ -362,54 +469,76 @@ const JOBS=[["Team Owners","Run an open franchise"],["Head Coaches","Help owners
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const T=n=>TEAMS.find(t=>t.n===n)||{};
+const mono=(n,sz)=>{const t=T(n);return `<span class="mono" style="--p:${t.p||"#444"};--a:${t.a||"#999"}${sz?";--sz:"+sz+"px":""}" aria-hidden="true">${esc(t.s||"FA")}</span>`};
 const nick=n=>String(n).split(" ").slice(-1)[0];
 const rec=n=>REC[n]||{w:0,l:0,pf:0,pa:0};
 const pct=r=>r.w+r.l?r.w/(r.w+r.l):0;
 const fmtPct=r=>r.w+r.l?(r.w/(r.w+r.l)).toFixed(3).replace(/^0/,""):".000";
 const sortRows=rows=>rows.sort((a,b)=>pct(b)-pct(a)||(b.pf-b.pa)-(a.pf-a.pa)||b.pf-a.pf);
 const open=TEAMS.filter(t=>!t.o);
+const isFF=g=>Math.min(g.hs,g.as)===0&&Math.max(g.hs,g.as)===20;
 GAMES=GAMES.filter((g,i,a)=>a.findIndex(x=>x.home===g.home&&x.away===g.away&&x.hs===g.hs&&x.as===g.as)===i);
 $("upd").textContent=UPDATED;
-
-/* players: team lookup by name for teams that changed (e.g. kboy6614) */
 const teamOf=p=>{if(T(p.team).n)return p.team;const s=String(p.team);let best=null,bi=1e9;for(const t of TEAMS){const i=s.indexOf(t.n);if(i>=0&&i<bi){bi=i;best=t.n}}return best||p.team};
 const avg=(p,k)=>p.gp?p[k]/p.gp:0;
+const topScorer=n=>[...PLAYERS].filter(p=>teamOf(p)===n).sort((a,b)=>avg(b,"pts")-avg(a,"pts"))[0];
 
-/* TICKER */
-$("ticker").innerHTML+=GAMES.map(g=>{const hw=g.hs>g.as;return `<div class="tk"><small>Final</small><span class="${hw?"":"w"}">${esc(T(g.away).s||g.away)}</span><b class="${hw?"":"w"}">${g.as}</b><span class="${hw?"w":""}">${esc(T(g.home).s||g.home)}</span><b class="${hw?"w":""}">${g.hs}</b></div>`}).join("")+WEEKS[2].games.map(([a,b])=>`<div class="tk"><small>Week 2</small><span>${esc(T(a).s)}</span><b>–</b><span>${esc(T(b).s)}</span><b>–</b></div>`).join("");
+/* TICKER (doubled for seamless loop) */
+const tk=GAMES.map(g=>{const hw=g.hs>g.as;return `<div class="tk"><small>${isFF(g)?"Final · FF":"Final"}</small>${mono(g.away)}<span class="${hw?"":"w"}">${esc(T(g.away).s||g.away)}</span><b class="${hw?"":"w"}">${g.as}</b>${mono(g.home)}<span class="${hw?"w":""}">${esc(T(g.home).s||g.home)}</span><b class="${hw?"w":""}">${g.hs}</b></div>`}).join("")+WEEKS[2].games.map(([a,b,gw])=>`<div class="tk"><small>${gw?"★ Week 2 · GOTW":"Week 2 · Upcoming"}</small>${mono(a)}<span class="w">${esc(T(a).s)}</span><b>–</b>${mono(b)}<span class="w">${esc(T(b).s)}</span><b>–</b></div>`).join("");
+$("ticker").innerHTML=tk+tk;
+
+/* COUNTDOWN */
+const cdBox=$("cd");
+const tickCd=()=>{const ms=DEADLINE-Date.now();if(ms<=0){cdBox.innerHTML=`<div class="t"><b>Week 2 deadline passed</b><span>Unplayed games are forfeits. Week 3 coming soon.</span></div>`;return false}
+const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60,p=x=>String(x).padStart(2,"0");
+cdBox.innerHTML=(d?`<div class="u"><b>${d}</b><span>Days</span></div>`:"")+`<div class="u"><b>${p(h)}</b><span>Hours</span></div><div class="u"><b>${p(m)}</b><span>Min</span></div><div class="u"><b>${p(s)}</b><span>Sec</span></div><div class="t"><b>Week 2 deadline</b><span>Sun Dec 13 · 12 PM CT</span></div>`;return true};
+if(tickCd()){const iv=setInterval(()=>{if(!tickCd())clearInterval(iv)},1000)}
+
+/* GOTW SPOTLIGHT */
+{const [a,h]=WEEKS[2].games.find(g=>g[2])||WEEKS[2].games[0];const ta=T(a),th=T(h),ra=rec(a),rh=rec(h),sa=topScorer(a),sh=topScorer(h);
+const sp=$("spot");sp.style.cssText=`--pa:${ta.p};--ph:${th.p};--aa:${ta.a};--ah:${th.a}`;
+sp.innerHTML=`<div class="gtag"><span>★ Game of the Week</span><span>Week 2</span></div><div class="vs"><div class="side">${mono(a)}<b>${esc(a)}</b><small>${ra.w}-${ra.l} · Away</small><em>${ta.o?"Owner: "+esc(ta.o):"Needs an owner"}</em></div><div class="x">VS</div><div class="side">${mono(h)}<b>${esc(h)}</b><small>${rh.w}-${rh.l} · Home</small><em>${th.o?"Owner: "+esc(th.o):"Needs an owner"}</em></div></div><div class="foot"><div><b>${esc(ta.s)} top scorer</b>${sa?esc(sa.name)+" · "+avg(sa,"pts").toFixed(1)+" PPG":"No stats yet"}</div><div><b>${esc(th.s)} top scorer</b>${sh?esc(sh.name)+" · "+avg(sh,"pts").toFixed(1)+" PPG":"No stats yet"}</div></div>`}
 
 /* HERO TILES */
-const played=GAMES.length, pts=GAMES.reduce((s,g)=>s+g.hs+g.as,0);
-const realGames=GAMES.filter(g=>!(Math.min(g.hs,g.as)===0&&Math.max(g.hs,g.as)===20));
+const played=GAMES.length;
+const realGames=GAMES.filter(g=>!isFF(g));
 const topP=[...PLAYERS].sort((a,b)=>avg(b,"pts")-avg(a,"pts"))[0];
 const best=sortRows(TEAMS.map(t=>({n:t.n,...rec(t.n)})))[0];
 const big=[...realGames].sort((a,b)=>Math.abs(b.hs-b.as)-Math.abs(a.hs-a.as))[0];
 $("tiles").innerHTML=[
-[TEAMS.length,"Teams",`${TEAMS.length-open.length} with owners`],
-[played,"Games played",`${realGames.length} played, ${played-realGames.length} forfeits`],
-[PLAYERS.length,"Players with stats","from the box scores"],
-[topP?avg(topP,"pts").toFixed(0):"–","Top scorer PPG",topP?topP.name:""],
-[best&&best.w?best.w+"-"+best.l:"–","Best record",best&&best.w?best.n:""],
-[big?"+"+Math.abs(big.hs-big.as):"–","Biggest win",big?(big.hs>big.as?big.home:big.away):""]
-].map(([b,s,e])=>`<div class="tile"><b>${esc(b)}</b><span>${s}</span><em>${esc(e)}</em></div>`).join("");
-$("dots").innerHTML=["West","East"].map((cf,ci)=>STAND[cf].map((n,i)=>{const t=T(n),x=ci?720+(i%3)*150:180+(i%3)*150,y=[85,315,200][Math.floor(i/3)]||200;return `<circle cx="${x}" cy="${y}" r="20" fill="${t.p}" stroke="${t.a}" stroke-width="5"/>`}).join("")).join("");
+[TEAMS.length,"","Teams",`${TEAMS.length-open.length} with owners`],
+[played,"","Games played",`${realGames.length} played · ${played-realGames.length} forfeits`],
+[PLAYERS.length,"","Players with stats","from the box scores"],
+[topP?Math.round(avg(topP,"pts")):0,"","Top scorer PPG",topP?topP.name:""],
+[best&&best.w?best.w:0,best&&best.w?"-"+best.l:"","Best record",best&&best.w?best.n:""],
+[big?Math.abs(big.hs-big.as):0,"","Biggest win (+)",big?(big.hs>big.as?big.home:big.away):""]
+].map(([b,suf,s,e])=>`<div class="tile rv"><b data-to="${b}" data-suf="${esc(suf)}">0${esc(suf)}</b><span>${s}</span><em>${esc(e)}</em></div>`).join("");
+
+/* POWER RANKINGS */
+const pr=sortRows(TEAMS.map(t=>({n:t.n,...rec(t.n)})));
+const blurb=r=>{const g=r.w+r.l,d=r.pf-r.pa,ts=topScorer(r.n),own=T(r.n).o;const bits=[];
+if(!g)bits.push("Hasn't played yet");else if(r.w&&!r.l)bits.push(d>=40?"Rolling. Won by "+d:d===20&&r.pf===20?"Took a forfeit win":"Unbeaten so far");else if(r.l&&!r.w)bits.push(r.pf===0?"Lost by forfeit":"Dropped the opener by "+(-d));
+if(ts)bits.push(ts.name+" leads with "+avg(ts,"pts").toFixed(1)+" PPG");if(!own)bits.push("needs an owner");else bits.push("Owner: "+own);return bits.join(" · ")};
+$("prList").innerHTML=pr.map((r,i)=>{const t=T(r.n),d=r.pf-r.pa;return `<div class="pri rv" style="--p:${t.p}" data-s="${esc(t.s)}"><div class="rk">${i+1}</div>${mono(r.n)}<div><h4>${esc(r.n)}</h4><p>${esc(blurb(r))}</p></div><div class="sc"><b>${r.w}-${r.l}</b><span>${d>0?"+":""}${d} diff</span></div></div>`}).join("");
 
 /* STANDINGS */
 $("conf").innerHTML=["West","East"].map(cf=>{
 const rows=sortRows(STAND[cf].map(n=>({n,...rec(n)})));
-return `<div class="card"><h3>${cf==="West"?"Western":"Eastern"} Conference<small>${rows.length} teams</small></h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n">PCT</th><th class="n">PF</th><th class="n">PA</th><th class="n">DIFF</th></tr></thead><tbody>${rows.map((r,i)=>{const d=r.pf-r.pa;return `<tr class="${i===2||i===4?"cut":""}"><td class="n"><span class="seed ${i<3?"p":i<5?"pi":""}">${i+1}</span></td><td><span class="sw" style="background:${T(r.n).p}"></span><b>${esc(r.n)}</b></td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmtPct(r)}</td><td class="n">${r.pf}</td><td class="n">${r.pa}</td><td class="n" style="color:${d>0?"#15803d":d<0?"var(--red)":"inherit"};font-weight:700">${d>0?"+":""}${d}</td></tr>`}).join("")}</tbody></table></div></div>`}).join("");
-if(GAMES.length)$("recent").innerHTML=`<h3 class="sub">Recent results</h3><div class="games">${GAMES.map(g=>{const hw=g.hs>g.as,ff=Math.min(g.hs,g.as)===0&&Math.max(g.hs,g.as)===20;return `<div class="gm"><div class="${hw?"":"win"}"><span><span class="sw" style="background:${T(g.away).p}"></span>${esc(g.away)}</span><b>${g.as}</b></div><div class="${hw?"win":""}"><span><span class="sw" style="background:${T(g.home).p}"></span>${esc(g.home)}</span><b>${g.hs}</b></div><small>${ff?"Final · Forfeit":"Final"}${g.date?" · "+esc(g.date):""}</small></div>`}).join("")}</div>`;
+return `<div class="card" style="--cc:${cf==="West"?"#ff3b4726":"#4cc9f026"}"><h3>${cf==="West"?"Western":"Eastern"} Conference<small>${rows.length} teams</small></h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n">PCT</th><th class="n">PF</th><th class="n">PA</th><th class="n">DIFF</th></tr></thead><tbody>${rows.map((r,i)=>{const d=r.pf-r.pa;return `<tr class="${i===2||i===4?"cut":""}"><td class="n"><span class="seed ${i<3?"p":i<5?"pi":""}">${i+1}</span></td><td><span class="tn">${mono(r.n,28)}${esc(r.n)}</span></td><td class="n"><b>${r.w}</b></td><td class="n">${r.l}</td><td class="n">${fmtPct(r)}</td><td class="n">${r.pf}</td><td class="n">${r.pa}</td><td class="n" style="color:${d>0?"var(--green)":d<0?"var(--red)":"inherit"};font-weight:800">${d>0?"+":""}${d}</td></tr>`}).join("")}</tbody></table></div></div>`}).join("");
+if(GAMES.length)$("recent").innerHTML=`<h3 class="sub">Recent results</h3><div class="games">${GAMES.map(g=>{const hw=g.hs>g.as,ff=isFF(g);return `<div class="gm rv" style="--wc:${T(hw?g.home:g.away).a}"><div class="${hw?"":"win"}"><span>${mono(g.away)}${esc(g.away)}</span><b>${g.as}</b></div><div class="${hw?"win":""}"><span>${mono(g.home)}${esc(g.home)}</span><b>${g.hs}</b></div><small><span>Final</span>${ff?'<span class="ff">Forfeit</span>':""}${g.date?"<span>"+esc(g.date)+"</span>":""}</small></div>`}).join("")}</div>`;
 
 /* SCHEDULE */
 const drawWeek=w=>{const W=WEEKS[w];$("wkNote").textContent=W.note;
-$("week1").innerHTML=W.games.map(([a,b,g,tm])=>{const cls=(g?" gotw":"")+(/forfeit/i.test(tm)&&!/Final: \w+ \d/.test(tm)?" ff":tm?" fin":"");return `<div class="wkg${cls}"><div><span class="sw" style="background:${T(a).p}"></span>${esc(a)}</div><div><span class="sw" style="background:${T(b).p}"></span>@ ${esc(b)}</div><small>${tm?esc(tm):"Game time: TBD · owners, DM your time"}</small></div>`}).join("")};
+$("week1").innerHTML=W.games.map(([a,b,g,tm])=>{const ff=/forfeit/i.test(tm);const cls=(g?" gotw2":"")+(ff?" ff":tm?" fin":"");
+const wa=tm&&new RegExp(nick(a)).test((tm.match(/Final: (\w+)/)||[])[1]||""),wb=tm&&!wa;const ra=rec(a),rb=rec(b);
+return `<div class="wkg${cls}" style="--pa:${T(a).p};--ph:${T(b).p}"><div class="vs"><div class="side${tm&&!wa?" lose":""}">${mono(a)}<b>${esc(nick(a))}</b><small>${ra.w}-${ra.l} · Away</small></div><div class="x">@</div><div class="side${tm&&!wb?" lose":""}">${mono(b)}<b>${esc(nick(b))}</b><small>${rb.w}-${rb.l} · Home</small></div></div><div class="meta"><span>${tm?esc(tm):"Game time TBD · owners, DM your time"}</span></div></div>`}).join("")};
 drawWeek(2);
 $("wkTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawWeek(b.dataset.w)});
 
 /* LEADERS */
 const LCATS=[["pts","Points per game","🏀"],["ast","Assists per game","🎯"],["reb","Rebounds per game","💪"],["tpm","3-pointers per game","🔥"],["stl","Steals per game","🧤"],["blk","Blocks per game","🚫"]];
-$("leadGrid").innerHTML=PLAYERS.length?LCATS.map(([k,label,ic])=>{const r=[...PLAYERS].filter(p=>p.gp).sort((a,b)=>avg(b,k)-avg(a,k)).slice(0,5);const mx=avg(r[0],k)||1,t1=T(teamOf(r[0]));
-return `<div class="card ld"><h4>${ic} ${label}</h4><div class="top1"><div><b>${esc(r[0].name)}</b><small>${esc(teamOf(r[0]))}</small></div><strong>${avg(r[0],k).toFixed(1)}</strong></div><ol>${r.slice(1).map((p,i)=>`<li><i>${i+2}</i><span>${esc(p.name)} <small class="mute">${esc(T(teamOf(p)).s||"")}</small></span><b>${avg(p,k).toFixed(1)}</b><div class="bar" style="--c:${T(teamOf(p)).p||"var(--red)"}"><i style="width:${Math.max(4,avg(p,k)/mx*100)}%"></i></div></li>`).join("")}</ol></div>`}).join(""):`<div class="empty"><b>No stats yet</b><span class="mute">Leaders show up after the first box scores are entered.</span></div>`;
+$("leadGrid").innerHTML=PLAYERS.length?LCATS.map(([k,label,ic])=>{const r=[...PLAYERS].filter(p=>p.gp).sort((a,b)=>avg(b,k)-avg(a,k)).slice(0,5);const mx=avg(r[0],k)||1,tn=teamOf(r[0]),t1=T(tn);
+return `<div class="card ld rv" style="--p:${t1.p||"#ff3b47"}"><div class="hd"><h4>${ic} ${label}</h4><div class="top1"><div><b>${esc(r[0].name)}</b><small>${mono(tn)}${esc(tn)}</small></div><strong>${avg(r[0],k).toFixed(1)}</strong></div></div><ol>${r.slice(1).map((p,i)=>`<li><i>${i+2}</i><span>${esc(p.name)} <small class="mute">${esc(T(teamOf(p)).s||"")}</small></span><b>${avg(p,k).toFixed(1)}</b><div class="bar" style="--c:${T(teamOf(p)).a||"var(--red)"}"><i style="width:${Math.max(4,avg(p,k)/mx*100)}%"></i></div></li>`).join("")}</ol></div>`}).join(""):`<div class="empty"><b>No stats yet</b><span class="mute">Leaders show up after the first box scores are entered.</span></div>`;
 
 /* PLAYER STATS TABLE */
 const COLS=[["gp","GP"],["pts","PTS"],["reb","REB"],["ast","AST"],["stl","STL"],["blk","BLK"],["tpm","3PM"]];
@@ -423,7 +552,7 @@ const rank=new Map(all.map((p,i)=>[p,i+1]));
 const rows=all.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!tf||(tf==="__fa"?/free agent/i.test(p.team):teamOf(p)===tf||String(p.team).includes(tf))));
 const top=Object.fromEntries(COLS.map(([k])=>[k,Math.max(...PLAYERS.map(p=>val(p,k)))]));
 $("statCount").textContent=`${rows.length} of ${PLAYERS.length} players`;
-$("statBox").innerHTML=`<div class="card scroll"><table><thead><tr><th class="n">#</th><th>Player</th>${COLS.map(([k,l])=>`<th class="n sort${k===sKey?" on":""}" data-k="${k}">${l}</th>`).join("")}</tr></thead><tbody>${rows.map(p=>{const r=rank.get(p),t=T(teamOf(p));return `<tr><td class="n"><span class="rk ${r<4?"g"+r:""}">${r}</span></td><td><div class="pn">${esc(p.name)}</div><div class="pt"><span class="sw" style="background:${t.p||"#888"};width:9px;height:9px"></span>${esc(p.team)}</div></td>${COLS.map(([k])=>{const v=val(p,k);return `<td class="n${k!=="gp"&&v===top[k]&&v>0?" hi":""}">${k==="gp"||sMode==="tot"?v:v.toFixed(1)}</td>`}).join("")}</tr>`}).join("")||`<tr><td colspan="9" class="mute" style="text-align:center;padding:24px">No players match.</td></tr>`}</tbody></table></div>`};
+$("statBox").innerHTML=`<div class="card scroll"><table class="stbl"><thead><tr><th class="n">#</th><th>Player</th>${COLS.map(([k,l])=>`<th class="n sort${k===sKey?" on":""}" data-k="${k}">${l}</th>`).join("")}</tr></thead><tbody>${rows.map(p=>{const r=rank.get(p);return `<tr><td class="n"><span class="rk2 ${r<4?"g"+r:""}">${r}</span></td><td><div class="pn">${esc(p.name)}</div><div class="pt">${T(teamOf(p)).n?mono(teamOf(p)):""}${esc(p.team)}</div></td>${COLS.map(([k])=>{const v=val(p,k);return `<td class="n${k!=="gp"&&v===top[k]&&v>0?" hi":""}">${k==="gp"||sMode==="tot"?v:v.toFixed(1)}</td>`}).join("")}</tr>`}).join("")||`<tr><td colspan="9" class="mute" style="text-align:center;padding:24px">No players match.</td></tr>`}</tbody></table></div>`};
 drawStats();
 $("statBox").addEventListener("click",e=>{const th=e.target.closest("th.sort");if(!th)return;sKey=th.dataset.k;drawStats()});
 $("pSearch").addEventListener("input",drawStats);pTeam.addEventListener("change",drawStats);
@@ -433,11 +562,11 @@ $("pMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 const tRows=sortRows(TEAMS.map(t=>{const r=rec(t.n),g=r.w+r.l,ps=PLAYERS.filter(p=>teamOf(p)===t.n),lead=[...ps].sort((a,b)=>avg(b,"pts")-avg(a,"pts"))[0];
 const last=GAMES.find(x=>x.home===t.n||x.away===t.n);const won=last&&((last.home===t.n)===(last.hs>last.as));
 return {n:t.n,...r,g,ppg:g?r.pf/g:0,opp:g?r.pa/g:0,lead,last,won,tpm:ps.reduce((s,p)=>s+p.tpm,0)}}));
-$("tsTable").innerHTML=`<thead><tr><th class="n">#</th><th>Team</th><th class="n">W-L</th><th class="n">PPG</th><th class="n">OPP PPG</th><th class="n">DIFF</th><th class="n">3PM</th><th>Leading scorer</th><th>Last game</th></tr></thead><tbody>${tRows.map((r,i)=>{const d=r.pf-r.pa;return `<tr><td class="n">${i+1}</td><td><span class="sw" style="background:${T(r.n).p}"></span><b>${esc(r.n)}</b></td><td class="n">${r.w}-${r.l}</td><td class="n">${r.ppg.toFixed(1)}</td><td class="n">${r.opp.toFixed(1)}</td><td class="n" style="color:${d>0?"#15803d":d<0?"var(--red)":"inherit"};font-weight:700">${d>0?"+":""}${d}</td><td class="n">${r.tpm||"–"}</td><td>${r.lead?esc(r.lead.name)+` <span class="mute">${avg(r.lead,"pts").toFixed(1)} PPG</span>`:'<span class="mute">–</span>'}</td><td>${r.last?`<span class="pill ${r.won?"w":"l"}">${r.won?"W":"L"} ${r.last.home===r.n?r.last.hs+"-"+r.last.as:r.last.as+"-"+r.last.hs} vs ${esc(T(r.last.home===r.n?r.last.away:r.last.home).s||"")}</span>`:'<span class="mute">–</span>'}</td></tr>`}).join("")}</tbody>`;
+$("tsTable").innerHTML=`<thead><tr><th class="n">#</th><th>Team</th><th class="n">W-L</th><th class="n">PPG</th><th class="n">OPP PPG</th><th class="n">DIFF</th><th class="n">3PM</th><th>Leading scorer</th><th>Last game</th></tr></thead><tbody>${tRows.map((r,i)=>{const d=r.pf-r.pa;return `<tr><td class="n">${i+1}</td><td><span class="tn">${mono(r.n,28)}${esc(r.n)}</span></td><td class="n"><b>${r.w}-${r.l}</b></td><td class="n">${r.ppg.toFixed(1)}</td><td class="n">${r.opp.toFixed(1)}</td><td class="n" style="color:${d>0?"var(--green)":d<0?"var(--red)":"inherit"};font-weight:800">${d>0?"+":""}${d}</td><td class="n">${r.tpm||"–"}</td><td>${r.lead?esc(r.lead.name)+` <span class="mute">${avg(r.lead,"pts").toFixed(1)} PPG</span>`:'<span class="mute">–</span>'}</td><td>${r.last?`<span class="pill ${r.won?"w":"l"}">${r.won?"W":"L"} ${r.last.home===r.n?r.last.hs+"-"+r.last.as:r.last.as+"-"+r.last.hs} vs ${esc(T(r.last.home===r.n?r.last.away:r.last.home).s||"")}</span>`:'<span class="mute">–</span>'}</td></tr>`}).join("")}</tbody>`;
 
 /* TEAMS */
 const grid=$("teamGrid");
-const drawTeams=f=>{grid.innerHTML=TEAMS.filter(t=>f==="all"||(f==="open"?!t.o:t.c===f)).map(t=>{const r=rec(t.n),tr=tRows.find(x=>x.n===t.n);return `<div class="tm" style="background:linear-gradient(135deg,${t.p},${t.p}dd);--a:${t.a}"><div><small>${t.c==="West"?"Western":"Eastern"} Conference</small><h3>${esc(t.n)}</h3><div class="rec">${r.w}-${r.l}</div></div><div class="own">${t.o?"<span>Owner:</span> "+esc(t.o):'<span class="open">Needs an owner</span>'}<br><span>${(ROSTERS[t.n]||[]).length}/20 players${tr&&tr.lead?" · Top scorer: "+esc(tr.lead.name):""}</span></div></div>`}).join("")};
+const drawTeams=f=>{grid.innerHTML=TEAMS.filter(t=>f==="all"||(f==="open"?!t.o:t.c===f)).map(t=>{const r=rec(t.n),tr=tRows.find(x=>x.n===t.n),n=(ROSTERS[t.n]||[]).length;return `<div class="tm" style="--p:${t.p};--a:${t.a}" data-s="${esc(t.s)}"><div class="th"><div><small>${t.c==="West"?"Western":"Eastern"} Conference</small><h3>${esc(t.n)}</h3></div><div class="rec">${r.w}-${r.l}<span>Record</span></div></div><div class="own">${t.o?"<span>Owner:</span> <b>"+esc(t.o)+"</b>":'<span class="open">Needs an owner</span>'}<br><span>${n}/20 players${tr&&tr.lead?" · Top scorer: "+esc(tr.lead.name):""}</span><div class="bar2"><i style="width:${n/20*100}%"></i></div></div></div>`}).join("")};
 drawTeams("all");
 $("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawTeams(b.dataset.f)});
 
@@ -447,7 +576,7 @@ const rost=$("rost"),findMsg=$("findMsg");
 const drawRost=q=>{q=q.trim().toLowerCase();let hits=[];
 rost.innerHTML=TEAMS.map(t=>{const ps=ROSTERS[t.n]||[];
 const li=ps.map(p=>{const h=q&&(p.toLowerCase().includes(q)||(RBX[p]||"").toLowerCase().includes(q));if(h)hits.push(p+" ("+t.n+")");return `<li class="${h?"hit":""}">${esc(p)}${p===t.o?'<span class="tag">Owner</span>':""}${RBX[p]?'<span class="rbx">\u{1F3AE} '+esc(RBX[p])+'</span>':""}</li>`}).join("");
-return `<div class="rc"><header style="background:${t.p}"><b>${esc(t.n)}</b><span>${ps.length}/20</span></header>${ps.length?`<ol>${li}</ol>`:`<p>No players yet${t.o?"":" · needs an owner"}</p>`}</div>`}).join("");
+return `<div class="rc" style="--p:${t.p}"><header><span>${mono(t.n)}<b>${esc(t.n)}</b></span><span class="cnt">${ps.length}/20</span></header>${ps.length?`<ol>${li}</ol>`:`<p>No players yet${t.o?"":" · needs an owner"}</p>`}</div>`}).join("");
 findMsg.textContent=!q?"":hits.length?"Found: "+hits.join(", "):"Not on a roster yet";};
 drawRost("");
 $("find").addEventListener("input",e=>drawRost(e.target.value));
@@ -462,15 +591,21 @@ for(let k=posts.length-1;k>=0;k--){if(/^has /.test(posts[k].text)||/Offered by \
 const V={join:"joined the",leave:"left the",owner:"is now the owner of the"};
 const moves=(d.moves||[]).filter(m=>!posts.some(p=>p.team===m.team&&p.text.includes(m.name)&&Math.abs(Date.parse(p.at)-Date.parse(m.at))<1800000)).map(m=>({at:m.at,team:m.team,text:`${m.name} ${V[m.type]||m.type} ${m.team}`}));
 const items=[...moves,...posts].filter(i=>i.text).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,30);
-box.innerHTML=items.length?items.map(i=>{const t=T(i.team);return `<div class="txi"><span class="sw" style="background:${t.p||"#888"}"></span><div><b>${esc(i.text)}</b><small>${esc(new Date(i.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</small></div></div>`}).join(""):'<p class="mute">No transactions yet.</p>';})();
+box.innerHTML=items.length?items.map(i=>{const t=T(i.team);return `<div class="txi" style="--p:${t.p||"#888"}">${mono(i.team)}<div><b>${esc(i.text)}</b><small>${esc(new Date(i.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</small></div></div>`}).join(""):'<p class="mute">No transactions yet.</p>';})();
 
 $("aw").innerHTML=AWARDS.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
-$("rulesBox").innerHTML=RULES.map(r=>`<div><h3>${r[0]}</h3><ul>${r[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("rulesBox").innerHTML=RULES.map((r,i)=>`<div><h3><i>${String(i+1).padStart(2,"0")}</i>${r[0]}</h3><ul>${r[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 $("jobs").innerHTML=JOBS.map(j=>`<div><b>${j[0]}</b><span>${j[1]}</span></div>`).join("");
 
-/* nav highlight */
+/* reveal + count-up */
+const countUp=el=>{const to=+el.dataset.to,suf=el.dataset.suf||"";if(!to){el.textContent=(to||"–")+(to?suf:"");return}const t0=performance.now(),D=1100;const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-to]").forEach(countUp);ro.unobserve(e.target)}},{rootMargin:"0px 0px -8% 0px"});
+const watch=()=>document.querySelectorAll(".rv:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains("pri")||el.classList.contains("tile")?Math.min(i%14,10)*50:0)+"ms";ro.observe(el)});
+watch();
+/* nav highlight + back to top */
 const links=[...document.querySelectorAll("nav a.l")];const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}},{rootMargin:"-40% 0px -55% 0px"});
 for(const a of links){const s=document.querySelector(a.getAttribute("href"));if(s)io.observe(s)}
+const tt=$("totop");addEventListener("scroll",()=>tt.classList.toggle("on",scrollY>900),{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 })();
 </script>
 </body>
