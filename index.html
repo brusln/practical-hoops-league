@@ -451,10 +451,10 @@ let GAMES=(LIVE&&Array.isArray(LIVE.games))?LIVE.games:[];
 if(BOT&&BOT.rec){for(const [t,r] of Object.entries(BOT.rec)){const x=REC[t]||(REC[t]={w:0,l:0,pf:0,pa:0});x.w+=r.w;x.l+=r.l;x.pf+=r.pf;x.pa+=r.pa;}}
 if(BOT&&Array.isArray(BOT.games)&&BOT.games.length)GAMES=[...BOT.games,...GAMES];
 if(BOT&&Array.isArray(BOT.players)&&BOT.players.length){PLAYERS.length=0;PLAYERS.push(...BOT.players);}
-const DEADLINE=new Date("2026-12-13T12:00:00-06:00");
+const DEADLINE=new Date("2026-12-14T01:00:00-05:00");
 const WEEKS={
 1:{note:"✅ Week 1 is complete. Every game has a result.",games:[["Indiana Pacers","Cleveland Cavaliers",1,"Final: Pacers 116, Cavaliers 111"],["Utah Jazz","Los Angeles Lakers",0,"Final: Lakers 91, Jazz 80"],["Brooklyn Nets","Boston Celtics",0,"Final: Nets 106, Celtics 71"],["Charlotte Hornets","Minnesota Timberwolves",0,"Final: Hornets win by forfeit"],["Memphis Grizzlies","Miami Heat",0,"Final: Heat win by forfeit"],["Denver Nuggets","San Antonio Spurs",0,"Final: Spurs win by forfeit"],["Sacramento Kings","Oklahoma City Thunder",0,"Final: Kings 111, Thunder 58"]]},
-2:{note:"⏰ Deadline: Sunday, December 13 at 12:00 PM CT (1 PM EST)",games:[["Los Angeles Lakers","Brooklyn Nets",1,"🕠 Game time: 5:30 PM ET (4:30 PM CT)"],["Indiana Pacers","Charlotte Hornets",0,""],["Sacramento Kings","Cleveland Cavaliers",0,""],["Utah Jazz","San Antonio Spurs",0,""],["Boston Celtics","Minnesota Timberwolves",0,""],["Miami Heat","Denver Nuggets",0,"🕝 Game time: 2:30 PM ET (1:30 PM CT)"],["Memphis Grizzlies","Oklahoma City Thunder",0,"🕠 Game time: 5:30 PM ET (4:30 PM CT)"]]}};
+2:{note:"⏰ Deadline: Monday, December 14 at 1:00 AM ET (12:00 AM CT, midnight Sunday night)",games:[["Los Angeles Lakers","Brooklyn Nets",1,"🕠 Game time: 5:30 PM ET (4:30 PM CT)"],["Indiana Pacers","Charlotte Hornets",0,""],["Sacramento Kings","Cleveland Cavaliers",0,""],["Utah Jazz","San Antonio Spurs",0,""],["Boston Celtics","Minnesota Timberwolves",0,""],["Miami Heat","Denver Nuggets",0,"🕝 Game time: 2:30 PM ET (1:30 PM CT)"],["Memphis Grizzlies","Oklahoma City Thunder",0,"🕠 Game time: 5:30 PM ET (4:30 PM CT)"]]}};
 const AWARDS=[["MVP","Best player in the league"],["Finals MVP","Best player in the NBA Finals"],["DPOY","Defensive Player of the Year"],["ROTY","Rookie of the Year"],["6MOY","Sixth Man of the Year"],["MIP","Most Improved Player"],["Clutch Player","Most game-winning plays"],["Coach of the Year","Best head coach"],["Owner of the Year","Best team owner"]];
 const RULES=[["League format",["14 teams in 2 conferences (8 West, 6 East)","12-week regular season, then play-in, playoffs and NBA Finals"]],
 ["Teams and ownership",["Each team has a Team Owner and can have a Head Coach","Max 15 players per roster","Owners sign free agents with /offer","Owners must be active, sign players and play their games, or the team is disbanded"]],
@@ -491,7 +491,7 @@ $("ticker").innerHTML=tk+tk;
 const cdBox=$("cd");
 const tickCd=()=>{const ms=DEADLINE-Date.now();if(ms<=0){cdBox.innerHTML=`<div class="t"><b>Week 2 deadline passed</b><span>Unplayed games are forfeits. Week 3 coming soon.</span></div>`;return false}
 const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60,p=x=>String(x).padStart(2,"0");
-cdBox.innerHTML=(d?`<div class="u"><b>${d}</b><span>Days</span></div>`:"")+`<div class="u"><b>${p(h)}</b><span>Hours</span></div><div class="u"><b>${p(m)}</b><span>Min</span></div><div class="u"><b>${p(s)}</b><span>Sec</span></div><div class="t"><b>Week 2 deadline</b><span>Sun Dec 13 · 12 PM CT</span></div>`;return true};
+cdBox.innerHTML=(d?`<div class="u"><b>${d}</b><span>Days</span></div>`:"")+`<div class="u"><b>${p(h)}</b><span>Hours</span></div><div class="u"><b>${p(m)}</b><span>Min</span></div><div class="u"><b>${p(s)}</b><span>Sec</span></div><div class="t"><b>Week 2 deadline</b><span>Mon Dec 14 · 1 AM ET (midnight CT)</span></div>`;return true};
 if(tickCd()){const iv=setInterval(()=>{if(!tickCd())clearInterval(iv)},1000)}
 
 /* GOTW SPOTLIGHT */
