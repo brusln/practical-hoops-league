@@ -476,7 +476,7 @@ const $=id=>document.getElementById(id);
 const T=n=>TEAMS.find(t=>t.n===n)||{};
 const mono=(n,sz)=>{const t=T(n);return `<span class="mono" style="--p:${t.p||"#444"};--a:${t.a||"#999"}${sz?";--sz:"+sz+"px":""}" aria-hidden="true">${esc(t.s||"FA")}</span>`};
 const nick=n=>String(n).split(" ").slice(-1)[0];
-const ADJ={"Golden State Warriors":{w:1,l:1},"Houston Rockets":{w:1,l:1}};
+const ADJ={"Golden State Warriors":{w:1,l:1},"Houston Rockets":{w:1,l:1},"Toronto Raptors":{w:0,l:3},"Chicago Bulls":{w:0,l:3}};
 const rec=n=>{const r=REC[n]||{w:0,l:0,pf:0,pa:0},a=ADJ[n];return a?{...r,w:r.w+a.w,l:r.l+a.l}:r};
 const pct=r=>r.w+r.l?r.w/(r.w+r.l):0;
 const fmtPct=r=>r.w+r.l?(r.w/(r.w+r.l)).toFixed(3).replace(/^0/,""):".000";
