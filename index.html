@@ -318,7 +318,7 @@ footer{background:#050609;color:#8d94a3;font-size:14px;border-top:1px solid var(
 
 <section class="band" id="schedule"><div class="wrap">
 <div class="head rv"><div><span class="kick">Game nights</span><h2>Schedule</h2><p class="lede">Owners DM the commissioner to set a game time. All games are played in the commissioner's or co-owner's gym. Games not played by the deadline are forfeits.</p></div>
-<div class="filt" id="wkTabs"><button data-w="3" aria-pressed="true">Week 3</button><button data-w="2" aria-pressed="false">Week 2</button><button data-w="1" aria-pressed="false">Week 1</button></div></div>
+<div class="filt" id="wkTabs"><button data-w="4" aria-pressed="true">Week 4</button><button data-w="3" aria-pressed="false">Week 3</button><button data-w="2" aria-pressed="false">Week 2</button><button data-w="1" aria-pressed="false">Week 1</button></div></div>
 <div class="note" id="wkNote"></div>
 <div class="wk" id="week1"></div>
 </div></section>
@@ -441,7 +441,7 @@ const TEAMS=[
 {n:"Golden State Warriors",s:"GSW",c:"West",o:"rakim",p:"#1D428A",a:"#FFC72C"},
 {n:"Houston Rockets",s:"HOU",c:"East",o:"Tay",p:"#CE1141",a:"#C4CED4"},
 {n:"Toronto Raptors",s:"TOR",c:"East",o:"SILVA",p:"#CE1141",a:"#A1A1A4"},
-{n:"Chicago Bulls",s:"CHI",c:"West",o:"Open (no owner)",p:"#CE1141",a:"#1a1a1a"}];
+{n:"Chicago Bulls",s:"CHI",c:"West",o:"",p:"#CE1141",a:"#1a1a1a"}];
 let ROSTER_DATE="December 13, 2026";
 const ROSTERS={};for(const t of TEAMS)ROSTERS[t.n]=[];
 if(LIVE&&LIVE.rosters){for(const t of TEAMS){if(LIVE.rosters[t.n])ROSTERS[t.n]=LIVE.rosters[t.n];if(LIVE.owners&&LIVE.owners[t.n])t.o=LIVE.owners[t.n];}if(LIVE.updated){UPDATED=LIVE.updated;ROSTER_DATE=LIVE.updated}}
@@ -455,8 +455,9 @@ let GAMES=(LIVE&&Array.isArray(LIVE.games))?LIVE.games:[];
 if(BOT&&BOT.rec){for(const [t,r] of Object.entries(BOT.rec)){const x=REC[t]||(REC[t]={w:0,l:0,pf:0,pa:0});x.w+=r.w;x.l+=r.l;x.pf+=r.pf;x.pa+=r.pa;}}
 if(BOT&&Array.isArray(BOT.games)&&BOT.games.length)GAMES=[...BOT.games,...GAMES];
 if(BOT&&Array.isArray(BOT.players)&&BOT.players.length){PLAYERS.length=0;PLAYERS.push(...BOT.players);}
-const DEADLINE=new Date("2026-12-16T01:00:00-05:00");
+const DEADLINE=new Date("2026-12-20T23:59:00-05:00");
 const WEEKS={
+4:{note:"⏰ Deadline: TOMORROW NIGHT — Sunday, December 20 at 11:59 PM ET (10:59 PM CT). Unplayed games are forfeits.",games:[["Memphis Grizzlies","Los Angeles Lakers",1,"🔮 Prediction: Lakers 112 – 98 Grizzlies"],["Golden State Warriors","Miami Heat",0,"🔮 Prediction: Warriors 104 – 96 Heat"],["Houston Rockets","Sacramento Kings",0,"🔮 Prediction: Kings 115 – 96 Rockets"],["Indiana Pacers","Brooklyn Nets",0,"🔮 Prediction: Nets 108 – 102 Pacers"],["San Antonio Spurs","Boston Celtics",0,"🔮 Prediction: Celtics 108 – 85 Spurs"],["Charlotte Hornets","Cleveland Cavaliers",0,"🔮 Prediction: Cavaliers 115 – 94 Hornets"],["Oklahoma City Thunder","Utah Jazz",0,"🔮 Prediction: Thunder 108 – 95 Jazz"],["Denver Nuggets","Minnesota Timberwolves",0,"Final: Nuggets 126 – 91 Timberwolves"],["Toronto Raptors","Chicago Bulls",0,"🆕 New teams! 🔮 Prediction: Raptors 90 – 84 Bulls"]]},
 1:{note:"✅ Week 1 is complete. Every game has a result.",games:[["Indiana Pacers","Cleveland Cavaliers",1,"Final: Pacers 116, Cavaliers 111"],["Utah Jazz","Los Angeles Lakers",0,"Final: Lakers 91, Jazz 80"],["Brooklyn Nets","Boston Celtics",0,"Final: Nets 106, Celtics 71"],["Charlotte Hornets","Minnesota Timberwolves",0,"Final: Hornets win by forfeit"],["Memphis Grizzlies","Miami Heat",0,"Final: Heat win by forfeit"],["Denver Nuggets","San Antonio Spurs",0,"Final: Spurs win by forfeit"],["Sacramento Kings","Oklahoma City Thunder",0,"Final: Kings 111, Thunder 58"]]},
 3:{note:"✅ Week 3 is complete! GG to every team.",games:[["Indiana Pacers","Sacramento Kings",1,"Final: Kings 87 – 38 Pacers"],["Boston Celtics","Los Angeles Lakers",0,"Final: Lakers 104 – 96 Celtics"],["Charlotte Hornets","Miami Heat",0,"Final: Heat win by forfeit (Hornets forfeited)"],["Memphis Grizzlies","San Antonio Spurs",0,"Final: Grizzlies 69 – 67 Spurs"],["Cleveland Cavaliers","Brooklyn Nets",0,"Final: Cavaliers 114 – 101 Nets"],["Minnesota Timberwolves","Oklahoma City Thunder",0,"Final: Thunder 113 – 84 Timberwolves"],["Denver Nuggets","Utah Jazz",0,"Final: Jazz win by forfeit (Nuggets forfeited)"],["Houston Rockets","Golden State Warriors",0,"Final: Warriors 102 – 98 Rockets"]]},
 2:{note:"✅ Week 2 is complete. All 7 games are final. GG to every team!",games:[["Los Angeles Lakers","Brooklyn Nets",1,"Final: Lakers 160 – 127 Nets"],["Indiana Pacers","Charlotte Hornets",0,"Final: Pacers 130 – 91 Hornets"],["Sacramento Kings","Cleveland Cavaliers",0,"Final: Kings 163 – 128 Cavaliers"],["Utah Jazz","San Antonio Spurs",0,"Final: Spurs 20 – 0 Jazz (forfeit)"],["Boston Celtics","Minnesota Timberwolves",0,"Final: Celtics 125 – 71 Timberwolves"],["Miami Heat","Denver Nuggets",0,"Final: Heat win by forfeit"],["Memphis Grizzlies","Oklahoma City Thunder",0,"Final: Grizzlies 122 – 121 Thunder"]]}};
@@ -495,15 +496,15 @@ $("ticker").innerHTML=tk+tk;
 
 /* COUNTDOWN */
 const cdBox=$("cd");
-const tickCd=()=>{const ms=DEADLINE-Date.now();if(ms<=0){cdBox.innerHTML=`<div class="t"><b>Week 3 deadline passed</b><span>Unplayed games are forfeits. Week 4 coming soon.</span></div>`;return false}
+const tickCd=()=>{const ms=DEADLINE-Date.now();if(ms<=0){cdBox.innerHTML=`<div class="t"><b>Week 4 deadline passed</b><span>Unplayed games are forfeits. Week 5 coming soon.</span></div>`;return false}
 const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60,p=x=>String(x).padStart(2,"0");
-cdBox.innerHTML=(d?`<div class="u"><b>${d}</b><span>Days</span></div>`:"")+`<div class="u"><b>${p(h)}</b><span>Hours</span></div><div class="u"><b>${p(m)}</b><span>Min</span></div><div class="u"><b>${p(s)}</b><span>Sec</span></div><div class="t"><b>Week 3 deadline</b><span>Wed Dec 16 · 1 AM ET (midnight CT)</span></div>`;return true};
+cdBox.innerHTML=(d?`<div class="u"><b>${d}</b><span>Days</span></div>`:"")+`<div class="u"><b>${p(h)}</b><span>Hours</span></div><div class="u"><b>${p(m)}</b><span>Min</span></div><div class="u"><b>${p(s)}</b><span>Sec</span></div><div class="t"><b>Week 4 deadline</b><span>Sun Dec 20 · 11:59 PM ET (10:59 PM CT)</span></div>`;return true};
 if(tickCd()){const iv=setInterval(()=>{if(!tickCd())clearInterval(iv)},1000)}
 
 /* GOTW SPOTLIGHT */
-{const [a,h]=WEEKS[3].games.find(g=>g[2])||WEEKS[3].games[0];const ta=T(a),th=T(h),ra=rec(a),rh=rec(h),sa=topScorer(a),sh=topScorer(h);
+{const [a,h]=WEEKS[4].games.find(g=>g[2])||WEEKS[4].games[0];const ta=T(a),th=T(h),ra=rec(a),rh=rec(h),sa=topScorer(a),sh=topScorer(h);
 const sp=$("spot");sp.style.cssText=`--pa:${ta.p};--ph:${th.p};--aa:${ta.a};--ah:${th.a}`;
-sp.innerHTML=`<div class="gtag"><span>★ Game of the Week</span><span>Week 3</span></div><div class="vs"><div class="side">${mono(a)}<b>${esc(a)}</b><small>${ra.w}-${ra.l} · Away</small><em>${ta.o?"Owner: "+esc(ta.o):"Needs an owner"}</em></div><div class="x">VS</div><div class="side">${mono(h)}<b>${esc(h)}</b><small>${rh.w}-${rh.l} · Home</small><em>${th.o?"Owner: "+esc(th.o):"Needs an owner"}</em></div></div><div class="foot"><div><b>${esc(ta.s)} top scorer</b>${sa?esc(sa.name)+" · "+avg(sa,"pts").toFixed(1)+" PPG":"No stats yet"}</div><div><b>${esc(th.s)} top scorer</b>${sh?esc(sh.name)+" · "+avg(sh,"pts").toFixed(1)+" PPG":"No stats yet"}</div></div>`}
+sp.innerHTML=`<div class="gtag"><span>★ Game of the Week</span><span>Week 4</span></div><div class="vs"><div class="side">${mono(a)}<b>${esc(a)}</b><small>${ra.w}-${ra.l} · Away</small><em>${ta.o?"Owner: "+esc(ta.o):"Needs an owner"}</em></div><div class="x">VS</div><div class="side">${mono(h)}<b>${esc(h)}</b><small>${rh.w}-${rh.l} · Home</small><em>${th.o?"Owner: "+esc(th.o):"Needs an owner"}</em></div></div><div class="foot"><div><b>${esc(ta.s)} top scorer</b>${sa?esc(sa.name)+" · "+avg(sa,"pts").toFixed(1)+" PPG":"No stats yet"}</div><div><b>${esc(th.s)} top scorer</b>${sh?esc(sh.name)+" · "+avg(sh,"pts").toFixed(1)+" PPG":"No stats yet"}</div></div>`}
 
 /* HERO TILES */
 const played=GAMES.length;
@@ -538,7 +539,7 @@ const drawWeek=w=>{const W=WEEKS[w];$("wkNote").textContent=W.note;
 $("week1").innerHTML=W.games.map(([a,b,g,tm])=>{const ff=/forfeit/i.test(tm),done=/^Final/.test(tm);const cls=(g?" gotw2":"")+(ff?" ff":done?" fin":"");
 const wa=done&&new RegExp(nick(a)).test((tm.match(/Final: (\w+)/)||[])[1]||""),wb=done&&!wa;const ra=rec(a),rb=rec(b);
 return `<div class="wkg${cls}" style="--pa:${T(a).p};--ph:${T(b).p}"><div class="vs"><div class="side${done&&!wa?" lose":""}">${mono(a)}<b>${esc(nick(a))}</b><small>${ra.w}-${ra.l} · Away</small></div><div class="x">@</div><div class="side${done&&!wb?" lose":""}">${mono(b)}<b>${esc(nick(b))}</b><small>${rb.w}-${rb.l} · Home</small></div></div><div class="meta"><span>${tm?esc(tm):"Game time TBD · owners, DM your time"}</span></div></div>`}).join("")};
-drawWeek(3);
+drawWeek(4);
 $("wkTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawWeek(b.dataset.w)});
 
 /* LEADERS */
